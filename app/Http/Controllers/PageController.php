@@ -1,0 +1,177 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Banner;
+use App\Models\BlogPost;
+use App\Models\Faq;
+use App\Models\GalleryItem;
+use App\Models\Product;
+use App\Models\Service;
+use App\Models\Testimonial;
+
+class PageController extends Controller
+{
+    public function home()
+    {
+        $testimonials = Testimonial::where('is_approved', true)->where('is_sample', false)->orderBy('sort_order')->take(6)->get();
+        // Clearly labelled sample testimonials may be shown for the client demo only while no genuine ones exist.
+        $sampleTestimonials = $testimonials->isEmpty() && setting('show_sample_testimonials') === '1'
+            ? Testimonial::where('is_sample', true)->orderBy('sort_order')->take(3)->get()
+            : collect();
+
+        return view('pages.home', [
+            'featuredProducts' => Product::published()->where('is_featured', true)->with(['images', 'category', 'activeVariants'])
+                ->orderBy('sort_order')->take(8)->get(),
+            'featuredTreatments' => Service::section('panchakarma')->take(6)->get(),
+            'yogaBatches' => Service::section('yoga')->get(),
+            'skinConcerns' => Service::section(['skin', 'skin-hair'])->take(8)->get(),
+            'testimonials' => $testimonials,
+            'sampleTestimonials' => $sampleTestimonials,
+            'gallery' => $this->homeGallery(),
+            'counts' => [
+                'panchakarma' => Service::section('panchakarma')->count(),
+                'yoga' => Service::section('yoga')->count(),
+                'skin' => Service::section(['skin', 'skin-hair', 'facility'])->count(),
+                'hair' => Service::section(['hair-regain-concern', 'hair-regain-service'])->count(),
+            ],
+            'posts' => BlogPost::published()->with('category')->latest('published_at')->take(3)->get(),
+            'promo' => Banner::where('placement', 'home-promo')->where('is_active', true)->orderBy('sort_order')->first(),
+        ]);
+    }
+
+    /** A mix of clinic-supplied product/event photographs and (labelled) representative photographs. */
+    private function homeGallery()
+    {
+        $items = GalleryItem::where('is_published', true)->orderBy('sort_order')->get();
+        [$demo, $client] = $items->partition(fn ($g) => $g->is_demo_image);
+
+        if ($demo->isEmpty() || $client->isEmpty()) {
+            return $items->take(7)->values();
+        }
+
+        return $demo->take(4)->values()->zip($client->take(3)->values())->flatten()->filter()->values();
+    }
+
+    public function about()
+    {
+        return view('pages.about');
+    }
+
+    public function doctor()
+    {
+        return view('pages.doctor');
+    }
+
+    public function panchabhoutik()
+    {
+        return view('pages.panchabhoutik', [
+            'conditions' => Service::section('panchabhoutik')->get(),
+            'faqs' => Faq::for('panchabhoutik'),
+        ]);
+    }
+
+    public function panchakarma()
+    {
+        return view('pages.panchakarma', [
+            'therapies' => Service::section('panchakarma')->get(),
+            'faqs' => Faq::for('panchakarma'),
+        ]);
+    }
+
+    public function yoga()
+    {
+        return view('pages.yoga', [
+            'batches' => Service::section('yoga')->get(),
+            'faqs' => Faq::for('yoga'),
+        ]);
+    }
+
+    public function service(Service $service)
+    {
+        abort_unless($service->is_published, 404);
+        $related = Service::section($service->section)->whereKeyNot($service->id)->take(3)->get();
+
+        return view('pages.service', compact('service', 'related'));
+    }
+
+    public function skinergy()
+    {
+        return view('pages.skinergy', [
+            'skin' => Service::section('skin')->get(),
+            'hair' => Service::section('skin-hair')->get(),
+            'facilities' => Service::section('facility')->get(),
+            'products' => Product::published()->whereHas('category', fn ($q) => $q->whereIn('collection', ['skin-care', 'hair-care']))
+                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->take(4)->get(),
+            'gallery' => GalleryItem::where('is_published', true)->whereIn('category', ['skinergy'])->orderBy('sort_order')->get(),
+            'faqs' => Faq::for('skinergy'),
+        ]);
+    }
+
+    public function skinergyPage(string $page)
+    {
+        [$title, $section, $intro] = match ($page) {
+            'skin-treatments' => ['Skin Treatments', 'skin', 'Care for pimples, pigmentation, scars, skin ageing and more — planned after a detailed history and skin analysis.'],
+            'hair-treatments' => ['Hair Treatments', 'skin-hair', 'Assessment and treatment for hair fall, greying, alopecia areata and baldness.'],
+            'facilities' => ['Advanced Facilities', 'facility', 'Classical Ayurvedic procedures alongside modern skin and hair care equipment.'],
+        };
+
+        return view('pages.skinergy-list', [
+            'title' => $title, 'intro' => $intro, 'page' => $page,
+            'services' => Service::section($section)->get(),
+            'faqs' => Faq::for('skinergy'),
+        ]);
+    }
+
+    public function hairRegain()
+    {
+        return view('pages.hair-regain', [
+            'concerns' => Service::section('hair-regain-concern')->get(),
+            'services' => Service::section('hair-regain-service')->get(),
+            'products' => Product::published()->whereHas('category', fn ($q) => $q->where('collection', 'wigs-patches'))
+                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->take(8)->get(),
+            'gallery' => GalleryItem::where('is_published', true)->where('category', 'hair-regain')->orderBy('sort_order')->get(),
+            'faqs' => Faq::for('hair-regain'),
+        ]);
+    }
+
+    public function hairRegainPage(string $page)
+    {
+        // [title, intro, product category slugs, service sections, only these service slugs (null = whole section)]
+        $pages = [
+            'hair-loss-treatments' => ['Hair Loss Treatments', 'Hair Regain Clinic deals with hair loss, balding in men and women, alopecia areata and dandruff.', [], ['hair-regain-concern'], null],
+            'hair-wigs' => ['Hair Wigs', "Ladies' and gents' wigs — natural or synthetic hair, including wigs for chemotherapy and alopecia.", ['mens-hair-wigs', 'womens-hair-wigs', 'chemotherapy-wigs', 'alopecia-wigs'], ['hair-regain-service'], ['wigs-for-cancer-patients']],
+            'hair-patches' => ['Hair Patches', 'Non-surgical hair patches and toppers for men and women.', ['mens-hair-patches', 'womens-hair-patches', 'hair-toppers'], ['hair-regain-service'], ['patches-toppers-for-women']],
+            'hair-bonding' => ['Hair Bonding & Clipping', 'Non-surgical methods of attaching a hair system — bonding and clipping.', [], ['hair-regain-service'], ['hair-bonding', 'hair-clipping']],
+            'hair-extensions' => ['Hair Extensions', 'Extensions for added length and volume.', ['hair-extensions'], ['hair-regain-service'], ['hair-extensions']],
+        ];
+        [$title, $intro, $categories, $sections, $onlySlugs] = $pages[$page];
+
+        return view('pages.hair-regain-list', [
+            'title' => $title, 'intro' => $intro, 'page' => $page,
+            'services' => $sections ? Service::section($sections)->when($onlySlugs, fn ($q) => $q->whereIn('slug', $onlySlugs))->get() : collect(),
+            'products' => $categories ? Product::published()->whereHas('category', fn ($q) => $q->whereIn('slug', $categories))
+                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->get() : collect(),
+            'faqs' => Faq::for('hair-regain'),
+        ]);
+    }
+
+    public function gallery()
+    {
+        $items = GalleryItem::where('is_published', true)->orderBy('sort_order')->get();
+
+        return view('pages.gallery', ['items' => $items, 'categories' => collect(GalleryItem::CATEGORIES)->only($items->pluck('category')->unique())]);
+    }
+
+    public function legal(string $page)
+    {
+        [$title, $key] = match ($page) {
+            'privacy-policy' => ['Privacy Policy', 'legal.privacy'],
+            'terms-and-conditions' => ['Terms & Conditions', 'legal.terms'],
+            'shipping-policy' => ['Shipping Policy', 'legal.shipping'],
+            'refund-policy' => ['Return & Refund Policy', 'legal.refund'],
+        };
+
+        return view('pages.legal', compact('title', 'key'));
+    }
+}

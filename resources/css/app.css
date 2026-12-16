@@ -1,0 +1,372 @@
+@import 'tailwindcss';
+
+@source not '../../*.md';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
+
+/* =========================================================
+   Arogya Mantra design tokens
+   Primary burgundy sampled from the official logo (#860A08 ≈ #870706)
+   ========================================================= */
+@theme {
+    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --text-xs: 1rem;
+    --text-sm: 1rem;
+
+    --color-burgundy-50: #fcf4f2;
+    --color-burgundy-100: #f8e6e3;
+    --color-burgundy-200: #eec6c0;
+    --color-burgundy-300: #db9089;
+    --color-burgundy-400: #c0524a;
+    --color-burgundy-500: #a01f1a;
+    --color-burgundy-600: #870706; /* brand primary — logo burgundy */
+    --color-burgundy-700: #6f0605;
+    --color-burgundy-800: #5a0605;
+    --color-burgundy-900: #420504;
+
+    --color-leaf-50: #f2f6ef;
+    --color-leaf-100: #e3ecdd;
+    --color-leaf-200: #c6d8bb;
+    --color-leaf-300: #9fbb90;
+    --color-leaf-400: #7a9c6c;
+    --color-leaf-500: #5b7e4f;
+    --color-leaf-600: #46653c; /* botanical green */
+    --color-leaf-700: #374f30;
+    --color-leaf-800: #2c3f27;
+    --color-leaf-900: #1f2d1c;
+
+    --color-ivory: #fbf7f0;
+    --color-cream: #f5ede0;
+    --color-beige: #eadcc6;
+    --color-sand: #dcc8a8;
+
+    --color-gold-300: #e2cf9f;
+    --color-gold-400: #cdb06e;
+    --color-gold-500: #b8954a; /* muted gold accent */
+    --color-gold-600: #957637;
+
+    --color-ink: #2e2421; /* dark charcoal brown text */
+    --color-ink-soft: #5c4d47;
+    --color-ink-muted: #85756d;
+
+    --radius-card: 1.25rem;
+    --shadow-soft: 0 1px 2px rgb(46 36 33 / 0.04), 0 8px 24px -12px rgb(46 36 33 / 0.12);
+    --shadow-lift: 0 2px 4px rgb(46 36 33 / 0.05), 0 18px 40px -18px rgb(46 36 33 / 0.25);
+
+    --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --animate-fade-up: fade-up 650ms var(--ease-soft) both;
+    --animate-fade-in: fade-in 600ms var(--ease-soft) both;
+    --animate-hero-zoom: hero-zoom 9s var(--ease-soft) both;
+    --animate-pop: pop 450ms var(--ease-soft);
+
+    @keyframes fade-up {
+        from { opacity: 0; transform: translateY(18px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes hero-zoom {
+        from { transform: scale(1.06); }
+        to { transform: scale(1); }
+    }
+    @keyframes pop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.25); }
+        100% { transform: scale(1); }
+    }
+}
+
+@layer base {
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { @apply bg-ivory font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.7; overflow-x: clip; }
+    h1, h2, h3, .font-display { @apply font-serif font-semibold tracking-tight text-ink; line-height: 1.12; }
+    small, sub, sup { font-size: 1rem; }
+    ::selection { @apply bg-burgundy-600 text-white; }
+    [x-cloak] { display: none !important; }
+    :focus-visible { @apply outline-2 outline-offset-2 outline-burgundy-500; }
+    img { max-width: 100%; height: auto; }
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-medium tracking-wide transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+}
+
+@utility card {
+    @apply rounded-[var(--radius-card)] border border-beige/70 bg-white shadow-soft;
+}
+
+@layer components {
+    /* Make horizontal scroll boxes the containing block, so absolutely positioned children
+       (e.g. sr-only labels inside table cells) are clipped instead of widening the page. */
+    .overflow-x-auto { position: relative; }
+
+    /* Fluid page gutter: 20px on phones → ~50px at 1440 → 48px max; content up to 1472px wide. */
+    .container-site { @apply mx-auto w-full max-w-[92rem] px-[clamp(1.25rem,3.5vw,3rem)]; }
+
+    .eyebrow { @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-gold-600 uppercase; }
+    .eyebrow::before { content: ''; @apply h-px w-8 bg-gold-500; }
+
+    .heading-xl { @apply text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem]; }
+    .heading-lg { @apply text-3xl sm:text-4xl lg:text-[2.75rem]; }
+    .heading-md { @apply text-2xl sm:text-3xl; }
+
+    .btn-primary { @apply btn bg-burgundy-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-burgundy-700 hover:shadow-lift active:translate-y-0; }
+    .btn-secondary { @apply btn border border-burgundy-600/30 bg-white/60 text-burgundy-700 hover:border-burgundy-600 hover:bg-burgundy-50; }
+    .btn-green { @apply btn bg-leaf-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-leaf-700; }
+    .btn-ghost { @apply btn px-3 text-burgundy-700 hover:bg-burgundy-50; }
+    .btn-sm { @apply px-4 py-2 text-sm; }
+    .link-arrow { @apply inline-flex items-center gap-1.5 font-medium text-burgundy-700 transition-all duration-300 hover:gap-2.5 hover:text-burgundy-800; }
+
+    .card-hover { @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift; }
+
+    .badge-sample { @apply badge border border-dashed border-gold-500 bg-gold-300/25 text-gold-600; }
+
+    .form-label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
+    /* 16px on phones: iOS Safari zooms the page when a focused field is under 16px. */
+    .form-input { @apply block w-full rounded-xl border border-sand bg-white px-4 py-3 text-base text-ink shadow-xs transition placeholder:text-ink-muted/70 focus:border-burgundy-400 focus:ring-4 focus:ring-burgundy-100 focus:outline-none; }
+    .form-error { @apply mt-1 text-sm text-burgundy-600; }
+
+    .prose-am { @apply max-w-none text-ink-soft; }
+    .prose-am p { @apply mb-5; }
+    .prose-am h3 { @apply mt-8 mb-3 text-2xl text-ink; }
+    .prose-am ul { @apply mb-5 space-y-2 pl-0; }
+    .prose-am ul li { @apply relative pl-6; }
+    .prose-am ul li::before { content: ''; @apply absolute top-[0.7em] left-0 h-1.5 w-1.5 rounded-full bg-gold-500; }
+    .prose-am strong { @apply font-semibold text-ink; }
+
+    .divider-leaf { @apply flex items-center justify-center gap-3 text-gold-500; }
+    .divider-leaf::before, .divider-leaf::after { content: ''; @apply h-px w-16 bg-gold-400/60; }
+
+    .bg-texture {
+        background-color: var(--color-cream);
+        background-image: radial-gradient(circle at 15% 20%, rgb(184 149 74 / 0.10), transparent 40%),
+            radial-gradient(circle at 85% 80%, rgb(70 101 60 / 0.08), transparent 45%);
+    }
+
+    /* Scroll reveal (progressively enhanced; content is visible without JS) */
+    .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft); transition-delay: var(--reveal-delay, 0ms); }
+    .js [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    .img-zoom { @apply overflow-hidden; }
+    .img-zoom img { @apply transition-transform duration-500 ease-out; }
+    .group:hover .img-zoom img, .img-zoom:hover img { transform: scale(1.05); }
+
+    /* ---------- Premium redesign: sections, image cards, hero ---------- */
+    /* Section rhythm: 40 px (mobile) / 56 px (desktop) each side → about 110–130 px between the content of two sections. */
+    .section { @apply py-10 lg:py-14; }
+    /* Horizontal product rail: 1.2 cards on phones, 2.2 on tablets, exactly 4 on desktop; scroll-snap for the rest. */
+    .product-rail {
+        @apply -mx-2 flex snap-x snap-mandatory gap-5 overflow-x-auto px-2 pt-2 pb-5 lg:gap-6;
+        scrollbar-width: thin; scrollbar-color: var(--color-gold-400) transparent; overscroll-behavior-x: contain;
+    }
+    .product-rail:focus-visible { @apply outline-2 outline-offset-4 outline-burgundy-600 rounded-xl; }
+    .product-rail-item { @apply flex shrink-0 snap-start; width: 82%; }
+    .product-rail-item > * { @apply w-full; }
+    @media (min-width: 640px) { .product-rail-item { width: calc((100% - 1.25rem * 2) / 2.2); } }
+    @media (min-width: 1024px) { .product-rail-item { width: calc((100% - 1.5rem * 3) / 4); } }
+
+    .heading-2xl { @apply text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-[4.6rem]; }
+
+    .btn-gold { @apply btn bg-gold-500 text-burgundy-900 shadow-soft hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-lift; }
+    .btn-light { @apply btn bg-ivory text-burgundy-700 shadow-soft hover:-translate-y-0.5 hover:bg-white hover:shadow-lift; }
+    .btn-outline-light { @apply btn border border-white/45 text-white backdrop-blur-sm hover:border-white hover:bg-white/10; }
+
+    /* Botanical line pattern (muted gold, very low contrast) */
+    .bg-botanical {
+        background-color: var(--color-ivory);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23b8954a' stroke-opacity='0.13' stroke-width='1'%3E%3Cpath d='M60 18c14 12 14 32 0 44c-14-12-14-32 0-44z'/%3E%3Cpath d='M60 62v26'/%3E%3Cpath d='M18 96c10-2 18 2 22 10c-10 2-18-2-22-10z'/%3E%3Cpath d='M102 96c-10-2-18 2-22 10c10 2 18-2 22-10z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .bg-burgundy-glow {
+        background-color: var(--color-burgundy-900);
+        background-image: radial-gradient(circle at 12% 18%, rgb(184 149 74 / 0.16), transparent 42%), radial-gradient(circle at 88% 85%, rgb(160 31 26 / 0.35), transparent 48%);
+    }
+
+    /* Full-bleed photographic hero */
+    .hero-photo { @apply relative isolate overflow-hidden bg-burgundy-900 text-white; }
+    .hero-photo .hero-media { @apply absolute inset-0 -z-10; }
+    .hero-photo .hero-media img { @apply h-full w-full object-cover; }
+    .hero-photo .hero-scrim { @apply absolute inset-0 -z-10; background: linear-gradient(100deg, rgb(42 8 6 / 0.88) 0%, rgb(58 10 8 / 0.72) 38%, rgb(46 36 33 / 0.25) 72%, rgb(46 36 33 / 0.1) 100%); }
+    @media (max-width: 1023px) { .hero-photo .hero-scrim { background: linear-gradient(180deg, rgb(42 8 6 / 0.55) 0%, rgb(42 8 6 / 0.82) 60%, rgb(42 8 6 / 0.92) 100%); } }
+    .hero-photo h1, .hero-photo h2 { @apply text-white; }
+    .hero-photo .btn-primary { @apply bg-gold-500 text-burgundy-900 hover:bg-gold-400; }
+    .hero-photo .btn-secondary { @apply border-white/45 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20; }
+
+    /* Image-led cards: photo, gradient scrim, caption on top */
+    .image-card { @apply relative isolate flex overflow-hidden rounded-[var(--radius-card)] bg-burgundy-900 text-white shadow-soft transition duration-500 ease-out hover:-translate-y-1 hover:shadow-lift; }
+    .image-card > img, .image-card .image-card-media { @apply absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 ease-out; }
+    .image-card:hover > img, .image-card:hover .image-card-media { transform: scale(1.06); }
+    .image-card::after { content: ''; @apply absolute inset-0 -z-10; background: linear-gradient(180deg, rgb(46 36 33 / 0) 30%, rgb(40 10 8 / 0.55) 62%, rgb(36 8 6 / 0.9) 100%); }
+    .image-card h3 { @apply text-white; }
+    .image-card .image-card-more { @apply grid grid-rows-[0fr] opacity-0 transition-all duration-500 ease-out; }
+    .image-card:hover .image-card-more, .image-card:focus-within .image-card-more { @apply grid-rows-[1fr] opacity-100; }
+    @media (hover: none) { .image-card .image-card-more { @apply grid-rows-[1fr] opacity-100; } }
+
+    /* Framed photo. The shadow sits on the outer wrapper and the gold hairline is drawn INSIDE the photo's
+       own rounded edge (::after), so the image-reveal clip-path can never cut them off or make them uneven.
+       Same 1.5rem / 2rem radius everywhere, on phones and desktop. */
+    .photo-frame { @apply relative rounded-[1.5rem] shadow-lift lg:rounded-[2rem]; }
+    .photo-frame > .photo-frame-inner { @apply relative isolate overflow-hidden rounded-[inherit]; }
+    /* Same thin gold edge for any rounded photo box (drawn inside its own radius). */
+    .photo-edge { @apply relative isolate; }
+    .photo-edge::after { content: ''; @apply pointer-events-none absolute inset-0 z-10 rounded-[inherit] border border-gold-400/45; }
+    .photo-frame > .photo-frame-inner::after { content: ''; @apply pointer-events-none absolute inset-0 z-10 rounded-[inherit] border border-gold-400/45; }
+
+    .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-beige bg-white/80 px-3.5 py-1.5 text-sm text-ink-soft; }
+    .chip-dark { @apply inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 text-sm text-burgundy-50; }
+
+    .stat-num { @apply font-serif text-4xl font-semibold text-gold-300 tabular-nums sm:text-5xl; }
+
+    /* Image reveal (progressively enhanced) */
+    .js [data-reveal="image"] { opacity: 1; transform: none; clip-path: inset(0 -3rem 100% -3rem); transition: clip-path 1000ms var(--ease-soft); transition-delay: var(--reveal-delay, 0ms); }
+    /* End state reaches 3rem beyond the box so shadows are never trimmed once revealed. */
+    .js [data-reveal="image"].is-visible { clip-path: inset(-3rem); }
+    [data-parallax] { will-change: transform; }
+
+    /* Directional reveal variants (same progressive enhancement as [data-reveal]) */
+    /* Sideways reveals only where there is room beside the element; on phones they fall back to the normal fade-up. */
+    @media (min-width: 1024px) {
+        .js [data-reveal="left"] { transform: translateX(-28px); }
+        .js [data-reveal="right"] { transform: translateX(28px); }
+    }
+    .js [data-reveal="zoom"] { transform: scale(0.96); }
+    .js [data-reveal="left"].is-visible, .js [data-reveal="right"].is-visible, .js [data-reveal="zoom"].is-visible { transform: none; }
+
+    /* Portrait placeholder (until the client supplies a real photograph) */
+    .portrait-placeholder { @apply relative isolate flex h-full w-full flex-col items-center justify-center overflow-hidden bg-burgundy-900 p-8 text-center; background-image: radial-gradient(circle at 20% 15%, rgb(184 149 74 / 0.22), transparent 45%), radial-gradient(circle at 85% 90%, rgb(160 31 26 / 0.45), transparent 50%); }
+    .portrait-placeholder::before { content: ''; @apply absolute inset-0 -z-10 opacity-60; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23cdb06e' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M60 18c14 12 14 32 0 44c-14-12-14-32 0-44z'/%3E%3Cpath d='M60 62v26'/%3E%3Cpath d='M18 96c10-2 18 2 22 10c-10 2-18-2-22-10z'/%3E%3Cpath d='M102 96c-10-2-18 2-22 10c10 2 18-2 22-10z'/%3E%3C/g%3E%3C/svg%3E"); }
+    .portrait-placeholder-ring { @apply flex h-36 w-36 items-center justify-center rounded-full border border-gold-400/60 bg-white/5 shadow-[0_0_0_10px_rgb(205_176_110_/_0.08)] sm:h-40 sm:w-40; }
+
+    /* Desktop navigation: gold underline that grows from the centre */
+    /* ---------------------------------------------------------------------------
+       Site header — transparent, fixed over the top of the page.
+       Logo rule: light surface → burgundy logo; dark surface → white logo.
+         light    : default (the page starts on ivory/cream/white)
+         dark     : the page starts with a dark photo hero  → body:has(main > .hero-photo:first-child)
+         scrolled : translucent deep burgundy (always dark)  → .is-scrolled
+       Colours come from the --hdr-* variables, so every element follows the state.
+       --------------------------------------------------------------------------- */
+    :root { --hdr-utility: 0px; --hdr-main: 72px; --header-h: calc(var(--hdr-utility) + var(--hdr-main)); }
+    @media (min-width: 1024px) { :root { --hdr-main: 88px; } }
+    html { scroll-padding-top: 5.5rem; }
+
+    .site-header {
+        --hdr-fg: var(--color-ink); --hdr-muted: var(--color-ink-soft); --hdr-accent: var(--color-burgundy-600);
+        --hdr-hover: rgb(46 36 33 / 0.06); --hdr-line: rgb(234 220 198 / 0.75);
+        --hdr-cta-bg: var(--color-burgundy-600); --hdr-cta-fg: #fff; --hdr-cta-hover: var(--color-burgundy-700);
+        --hdr-badge-bg: var(--color-burgundy-600); --hdr-badge-fg: #fff;
+        position: fixed; inset-inline: 0; top: 0; z-index: 40; color: var(--hdr-fg);
+    }
+    body:has(main > .hero-photo:first-child) .site-header, .site-header.is-scrolled {
+        --hdr-fg: #fff; --hdr-muted: rgb(252 244 242 / 0.82); --hdr-accent: var(--color-gold-300);
+        --hdr-hover: rgb(255 255 255 / 0.1); --hdr-line: rgb(255 255 255 / 0.14);
+        --hdr-cta-bg: var(--color-gold-500); --hdr-cta-fg: var(--color-burgundy-900); --hdr-cta-hover: var(--color-gold-400);
+        --hdr-badge-bg: var(--color-gold-400); --hdr-badge-fg: var(--color-burgundy-900);
+    }
+    /* Background layer (kept off the <header> itself so backdrop-filter never traps the fixed mobile menu). */
+    .site-header-bg {
+        position: absolute; inset: 0; z-index: -1; pointer-events: none;
+        border-bottom: 1px solid var(--hdr-line); background-color: rgb(66 5 4 / 0);
+        transition: background-color 350ms var(--ease-soft), border-color 350ms var(--ease-soft), box-shadow 350ms var(--ease-soft), backdrop-filter 350ms var(--ease-soft);
+    }
+    /* Over a photo, a soft top shade keeps the white logo, links and icons readable on bright parts of the image. */
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) .site-header-bg {
+        background-image: linear-gradient(180deg, rgb(42 8 6 / 0.55) 0%, rgb(42 8 6 / 0.18) 70%, rgb(42 8 6 / 0) 100%);
+    }
+    .site-header.is-scrolled .site-header-bg {
+        background-color: rgb(66 5 4 / 0.9); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+        border-color: rgb(255 255 255 / 0.08); box-shadow: 0 10px 28px -20px rgb(0 0 0 / 0.55);
+    }
+    .site-header-utility {
+        height: var(--hdr-utility); overflow: hidden; color: var(--hdr-muted); border-bottom: 1px solid var(--hdr-line);
+        transition: height 350ms var(--ease-soft), opacity 250ms var(--ease-soft), border-color 350ms var(--ease-soft);
+    }
+    .site-header.is-scrolled .site-header-utility { height: 0; opacity: 0; border-color: transparent; }
+    .site-header-main { height: var(--hdr-main); transition: height 350ms var(--ease-soft); }
+    .site-header.is-scrolled .site-header-main { height: 64px; }
+    .site-header-logo { height: 54px; transition: height 350ms var(--ease-soft), opacity 350ms var(--ease-soft); }
+    .site-header.is-scrolled .site-header-logo { height: 46px; }
+    @media (min-width: 1024px) {
+        .site-header.is-scrolled .site-header-main { height: 72px; }
+        .site-header-logo { height: 72px; }
+        .site-header.is-scrolled .site-header-logo { height: 58px; }
+    }
+    /* Logo cross-fade: both files share one box, only the matching one is visible. */
+    .logo-auto .logo-white { opacity: 0; }
+    body:has(main > .hero-photo:first-child) .site-header .logo-auto .logo-white, .site-header.is-scrolled .logo-auto .logo-white { opacity: 1; }
+    body:has(main > .hero-photo:first-child) .site-header .logo-auto .logo-burgundy, .site-header.is-scrolled .logo-auto .logo-burgundy { opacity: 0; }
+
+    .site-header .nav-link { color: var(--hdr-fg); transition: color 200ms ease-out; }
+    .site-header .nav-link:hover, .site-header .nav-link.is-active { color: var(--hdr-accent); }
+    .site-header .hdr-link { transition: color 200ms ease-out; }
+    .site-header .hdr-link:hover { color: var(--hdr-fg); }
+    .hdr-icon { @apply inline-flex items-center justify-center rounded-full p-2.5; color: var(--hdr-fg); transition: color 200ms ease-out, background-color 200ms ease-out; }
+    .hdr-icon:hover { color: var(--hdr-accent); background-color: var(--hdr-hover); }
+    .hdr-badge { background-color: var(--hdr-badge-bg); color: var(--hdr-badge-fg); }
+    .hdr-cta { background-color: var(--hdr-cta-bg); color: var(--hdr-cta-fg); }
+    .hdr-cta:hover { background-color: var(--hdr-cta-hover); }
+
+    /* The page starts below the fixed header; a first hero is pulled up underneath it so the transparent
+       header sits on the hero's own photo or texture. */
+    main#main { padding-top: var(--header-h); }
+    main > .hero-photo:first-child, main > .page-hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: var(--header-h); }
+
+    .nav-link { @apply relative; }
+    .nav-link::after { content: ''; @apply absolute right-3 bottom-1 left-3 h-px origin-center scale-x-0 bg-gold-500 transition-transform duration-300 ease-out; }
+    .nav-link:hover::after, .nav-link[aria-current="page"]::after, .nav-link.is-active::after { @apply scale-x-100; }
+
+    /* Button interactions: soft light sweep on filled buttons, arrow nudge on every button/link */
+    .btn-primary, .btn-gold, .btn-green { @apply relative isolate overflow-hidden; }
+    .btn-primary::before, .btn-gold::before, .btn-green::before { content: ''; @apply pointer-events-none absolute inset-y-0 -left-1/2 -z-10 w-1/2 -skew-x-12 bg-white/20 opacity-0 transition-all duration-700 ease-out; }
+    .btn-primary:hover::before, .btn-gold:hover::before, .btn-green:hover::before { @apply left-[120%] opacity-100; }
+    .btn .lucide-arrow-right, .btn .lucide-arrow-up-right, .link-arrow .lucide-arrow-right { @apply transition-transform duration-300 ease-out; }
+    .btn:hover .lucide-arrow-right, .link-arrow:hover .lucide-arrow-right { transform: translateX(3px); }
+    .btn:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
+
+    /* Mobile menu: links slide in one after another */
+    .mobile-nav.is-open > ul > li { animation: fade-up 450ms var(--ease-soft) both; animation-delay: calc(var(--i, 0) * 45ms + 120ms); }
+
+    /* Footer */
+    .footer-link { @apply inline-flex items-center gap-0 text-burgundy-100/85 transition-all duration-300 hover:gap-1.5 hover:text-white; }
+    .footer-link::before { content: ''; @apply h-px w-0 bg-gold-400 transition-all duration-300; }
+    .footer-link:hover::before { @apply w-3; }
+
+    /* Admin */
+    .admin-table { @apply min-w-full divide-y divide-beige text-sm; }
+    .admin-table th { @apply bg-cream/60 px-4 py-3 text-left text-xs font-semibold tracking-wide whitespace-nowrap text-ink-soft uppercase; }
+    .admin-table td { @apply px-4 py-3 align-top text-ink; }
+    .admin-table tbody tr { @apply hover:bg-ivory; }
+    /* Status badges stay on one line in tables; the table scrolls sideways instead of squeezing them. */
+    .admin-table .badge, .admin-table .badge-sample { @apply whitespace-nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+    .js [data-reveal] { opacity: 1; transform: none; }
+    .js [data-reveal="image"] { clip-path: none; }
+    [data-parallax] { transform: none !important; }
+}
+
+/* ---------------------------------------------------------------------------
+   Collapse doubled padding between two adjacent sections that share the plain
+   page background (no bg-* class). Their bottom + top padding would otherwise
+   stack into a ~120–190 px empty band. Sections with their own background keep
+   full padding so the colour change still has room. Unlayered so it beats the
+   py-* utilities.
+--------------------------------------------------------------------------- */
+main > section:not([class*="bg-"]):not(.hero-photo):not(.page-hero):not([class*="-mt-"]) + section:not([class*="bg-"]) {
+    padding-top: 0.75rem;
+}
+@media (min-width: 1024px) {
+    main > section:not([class*="bg-"]):not(.hero-photo):not(.page-hero):not([class*="-mt-"]) + section:not([class*="bg-"]) {
+        padding-top: 1rem;
+    }
+}

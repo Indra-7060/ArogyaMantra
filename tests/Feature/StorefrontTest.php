@@ -1,0 +1,280 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\AppointmentEnquiry;
+use App\Models\Coupon;
+use App\Models\Order;
+use App\Models\Product;
+use App\Models\User;
+use App\Models\WigEnquiry;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class StorefrontTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected bool $seed = true;
+
+    private function product(): Product
+    {
+        return Product::published()
+            ->where('availability', 'in_stock')
+            ->whereDoesntHave('variants')
+            ->where('stock_quantity', '>=', 5)
+            ->orderByDesc('price')
+            ->firstOrFail();
+    }
+
+    private function checkoutPayload(array $overrides = []): array
+    {
+        return array_replace_recursive([
+            'customer_name' => 'Test Customer',
+            'email' => 'test.customer@example.test',
+            'phone' => '9876543210',
+            'shipping' => [
+                'name' => 'Test Customer',
+                'phone' => '9876543210',
+                'line1' => '12 Test Lane',
+                'city' => 'Pune',
+                'state' => 'Maharashtra',
+                'postcode' => '411028',
+            ],
+            'billing_same' => '1',
+            'payment_method' => 'cod',
+            'terms' => '1',
+        ], $overrides);
+    }
+
+    public function test_public_pages_render(): void
+    {
+        $paths = [
+            '/', '/about', '/about/dr-vrushali-maisekar', '/treatments/panchabhoutik-chikitsa', '/treatments/panchakarma',
+            '/treatments/yoga-therapy', '/skinergy', '/hair-regain', '/hair-regain/hair-wigs', '/shop', '/blog',
+            '/gallery', '/contact', '/book-appointment', '/cart', '/login', '/register', '/sitemap.xml', '/robots.txt',
+            '/policies/privacy-policy', '/policies/terms-and-conditions', '/policies/shipping-policy', '/policies/refund-policy',
+        ];
+
+        foreach ($paths as $path) {
+            $this->get($path)->assertOk();
+        }
+
+        $this->get('/product/'.$this->product()->slug)->assertOk()->assertSee('Sample price');
+        $this->get('/this-page-does-not-exist')->assertNotFound();
+    }
+
+    public function test_hair_regain_sub_pages_show_only_their_own_services(): void
+    {
+        $this->get('/hair-regain/hair-bonding')->assertOk()
+            ->assertSee(route('services.show', 'hair-bonding'), false)
+            ->assertSee(route('services.show', 'hair-clipping'), false)
+            ->assertDontSee(route('services.show', 'wigs-for-cancer-patients'), false);
+
+        $this->get('/hair-regain/hair-wigs')->assertOk()
+            ->assertSee(route('services.show', 'wigs-for-cancer-patients'), false)
+            ->assertDontSee(route('services.show', 'hair-bonding'), false);
+
+        foreach (['hair-loss-treatments', 'hair-patches', 'hair-extensions'] as $page) {
+            $this->get('/hair-regain/'.$page)->assertOk();
+        }
+        foreach (['skin-treatments', 'hair-treatments', 'facilities'] as $page) {
+            $this->get('/skinergy/'.$page)->assertOk();
+        }
+    }
+
+    public function test_logo_variants_follow_the_background(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        // Header: both official variants share one box; CSS shows the one matching the surface.
+        $header = substr($html, strpos($html, '<header'), strpos($html, '</header>') - strpos($html, '<header'));
+        $this->assertStringContainsString('arogya-mantra-logo-burgundy-480.png', $header);
+        $this->assertStringContainsString('arogya-mantra-logo-white-480.png', $header);
+
+        // Dark burgundy footer → white logo only, with no light backing plate.
+        $footer = substr($html, strpos($html, '<footer'));
+        $this->assertStringContainsString('arogya-mantra-logo-white-480.png', $footer);
+        $this->assertStringNotContainsString('arogya-mantra-logo-burgundy', $footer);
+        $this->assertStringNotContainsString('bg-ivory p-4', $footer);
+
+        foreach (['burgundy', 'white'] as $variant) {
+            $this->assertFileExists(public_path("images/logo/arogya-mantra-logo-$variant.png"));
+            $this->assertFileExists(public_path("images/logo/arogya-mantra-logo-$variant-480.png"));
+        }
+    }
+
+    public function test_page_titles_are_escaped_exactly_once(): void
+    {
+        $this->get('/skinergy')
+            ->assertSee('<title>Skinergy — Skin &amp; Hair Clinic', false)
+            ->assertDontSee('&amp;amp;', false);
+    }
+
+    public function test_draft_products_are_not_visible(): void
+    {
+        $product = $this->product();
+        $product->update(['status' => 'draft']);
+
+        $this->get('/product/'.$product->slug)->assertNotFound();
+    }
+
+    public function test_robots_blocks_crawlers_outside_production(): void
+    {
+        $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
+    }
+
+    public function test_guest_can_checkout_with_cash_on_delivery(): void
+    {
+        $product = $this->product();
+        $stockBefore = $product->stock_quantity;
+
+        $this->postJson('/cart/add', ['product_id' => $product->id, 'quantity' => 2])->assertOk();
+
+        $response = $this->post('/checkout', $this->checkoutPayload());
+
+        $order = Order::latest('id')->firstOrFail();
+        $response->assertRedirect();
+        $this->assertSame('pending', $order->status);
+        $this->assertSame('pending', $order->payment_status);
+        $this->assertSame('cod', $order->payment_method);
+        $this->assertSame(2, (int) $order->items()->sum('quantity'));
+        $this->assertSame('pending', $order->payments()->firstOrFail()->status);
+        $this->assertSame($stockBefore - 2, $product->fresh()->stock_quantity);
+        $this->assertDatabaseHas('inventory_movements', ['product_id' => $product->id, 'change' => -2, 'reference' => $order->order_number]);
+
+        // The cart is emptied after the order is placed.
+        $this->getJson('/cart/data')->assertJsonPath('totals.count', 0);
+    }
+
+    public function test_order_confirmation_requires_owner_or_token(): void
+    {
+        $this->postJson('/cart/add', ['product_id' => $this->product()->id])->assertOk();
+        $this->post('/checkout', $this->checkoutPayload());
+        $order = Order::latest('id')->firstOrFail();
+
+        $this->get("/order/{$order->order_number}/confirmation?token={$order->access_token}")->assertOk();
+
+        $this->flushSession();
+        $status = $this->get("/order/{$order->order_number}/confirmation")->status();
+        $this->assertContains($status, [403, 404]);
+    }
+
+    public function test_checkout_requires_terms_and_valid_pin(): void
+    {
+        $this->postJson('/cart/add', ['product_id' => $this->product()->id])->assertOk();
+
+        $this->post('/checkout', $this->checkoutPayload(['terms' => null]))->assertSessionHasErrors('terms');
+        $this->post('/checkout', $this->checkoutPayload(['shipping' => ['postcode' => '12AB']]))->assertSessionHasErrors('shipping.postcode');
+        $this->assertSame(0, Order::count());
+    }
+
+    public function test_online_payment_is_refused_without_gateway_credentials(): void
+    {
+        config(['payments.razorpay.key_id' => null, 'payments.razorpay.key_secret' => null]);
+        $this->postJson('/cart/add', ['product_id' => $this->product()->id])->assertOk();
+
+        $this->post('/checkout', $this->checkoutPayload(['payment_method' => 'online']))->assertSessionHasErrors();
+        $this->assertSame(0, Order::where('payment_status', 'paid')->count());
+        $this->assertSame(0, Order::count());
+    }
+
+    public function test_coupon_minimum_and_discount(): void
+    {
+        $coupon = Coupon::where('code', 'WELCOME10')->firstOrFail();
+        $product = $this->product();
+        $quantity = (int) ceil(((float) $coupon->min_subtotal + 1) / (float) $product->effective_price);
+
+        $this->postJson('/cart/add', ['product_id' => $product->id, 'quantity' => 1]);
+        if ((float) $product->effective_price < (float) $coupon->min_subtotal) {
+            $this->postJson('/cart/coupon', ['coupon' => 'WELCOME10'])->assertStatus(422);
+        }
+
+        $this->postJson('/cart/add', ['product_id' => $product->id, 'quantity' => max(1, $quantity)]);
+        $this->postJson('/cart/coupon', ['coupon' => 'WELCOME10'])->assertOk()->assertJsonPath('cart.totals.coupon_code', 'WELCOME10');
+    }
+
+    public function test_customer_can_cancel_order_and_stock_and_coupon_are_restored(): void
+    {
+        $user = User::factory()->create();
+        $product = $this->product();
+        $stockBefore = $product->stock_quantity;
+        $coupon = Coupon::where('code', 'WELCOME10')->firstOrFail();
+        $quantity = (int) ceil(((float) $coupon->min_subtotal + 1) / (float) $product->effective_price);
+
+        $this->actingAs($user);
+        $this->postJson('/cart/add', ['product_id' => $product->id, 'quantity' => $quantity])->assertOk();
+        $this->postJson('/cart/coupon', ['coupon' => 'WELCOME10'])->assertOk();
+        $this->post('/checkout', $this->checkoutPayload());
+
+        $order = Order::latest('id')->firstOrFail();
+        $this->assertSame($user->id, $order->user_id);
+        $this->assertSame('WELCOME10', $order->coupon_code);
+        $this->assertSame(1, (int) $coupon->fresh()->used_count);
+
+        $this->post("/account/orders/{$order->order_number}/cancel")->assertRedirect();
+
+        $this->assertSame('cancelled', $order->fresh()->status);
+        $this->assertSame($stockBefore, $product->fresh()->stock_quantity);
+        $this->assertSame(0, (int) $coupon->fresh()->used_count);
+    }
+
+    public function test_customer_cannot_view_another_customers_order(): void
+    {
+        $owner = User::factory()->create();
+        $this->actingAs($owner);
+        $this->postJson('/cart/add', ['product_id' => $this->product()->id])->assertOk();
+        $this->post('/checkout', $this->checkoutPayload());
+        $order = Order::latest('id')->firstOrFail();
+
+        $this->actingAs(User::factory()->create());
+        $status = $this->get("/account/orders/{$order->order_number}")->status();
+        $this->assertContains($status, [403, 404]);
+    }
+
+    public function test_wishlist_toggle_uses_product_slug(): void
+    {
+        $user = User::factory()->create();
+        $product = $this->product();
+
+        $this->actingAs($user)->postJson("/account/wishlist/{$product->slug}")
+            ->assertOk()->assertJsonPath('in_wishlist', true);
+        $this->actingAs($user)->postJson("/account/wishlist/{$product->slug}")
+            ->assertOk()->assertJsonPath('in_wishlist', false);
+    }
+
+    public function test_appointment_enquiry_is_stored_as_new_and_never_confirmed(): void
+    {
+        $this->post('/book-appointment', [
+            'patient_name' => 'Test Patient',
+            'phone' => '9876543210',
+            'department' => 'panchakarma',
+            'preferred_date' => now()->addDays(3)->toDateString(),
+            'consent' => '1',
+        ])->assertRedirect(route('enquiry.thanks', 'appointment'));
+
+        $enquiry = AppointmentEnquiry::firstOrFail();
+        $this->assertSame('new', $enquiry->status);
+        $this->assertMatchesRegularExpression('/^APT-\d{4}-[A-Z0-9]{5}$/', $enquiry->reference);
+        $this->get(route('enquiry.thanks', 'appointment'))->assertOk()->assertSee($enquiry->reference)->assertSee('not a confirmed appointment');
+    }
+
+    public function test_enquiry_requires_consent_and_blocks_honeypot(): void
+    {
+        $base = ['name' => 'Test Client', 'phone' => '9876543210', 'consent' => '1'];
+
+        $this->post('/wig-enquiry', array_merge($base, ['consent' => null]))->assertSessionHasErrors('consent');
+        $this->post('/wig-enquiry', array_merge($base, ['website' => 'http://spam.example']))->assertStatus(422);
+        $this->assertSame(0, WigEnquiry::count());
+
+        $this->post('/wig-enquiry', $base)->assertRedirect(route('enquiry.thanks', 'wig'));
+        $this->assertSame('new', WigEnquiry::firstOrFail()->status);
+    }
+
+    public function test_admin_area_is_protected(): void
+    {
+        $this->get('/admin')->assertRedirect(route('admin.login'));
+
+        $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden();
+    }
+}
