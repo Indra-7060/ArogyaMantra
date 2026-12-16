@@ -34,7 +34,6 @@
         <div class="mt-3 flex items-baseline gap-2">
             <span class="text-lg font-semibold text-burgundy-700">{{ money($product->effective_price) }}</span>
             @if ($product->is_on_sale)<span class="text-sm text-ink-muted line-through">{{ money($product->price) }}</span>@endif
-            @if ($product->is_sample)<span class="badge-sample ml-auto" title="Temporary demonstration price">Sample price</span>@endif
         </div>
         <div class="mt-auto pt-5">
             @if ($product->availability === 'on_request')

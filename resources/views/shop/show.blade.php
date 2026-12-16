@@ -79,7 +79,6 @@
                     <span class="text-3xl font-semibold text-burgundy-700" x-text="selected ? selected.price : @js(money($product->effective_price))">{{ money($product->effective_price) }}</span>
                     @if ($product->is_on_sale)<span class="text-lg text-ink-muted line-through">{{ money($product->price) }}</span>@endif
                     <span class="text-sm text-ink-muted">incl. of all taxes</span>
-                    @if ($product->is_sample)<span class="badge-sample" title="Prices and details are placeholders until confirmed by the clinic">Sample price — to be confirmed</span>@endif
                 </div>
                 <p class="mt-4 flex items-center gap-2 text-sm font-medium">
                     @if ($product->availability === 'on_request')

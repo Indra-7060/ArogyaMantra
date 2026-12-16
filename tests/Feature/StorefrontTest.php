@@ -60,7 +60,11 @@ class StorefrontTest extends TestCase
             $this->get($path)->assertOk();
         }
 
-        $this->get('/product/'.$this->product()->slug)->assertOk()->assertSee('Sample price');
+        $product = $this->product();
+        $this->get('/shop')->assertDontSee('Sample price');
+        $this->get('/product/'.$product->slug)->assertOk()
+            ->assertSee(money($product->effective_price))
+            ->assertDontSee('Sample price');
         $this->get('/this-page-does-not-exist')->assertNotFound();
     }
 
