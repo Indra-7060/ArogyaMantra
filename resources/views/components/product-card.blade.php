@@ -12,7 +12,6 @@
                 @if ($second)
                     <x-picture :src="$second->path" alt="" sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 90vw" class="absolute inset-0 opacity-0 transition duration-700 ease-out group-hover:scale-105 group-hover:opacity-100" />
                 @endif
-                @if ($primary->is_demo_image)<x-demo-chip label="Demo image" class="!right-2 !bottom-2 !px-2" />@endif
             @else
                 <x-image-placeholder :label="$product->name" />
             @endif

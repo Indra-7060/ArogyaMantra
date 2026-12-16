@@ -96,14 +96,17 @@ class DemoImageTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('Representative image');
     }
 
-    public function test_demo_product_images_are_labelled(): void
+    public function test_product_photos_render_without_demo_labels(): void
     {
         $product = Product::where('slug', 'mens-hair-wig-natural-look')->firstOrFail();
         $product->images()->delete();
         $product->images()->create(['path' => 'images/demo/hair-mens-styling.webp', 'alt' => 'Demo', 'sort_order' => 0, 'is_demo_image' => true]);
 
-        $this->get(route('shop.product', $product))->assertOk()->assertSee('Demo image — not the actual product');
-        $this->get(route('shop.collection', 'wigs-patches'))->assertOk()->assertSee('Demo image');
+        foreach ([route('shop.product', $product), route('shop.collection', 'wigs-patches')] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('images/demo/hair-mens-styling.webp', false)
+                ->assertDontSee('Demo image');
+        }
     }
 
     public function test_sample_testimonials_are_labelled_and_can_be_switched_off(): void

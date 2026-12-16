@@ -43,9 +43,6 @@
                         <x-image-placeholder :label="$product->name" />
                     @endforelse
                     @if ($product->is_on_sale)<span class="badge absolute top-4 left-4 bg-burgundy-600 text-white">Sale</span>@endif
-                    @foreach ($images as $i => $img)
-                        @if ($img->is_demo_image)<span x-show="active === {{ $i }}" @if ($i > 0) x-cloak @endif class="pointer-events-none absolute right-4 bottom-4 rounded-full bg-ink/55 px-3 py-1 text-base font-medium tracking-[0.14em] text-white uppercase backdrop-blur-sm">Demo image — not the actual product</span>@endif
-                    @endforeach
                     @if ($images->count() > 1)
                         <button type="button" @click="active = (active - 1 + {{ $images->count() }}) % {{ $images->count() }}" class="absolute top-1/2 left-3 -translate-y-1/2 rounded-full bg-white/85 p-2 text-ink shadow-soft backdrop-blur transition hover:bg-white" aria-label="Previous image"><i data-lucide="chevron-left" class="h-5 w-5"></i></button>
                         <button type="button" @click="active = (active + 1) % {{ $images->count() }}" class="absolute top-1/2 right-3 -translate-y-1/2 rounded-full bg-white/85 p-2 text-ink shadow-soft backdrop-blur transition hover:bg-white" aria-label="Next image"><i data-lucide="chevron-right" class="h-5 w-5"></i></button>
