@@ -82,6 +82,5 @@
                 <a class="hover:text-white" href="{{ route('legal', 'refund-policy') }}">Returns &amp; Refunds</a>
             </nav>
         </div>
-        <p class="container-site pb-6 text-base text-burgundy-100/50">{{ content('legal.disclaimer') }}</p>
     </div>
 </footer>

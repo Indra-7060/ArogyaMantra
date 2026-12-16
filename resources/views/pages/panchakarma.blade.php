@@ -16,7 +16,6 @@
                     @if ($service->image)
                         <div class="relative -mx-px -mt-px aspect-[16/10] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
                             <x-picture :src="$service->image" :alt="$service->name" sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 group-hover:scale-105" />
-                            @if ($service->is_demo_image)<x-demo-chip class="!right-2 !bottom-2 !px-2" label="Representative" />@endif
                         </div>
                     @endif
                     <div class="flex flex-1 flex-col p-7">
@@ -44,7 +43,6 @@
         @if (content('panchakarma.image'))
             <div class="photo-edge aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-lift lg:col-span-6 lg:rounded-[2rem]" data-reveal="image">
                 <x-picture :src="content('panchakarma.image')" alt="Calm Ayurvedic therapy room" sizes="(min-width:1024px) 560px, 92vw" />
-                @if (content_image_is_demo('panchakarma.image'))<x-demo-chip />@endif
             </div>
         @endif
         <div class="{{ content('panchakarma.image') ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3 text-center' }}" data-reveal>

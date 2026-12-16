@@ -1,10 +1,8 @@
-@props(['eyebrow' => null, 'title', 'subtitle' => null, 'image' => null, 'bg' => null, 'bgDemo' => false, 'bgKey' => null, 'breadcrumbs' => []])
+@props(['eyebrow' => null, 'title', 'subtitle' => null, 'image' => null, 'bg' => null, 'bgKey' => null, 'breadcrumbs' => []])
 {{-- Page header. `bg` = full-bleed background photograph (with scrim); `image` = framed photograph beside the text. --}}
 @php
-    // bgKey = an image content block (Admin → Website content); its demo flag adds the "Representative image" label.
     if (! $bg && $bgKey && content($bgKey)) {
         $bg = content($bgKey);
-        $bgDemo = content_image_is_demo($bgKey);
     }
     $dark = (bool) $bg;
     $image = $dark ? null : $image;
@@ -13,7 +11,6 @@
     @if ($dark)
         <div class="hero-media animate-hero-zoom" aria-hidden="true"><x-picture :src="$bg" alt="" sizes="100vw" :eager="true" data-parallax="0.06" /></div>
         <div class="hero-scrim" aria-hidden="true"></div>
-        @if ($bgDemo)<x-demo-chip />@endif
     @endif
     <div @class(['container-site grid items-center gap-10 lg:grid-cols-12', 'py-8 lg:py-12' => ! $dark, 'py-12 sm:py-14 lg:min-h-[18rem] lg:py-16' => $dark])>
         <div class="{{ $image ? 'lg:col-span-7' : 'lg:col-span-9' }} animate-fade-up">

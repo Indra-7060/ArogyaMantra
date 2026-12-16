@@ -15,7 +15,6 @@
             @if (content('skinergy.image'))
                 <div class="photo-edge mt-8 aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-soft" data-reveal="image">
                     <x-picture :src="content('skinergy.image')" alt="Skin care treatment" sizes="(min-width:1024px) 380px, 92vw" />
-                    @if (content_image_is_demo('skinergy.image'))<x-demo-chip />@endif
                 </div>
             @endif
         </div>
@@ -73,8 +72,7 @@
             <div class="grid gap-4 {{ $galleryGrid }}" data-reveal-stagger>
                 @foreach ($gallery as $g)
                     <figure class="photo-edge group {{ $gallery->count() <= 2 ? 'aspect-[4/3] rounded-[1.25rem]' : 'aspect-square rounded-2xl' }} overflow-hidden" data-reveal>
-                        <x-picture :src="$g->image" :alt="$g->alt ?: $g->title" sizes="(min-width:768px) {{ $gallery->count() <= 2 ? '45vw' : '25vw' }}, 50vw" class="transition-transform duration-700 group-hover:scale-105" />
-                        @if ($g->is_demo_image)<x-demo-chip class="!right-2 !bottom-2 !px-2" label="Representative" />@endif
+                        <x-picture :src="$g->image" :alt="$g->public_alt" sizes="(min-width:768px) {{ $gallery->count() <= 2 ? '45vw' : '25vw' }}, 50vw" class="transition-transform duration-700 group-hover:scale-105" />
                     </figure>
                 @endforeach
             </div>

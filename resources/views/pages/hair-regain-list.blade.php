@@ -6,7 +6,7 @@
     $heroKey = 'hair_regain.solution.'.(['hair-wigs' => 'natural_wigs', 'hair-patches' => 'mens_patches', 'hair-bonding' => 'bonding', 'hair-extensions' => 'extensions', 'hair-loss-treatments' => 'restoration'][$page] ?? 'natural_wigs');
 @endphp
 @section('content')
-<x-page-hero eyebrow="Hair Regain" :title="$title" :subtitle="$intro" :bg="content($heroKey) ?: content('hair_regain.hero_image')" :bg-demo="content($heroKey) ? content_image_is_demo($heroKey) : content_image_is_demo('hair_regain.hero_image')" :breadcrumbs="['Hair Regain' => route('hair-regain.index'), $title => null]">
+<x-page-hero eyebrow="Hair Regain" :title="$title" :subtitle="$intro" :bg="content($heroKey) ?: content('hair_regain.hero_image')" :breadcrumbs="['Hair Regain' => route('hair-regain.index'), $title => null]">
     <a href="#wig-enquiry" class="btn-gold"><i data-lucide="send" class="h-4 w-4"></i> Send an enquiry</a>
     <a href="{{ route('hair-regain.index') }}#solutions" class="btn-outline-light">All solutions</a>
 </x-page-hero>

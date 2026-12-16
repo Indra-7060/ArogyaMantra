@@ -4,7 +4,6 @@
     @if ($showImage)
         <div class="relative -mx-px -mt-px aspect-[16/10] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
             <x-picture :src="$service->image" :alt="$service->name" sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 ease-out group-hover:scale-105" />
-            @if ($service->is_demo_image)<x-demo-chip class="!right-2 !bottom-2 !px-2" label="Representative" />@endif
             <span class="absolute -bottom-5 left-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-4 border-white bg-burgundy-600 text-white shadow-soft"><i data-lucide="{{ $service->icon ?: 'leaf' }}" class="h-5 w-5"></i></span>
         </div>
     @endif

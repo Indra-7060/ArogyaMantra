@@ -8,9 +8,8 @@
     $firstWithImage = $services->first(fn ($s) => $s->image);
     $heroKey = ['skin-treatments' => 'skinergy.image', 'facilities' => 'skinergy.hero_image'][$page] ?? null;
     $heroBg = $heroKey && content($heroKey) ? content($heroKey) : $firstWithImage?->image;
-    $heroDemo = $heroKey && content($heroKey) ? content_image_is_demo($heroKey) : (bool) $firstWithImage?->is_demo_image;
 @endphp
-<x-page-hero eyebrow="Skinergy" :title="$title" :subtitle="$intro" :bg="$heroBg" :bg-demo="$heroDemo" :breadcrumbs="['Skinergy' => route('skinergy.index'), $title => null]">
+<x-page-hero eyebrow="Skinergy" :title="$title" :subtitle="$intro" :bg="$heroBg" :breadcrumbs="['Skinergy' => route('skinergy.index'), $title => null]">
     <a href="{{ route('appointment.create', ['department' => 'skinergy']) }}" class="btn-gold"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
     <a href="{{ route('skinergy.index') }}" class="btn-outline-light">About Skinergy</a>
 </x-page-hero>

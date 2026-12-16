@@ -21,7 +21,7 @@
 
 @section('content')
 <x-page-hero eyebrow="Hair Regain Clinic" title="Natural look. Carefree life." subtitle="Solutions for hair loss, balding in men and women, alopecia areata and dandruff — wigs, patches, toppers, bonding and extensions, with a natural look."
-             :bg="content('hair_regain.hero_image')" :bg-demo="content_image_is_demo('hair_regain.hero_image')" :breadcrumbs="['Hair Regain' => null]">
+             :bg="content('hair_regain.hero_image')" :breadcrumbs="['Hair Regain' => null]">
     <a href="#wig-enquiry" class="btn-gold"><i data-lucide="send" class="h-4 w-4"></i> Book a wig consultation</a>
     <a href="#solutions" class="btn-outline-light">Explore solutions <i data-lucide="arrow-down" class="h-4 w-4"></i></a>
 </x-page-hero>
@@ -61,7 +61,6 @@
                     @else
                         <div class="image-card-media bg-gradient-to-br from-burgundy-700 to-burgundy-900"></div>
                     @endif
-                    @if (content_image_is_demo("hair_regain.solution.$key"))<x-demo-chip class="!top-4 !right-4 !bottom-auto" />@endif
                     <h3 class="font-serif text-[1.65rem] leading-tight">{{ $title }}</h3>
                     <div class="image-card-more"><p class="overflow-hidden pt-2 text-base text-burgundy-50/85">{{ $desc }}</p></div>
                     <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-gold-300">Learn more <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
@@ -160,9 +159,8 @@
             <div class="grid gap-4 {{ $galleryGrid }}" data-reveal-stagger>
                 @foreach ($gallery as $g)
                     <figure class="photo-edge group aspect-[3/4] overflow-hidden rounded-[1.25rem]" data-reveal>
-                        <x-picture :src="$g->image" :alt="$g->alt ?: $g->title" sizes="(min-width:768px) 25vw, 50vw" class="transition-transform duration-700 group-hover:scale-105" />
-                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent p-4 pt-10 text-sm text-white">{{ $g->title }}</figcaption>
-                        @if ($g->is_demo_image)<x-demo-chip class="!top-3 !right-3 !bottom-auto !px-2" label="Representative" />@endif
+                        <x-picture :src="$g->image" :alt="$g->public_alt" sizes="(min-width:768px) 25vw, 50vw" class="transition-transform duration-700 group-hover:scale-105" />
+                        <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 to-transparent p-4 pt-10 text-sm text-white">{{ $g->public_title }}</figcaption>
                     </figure>
                 @endforeach
             </div>

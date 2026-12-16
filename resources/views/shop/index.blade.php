@@ -14,17 +14,16 @@
             @php
                 $wigCat = \App\Models\ProductCategory::active()->where('collection', 'wigs-patches')->where('image', '!=', '')->whereNotNull('image')->first();
                 $tiles = [
-                    ['ayurvedic', 'images/optimized/abhyanga-oil-classic.webp', false],
-                    ['hair-care', 'images/optimized/keshya-tail-box.webp', false],
-                    ['skin-care', 'images/optimized/chandan-facepack-top.webp', false],
-                    ['wigs-patches', $wigCat?->image, (bool) $wigCat?->is_demo_image],
+                    ['ayurvedic', 'images/optimized/abhyanga-oil-classic.webp'],
+                    ['hair-care', 'images/optimized/keshya-tail-box.webp'],
+                    ['skin-care', 'images/optimized/chandan-facepack-top.webp'],
+                    ['wigs-patches', $wigCat?->image],
                 ];
             @endphp
             <div class="mb-12 grid grid-cols-2 gap-4 lg:grid-cols-4" data-reveal-stagger>
-                @foreach ($tiles as [$slug, $img, $demo])
+                @foreach ($tiles as [$slug, $img])
                     <a href="{{ route('shop.collection', $slug) }}" class="image-card aspect-[4/3] flex-col justify-end p-4 sm:p-5" data-reveal>
                         @if ($img)<x-picture :src="$img" :alt="\App\Models\ProductCategory::COLLECTIONS[$slug]" sizes="(min-width:1024px) 300px, 46vw" />@else<div class="image-card-media bg-gradient-to-br from-burgundy-700 to-burgundy-900"></div>@endif
-                        @if ($demo)<x-demo-chip class="!top-2 !right-2 !bottom-auto !px-2" label="Representative" />@endif
                         <h2 class="font-serif text-xl text-white sm:text-2xl">{{ \App\Models\ProductCategory::COLLECTIONS[$slug] }}</h2>
                         <span class="mt-1 inline-flex items-center gap-1 text-xs font-medium tracking-wide text-gold-300 uppercase">Shop now <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
                     </a>

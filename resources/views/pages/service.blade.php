@@ -14,7 +14,7 @@
 @endphp
 
 @section('content')
-<x-page-hero :eyebrow="$parentLabel" :title="$service->name" :subtitle="$service->short_description" :bg="$service->image" :bg-demo="$service->is_demo_image" :breadcrumbs="[$parentLabel => $parentUrl, $service->name => null]">
+<x-page-hero :eyebrow="$parentLabel" :title="$service->name" :subtitle="$service->short_description" :bg="$service->image" :breadcrumbs="[$parentLabel => $parentUrl, $service->name => null]">
     <a href="{{ route('appointment.create', ['department' => $dept, 'treatment' => $service->name]) }}" class="btn-primary"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
 </x-page-hero>
 
@@ -26,7 +26,6 @@
                 <div class="photo-frame mb-8">
                     <div class="photo-frame-inner aspect-[2/1]" data-reveal="image">
                         <x-picture :src="$service->image" :alt="$service->name" sizes="(min-width:1024px) 900px, 92vw" />
-                        @if ($service->is_demo_image)<x-demo-chip />@endif
                     </div>
                 </div>
             @endif

@@ -20,7 +20,6 @@
         <div class="container-site mt-14">
             <div class="photo-edge h-72 overflow-hidden rounded-[1.5rem] shadow-lift sm:h-96 lg:rounded-[2rem]" data-reveal="image">
                 <x-picture :src="content('about.image')" alt="Ayurvedic herbal preparation" sizes="(min-width:1280px) 1200px, 94vw" data-parallax="0.05" class="scale-110" />
-                @if (content_image_is_demo('about.image'))<x-demo-chip />@endif
             </div>
         </div>
     @endif

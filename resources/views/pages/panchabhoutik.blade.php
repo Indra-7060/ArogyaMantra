@@ -26,7 +26,6 @@
         @if (content('panchabhoutik.image'))
             <div class="photo-edge min-h-72 overflow-hidden rounded-[var(--radius-card)] shadow-soft lg:col-span-4" data-reveal="image">
                 <x-picture :src="content('panchabhoutik.image')" alt="Herbs and Ayurvedic ingredients" sizes="(min-width:1024px) 400px, 92vw" class="absolute inset-0" />
-                @if (content_image_is_demo('panchabhoutik.image'))<x-demo-chip />@endif
             </div>
         @endif
         <div class="grid gap-6 {{ content('panchabhoutik.image') ? 'lg:col-span-8' : 'lg:col-span-12 md:grid-cols-2' }}" data-reveal-stagger>

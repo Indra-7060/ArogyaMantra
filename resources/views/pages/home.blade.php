@@ -3,9 +3,8 @@
 @section('meta_description', setting('meta_description'))
 
 @php
-    // Section photographs are editable under Admin → Website content. Demo (stock) photographs carry a "Representative image" label.
+    // Section photographs are editable under Admin → Website content.
     $photo = fn (string $key, string $fallback = '') => content($key) ?: $fallback;
-    $isDemo = fn (string $key) => content_image_is_demo($key);
     $heroImage = $photo('home.hero.image', 'images/optimized/abhyanga-tail-wood.webp');
     [$titleA, $titleB] = array_pad(explode('.', content('home.hero.title', 'Ancient Wisdom. Modern Wellness.'), 2), 2, '');
 @endphp
@@ -17,7 +16,6 @@
         <x-picture :src="$heroImage" alt="" sizes="100vw" :eager="true" data-parallax="0.08" />
     </div>
     <div class="hero-scrim" aria-hidden="true"></div>
-    @if ($isDemo('home.hero.image'))<x-demo-chip class="!bottom-24 lg:!bottom-28" />@endif
 
     <div class="container-site relative grid items-center gap-10 pt-12 pb-32 sm:pt-16 lg:min-h-[min(660px,calc(100svh-var(--header-h)))] lg:grid-cols-12 lg:pt-14 lg:pb-36">
         <div class="lg:col-span-7">
@@ -62,21 +60,20 @@
         <x-section-heading eyebrow="Our Specialities" title="Care for body, mind, skin and hair" subtitle="Four specialities under one roof, each guided by Dr. Vrushali Maisekar." />
         @php
             $specialities = [
-                ['Ayurveda & Panchakarma', 'Panchabhoutik Chikitsa, Agni-centred care and classical Panchakarma therapies.', route('treatments.panchakarma'), $photo('panchakarma.hero_image'), $isDemo('panchakarma.hero_image')],
-                ['Yoga Therapy', 'Special batches for PCOD, menopause, face yoga and weight loss.', route('treatments.yoga'), $photo('yoga.hero_image'), $isDemo('yoga.hero_image')],
-                ['Skinergy', 'The Soundarya Mantra — skin and hair concerns with modern and Ayurvedic care.', route('skinergy.index'), 'images/optimized/kumkumadi-cream.webp', false],
-                ['Hair Regain', 'Hair loss solutions — wigs, patches, toppers, bonding and extensions.', route('hair-regain.index'), $photo('hair_regain.hero_image'), $isDemo('hair_regain.hero_image')],
+                ['Ayurveda & Panchakarma', 'Panchabhoutik Chikitsa, Agni-centred care and classical Panchakarma therapies.', route('treatments.panchakarma'), $photo('panchakarma.hero_image')],
+                ['Yoga Therapy', 'Special batches for PCOD, menopause, face yoga and weight loss.', route('treatments.yoga'), $photo('yoga.hero_image')],
+                ['Skinergy', 'The Soundarya Mantra — skin and hair concerns with modern and Ayurvedic care.', route('skinergy.index'), 'images/optimized/kumkumadi-cream.webp'],
+                ['Hair Regain', 'Hair loss solutions — wigs, patches, toppers, bonding and extensions.', route('hair-regain.index'), $photo('hair_regain.hero_image')],
             ];
         @endphp
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
-            @foreach ($specialities as $i => [$t, $d, $u, $img, $demo])
+            @foreach ($specialities as $i => [$t, $d, $u, $img])
                 <a href="{{ $u }}" class="image-card aspect-[3/4] min-h-[26rem] w-full flex-col justify-end p-6 sm:min-h-0" data-reveal>
                     @if ($img)
                         <x-picture :src="$img" :alt="$t" sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 92vw" />
                     @else
                         <div class="image-card-media bg-gradient-to-br from-burgundy-700 to-burgundy-900"></div>
                     @endif
-                    @if ($demo)<x-demo-chip class="!top-4 !right-4 !bottom-auto" />@endif
                     <span class="font-serif text-lg text-gold-300">0{{ $i + 1 }}</span>
                     <h3 class="mt-1 font-serif text-[1.75rem] leading-tight">{{ $t }}</h3>
                     <div class="image-card-more"><p class="overflow-hidden pt-2 text-base text-burgundy-50/85">{{ $d }}</p></div>
@@ -115,7 +112,6 @@
             <div class="photo-frame mx-auto max-w-md lg:max-w-none">
                 <div class="photo-frame-inner aspect-[4/5] lg:aspect-square" data-reveal="image">
                     <x-picture :src="$photo('home.panchabhoutik.image', 'images/optimized/chyawanprash.webp')" alt="Natural elements — earth, water and plants" sizes="(min-width:1024px) 420px, 90vw" />
-                    @if ($isDemo('home.panchabhoutik.image'))<x-demo-chip />@endif
                 </div>
             </div>
         </div>
@@ -183,7 +179,6 @@
             ] as [$title, $sub, $key, $items, $url, $cta])
                 <article class="image-card min-h-[24rem] flex-col justify-end p-7 sm:min-h-[28rem] sm:p-9" data-reveal>
                     @if (content($key))<x-picture :src="content($key)" :alt="$title" sizes="(min-width:1024px) 620px, 94vw" />@else<div class="image-card-media bg-gradient-to-br from-leaf-700 to-burgundy-900"></div>@endif
-                    @if ($isDemo($key))<x-demo-chip class="!top-4 !right-4 !bottom-auto" />@endif
                     <p class="eyebrow mb-3 text-gold-300 before:bg-gold-300">{{ $sub }}</p>
                     <h3 class="font-serif text-4xl sm:text-5xl">{{ $title }}</h3>
                     <ul class="mt-6 flex flex-wrap gap-2">
@@ -220,7 +215,6 @@
         <div class="relative lg:col-span-6" data-reveal>
             <div class="photo-edge ml-auto aspect-[5/4] w-[88%] overflow-hidden rounded-[1.5rem] shadow-lift lg:rounded-[2rem]" data-reveal="image">
                 <x-picture :src="$photo('home.skinergy.image', 'images/optimized/kumkumadi-cream.webp')" alt="Professional facial skincare" sizes="(min-width:1024px) 540px, 85vw" />
-                @if ($isDemo('home.skinergy.image'))<x-demo-chip />@endif
             </div>
             <div class="photo-edge !absolute -bottom-8 left-0 w-[42%] overflow-hidden rounded-[1.5rem] shadow-lift ring-4 ring-ivory">
                 <div class="aspect-square"><x-picture src="images/optimized/chandan-facepack.webp" alt="Chandan Facepack — Ayurvedic cream" sizes="220px" /></div>
@@ -235,12 +229,10 @@
         <div class="grid grid-cols-5 gap-4 lg:col-span-6" data-reveal>
             <div class="photo-edge col-span-3 aspect-[3/4] overflow-hidden rounded-[1.5rem] shadow-lift lg:rounded-[2rem]" data-reveal="image">
                 <x-picture :src="$photo('home.hair_regain.image')" alt="Natural-look hair wig" sizes="(min-width:1024px) 330px, 55vw" />
-                @if ($isDemo('home.hair_regain.image'))<x-demo-chip />@endif
             </div>
             <div class="col-span-2 flex flex-col gap-4 pt-12">
                 <div class="photo-edge aspect-[3/4] overflow-hidden rounded-[1.5rem] shadow-lift">
                     <x-picture :src="$photo('home.hair_regain.image_2')" alt="Hair styling and fitting" sizes="(min-width:1024px) 220px, 36vw" />
-                    @if ($isDemo('home.hair_regain.image_2'))<x-demo-chip class="!right-2 !bottom-2 !px-2" label="Representative" />@endif
                 </div>
                 <div class="rounded-[1.5rem] border border-white/15 bg-white/5 p-4 text-center">
                     <p class="font-serif text-xl text-white">Natural look.</p>
@@ -312,11 +304,10 @@
         <div class="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] sm:gap-4 md:grid-flow-row-dense md:grid-cols-4" data-reveal-stagger>
             @foreach ($gallery as $i => $g)
                 <a href="{{ route('gallery') }}" class="photo-edge group overflow-hidden rounded-[1.25rem] bg-cream {{ $i === 0 ? 'col-span-2 row-span-2' : '' }} {{ $i === 2 ? 'md:row-span-2' : '' }} {{ $loop->last && $loop->count === 7 ? 'md:col-span-2' : '' }}" data-reveal>
-                    <x-picture :src="$g->image" :alt="$g->alt ?: $g->title" sizes="{{ $i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw' }}" class="transition-transform duration-700 group-hover:scale-105" />
+                    <x-picture :src="$g->image" :alt="$g->public_alt" sizes="{{ $i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw' }}" class="transition-transform duration-700 group-hover:scale-105" />
                     <span class="absolute inset-0 flex items-end bg-gradient-to-t from-ink/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <span class="text-sm font-medium text-white">{{ $g->title }}</span>
+                        <span class="text-sm font-medium text-white">{{ $g->public_title }}</span>
                     </span>
-                    @if ($g->is_demo_image)<x-demo-chip class="!right-2 !bottom-2 !px-2" label="Representative" />@endif
                 </a>
             @endforeach
         </div>
@@ -361,7 +352,6 @@
         <div class="grid items-stretch overflow-hidden rounded-[2rem] bg-cream lg:grid-cols-2" data-reveal>
             <div class="img-zoom relative aspect-[4/3] lg:aspect-auto lg:min-h-[24rem]">
                 <x-picture :src="$promo->image" :alt="$promo->title" sizes="(min-width:1024px) 50vw, 100vw" class="absolute inset-0" />
-                @if ($promo->is_demo_image)<x-demo-chip />@endif
             </div>
             <div class="flex flex-col justify-center p-8 lg:p-14">
                 <p class="eyebrow mb-3">Gifting</p>
@@ -400,7 +390,6 @@
         <div class="grid overflow-hidden rounded-[1.5rem] bg-white shadow-soft ring-1 ring-beige/70 ring-inset lg:grid-cols-12 lg:rounded-[2rem]" data-reveal>
             <div class="relative min-h-60 lg:col-span-5">
                 <x-picture :src="$photo('home.contact.image', 'images/optimized/gift-hamper-table.webp')" alt="Consultation desk" sizes="(min-width:1024px) 40vw, 100vw" class="absolute inset-0" />
-                @if ($isDemo('home.contact.image'))<x-demo-chip />@endif
             </div>
             <div class="grid gap-6 p-8 sm:grid-cols-2 lg:col-span-7 lg:p-12">
                 <div class="sm:col-span-2">

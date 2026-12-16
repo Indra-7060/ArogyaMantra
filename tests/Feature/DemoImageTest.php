@@ -76,7 +76,7 @@ class DemoImageTest extends TestCase
         $this->assertSame(['images/uploads/products/real.webp'], $product->images()->pluck('path')->all());
     }
 
-    public function test_demo_photographs_are_labelled_on_the_public_site(): void
+    public function test_demo_photographs_render_without_representative_badges(): void
     {
         // The seeded test database may already carry demo photographs; start from "no demo images anywhere".
         foreach (['content_blocks', 'services', 'gallery_items', 'banners', 'blog_posts', 'product_categories', 'product_images'] as $table) {
@@ -87,8 +87,8 @@ class DemoImageTest extends TestCase
         ContentBlock::updateOrCreate(['key' => 'home.hero.image'], ['group' => 'home', 'label' => 'Hero', 'type' => 'image', 'value' => 'images/demo/home-hero.webp', 'is_demo_image' => true]);
         Service::where('slug', 'abhyanga')->firstOrFail()->forceFill(['image' => 'images/demo/panchakarma-abhyanga.webp', 'is_demo_image' => true])->save();
 
-        $this->get('/')->assertOk()->assertSee('Representative image');
-        $this->get('/treatments/panchakarma')->assertOk()->assertSee('images/demo/panchakarma-abhyanga.webp', false)->assertSee('Representative');
+        $this->get('/')->assertOk()->assertSee('images/demo/home-hero.webp', false)->assertDontSee('Representative image')->assertDontSee('Information on this website is for general awareness only');
+        $this->get('/treatments/panchakarma')->assertOk()->assertSee('images/demo/panchakarma-abhyanga.webp', false)->assertDontSee('Representative');
 
         // A client photograph is not labelled.
         ContentBlock::where('key', 'home.hero.image')->first()->update(['value' => 'images/uploads/content/real.webp', 'is_demo_image' => false]); // model events clear the cache

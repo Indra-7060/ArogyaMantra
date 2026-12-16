@@ -12,7 +12,6 @@
         <div class="prose-am text-lg" data-reveal>{{ content_html('yoga.intro') }}<div class="mt-6 rounded-2xl border border-beige bg-white p-6">{{ content_html('doctor.yoga') }}</div></div>
         <figure class="image-card min-h-[20rem] flex-col justify-end p-8 text-center lg:min-h-[24rem] lg:p-12" data-reveal>
             @if (content('yoga.image'))<x-picture :src="content('yoga.image')" alt="Yoga therapy session" sizes="(min-width:1024px) 600px, 92vw" />@else<div class="image-card-media bg-gradient-to-br from-burgundy-700 to-burgundy-900"></div>@endif
-            @if (content_image_is_demo('yoga.image'))<x-demo-chip class="!top-4 !right-4 !bottom-auto" />@endif
             <p class="font-serif text-4xl text-white italic sm:text-5xl">“Yoga Samatvam Uchyate”</p>
             <figcaption class="mt-6 text-burgundy-50/90">{{ content('yoga.philosophy') }}</figcaption>
         </figure>
@@ -28,7 +27,6 @@
                     @if ($batch->image)
                         <div class="relative -mx-px -mt-px aspect-[4/3] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
                             <x-picture :src="$batch->image" :alt="$batch->name" sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 group-hover:scale-105" />
-                            @if ($batch->is_demo_image)<x-demo-chip class="!right-2 !bottom-2 !px-2" label="Representative" />@endif
                         </div>
                     @endif
                     <div class="flex flex-1 flex-col p-7">
