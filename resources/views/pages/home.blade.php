@@ -315,21 +315,18 @@
 </section>
 @endif
 
-{{-- ================= 13. TESTIMONIALS (genuine approved only; otherwise clearly labelled samples if enabled) ================= --}}
+{{-- ================= 13. TESTIMONIALS (genuine approved only; otherwise demo reviews if enabled) ================= --}}
 <section class="section bg-white">
     <div class="container-site">
+        @php
+            $isSampleSet = $testimonials->isEmpty() && $sampleTestimonials->isNotEmpty();
+            $shown = $isSampleSet ? $sampleTestimonials : $testimonials;
+        @endphp
         <x-section-heading eyebrow="Feedback from clients" title="In their words" />
-        @php $shown = $testimonials->isNotEmpty() ? $testimonials : $sampleTestimonials; $isSampleSet = $testimonials->isEmpty(); @endphp
         @if ($shown->isNotEmpty())
-            @if ($isSampleSet)
-                <p class="mx-auto -mt-6 mb-10 flex max-w-2xl items-center justify-center gap-2 rounded-full border border-dashed border-gold-500 bg-gold-300/15 px-4 py-2 text-center text-sm text-gold-600" data-reveal>
-                    <i data-lucide="info" class="h-4 w-4 shrink-0"></i> Sample placeholders for the website demonstration — not real patient reviews.
-                </p>
-            @endif
             <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
                 @foreach ($shown as $t)
                     <figure class="card card-hover relative flex flex-col p-8 {{ $isSampleSet ? 'border-dashed' : '' }}" data-reveal>
-                        @if ($isSampleSet)<span class="badge-sample absolute top-5 right-5">Sample</span>@endif
                         <i data-lucide="quote" class="h-8 w-8 text-gold-400"></i>
                         <blockquote class="mt-4 flex-1 text-ink-soft">{{ $t->content }}</blockquote>
                         <figcaption class="mt-6 flex items-center gap-3 border-t border-beige pt-4">

@@ -109,23 +109,23 @@ class DemoImageTest extends TestCase
         }
     }
 
-    public function test_sample_testimonials_are_labelled_and_can_be_switched_off(): void
+    public function test_sample_testimonials_use_the_client_feedback_heading_and_can_be_switched_off(): void
     {
         Testimonial::query()->update(['is_approved' => false]);
         $sample = Testimonial::where('is_sample', true)->firstOrFail();
 
         Setting::updateOrCreate(['key' => 'show_sample_testimonials'], ['group' => 'general', 'label' => 'Samples', 'type' => 'boolean', 'value' => '1']);
-        $this->get('/')->assertOk()->assertSee('not real patient reviews')->assertSee($sample->name);
+        $this->get('/')->assertOk()->assertSee('Feedback from clients')->assertDontSee('Demo feedback')->assertSee($sample->name)->assertSee($sample->content)->assertDontSee('Sample Patient')->assertDontSee('>Sample</span>', false);
 
         Setting::where('key', 'show_sample_testimonials')->first()->update(['value' => '0']);
-        $this->get('/')->assertOk()->assertDontSee('not real patient reviews')->assertDontSee($sample->name);
+        $this->get('/')->assertOk()->assertDontSee('Demo feedback')->assertDontSee($sample->name);
     }
 
     public function test_genuine_approved_testimonials_replace_samples(): void
     {
         Testimonial::create(['name' => 'Genuine Patient', 'content' => 'Real feedback.', 'rating' => 5, 'is_approved' => true, 'is_sample' => false, 'sort_order' => 1]);
 
-        $this->get('/')->assertOk()->assertSee('Genuine Patient')->assertDontSee('not real patient reviews');
+        $this->get('/')->assertOk()->assertSee('Genuine Patient')->assertSee('Feedback from clients')->assertDontSee('Demo feedback');
     }
 
     public function test_hair_regain_landing_lists_all_solutions(): void

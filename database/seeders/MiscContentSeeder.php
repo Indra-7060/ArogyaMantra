@@ -4,22 +4,13 @@ namespace Database\Seeders;
 
 use App\Models\Banner;
 use App\Models\GalleryItem;
-use App\Models\Testimonial;
 use Illuminate\Database\Seeder;
 
 class MiscContentSeeder extends Seeder
 {
     public function run(): void
     {
-        // Placeholder testimonials: NOT approved, never shown publicly until replaced with genuine, consented feedback.
-        foreach ([
-            ['Sample Patient A', 'Hadapsar, Pune', 'Panchakarma', 'SAMPLE — replace with genuine patient feedback received with consent.'],
-            ['Sample Patient B', 'Pune', 'Hair Regain', 'SAMPLE — replace with genuine client feedback received with consent.'],
-            ['Sample Patient C', 'Pune', 'Yoga Therapy', 'SAMPLE — replace with genuine patient feedback received with consent.'],
-        ] as $i => [$name, $loc, $service, $content]) {
-            Testimonial::updateOrCreate(['name' => $name], ['location' => $loc, 'service' => $service, 'content' => $content,
-                'is_approved' => false, 'is_sample' => true, 'sort_order' => $i]);
-        }
+        $this->call(DemoTestimonialSeeder::class);
 
         $gallery = [
             ['products', 'Arogya Mantra Abhyanga Tail', 'abhyanga-tail-wood'], ['products', 'Keshya Tail hair oil', 'keshya-tail-box'],

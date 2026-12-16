@@ -132,4 +132,10 @@ Before relying on a package's API, confirm its installed version:
 
 ## Git workflow
 
-After each completed change requested by the user, verify the work, commit the relevant files with a descriptive message, and push to the current branch on origin automatically. Keep secrets, local data, and unrelated edits out of commits. Never force-push. Report any push failure. Deploy to Hostinger only when explicitly requested.
+Save and verify edits locally by default. Wait for the user's explicit instruction before committing, pushing, or deploying.
+
+- **Commit** — Commit the requested changes locally and push to the current branch on GitHub (origin). Leave Hostinger unchanged.
+- **Deploy** — Back up the affected files, deploy the requested local changes to arogyamantra.co.in on Hostinger, and verify the live site. Leave Git history and GitHub unchanged.
+- **Commit and deploy** — Commit and push first, then deploy the same verified changes and check the live site.
+
+Exclude secrets, local data, and unrelated edits. Never force-push. Report any failure and which steps succeeded.
