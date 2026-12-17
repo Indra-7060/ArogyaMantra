@@ -149,7 +149,8 @@ class PageController extends Controller
 
     public function gallery()
     {
-        $items = GalleryItem::where('is_published', true)->orderBy('sort_order')->get();
+        // Real photographs come before representative stock photos that share a position.
+        $items = GalleryItem::where('is_published', true)->orderBy('sort_order')->orderBy('is_demo_image')->orderBy('id')->get();
 
         return view('pages.gallery', ['items' => $items, 'categories' => collect(GalleryItem::CATEGORIES)->only($items->pluck('category')->unique())]);
     }
