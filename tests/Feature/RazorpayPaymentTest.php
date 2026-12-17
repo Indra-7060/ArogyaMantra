@@ -149,6 +149,11 @@ class RazorpayPaymentTest extends TestCase
         config(['payments.razorpay.mode' => 'test']);
         $this->app['env'] = 'production';
         $this->assertFalse(app(RazorpayPaymentService::class)->gateway()->isConfigured());
+
+        // The owner can explicitly allow test-mode payments on the live site.
+        config(['payments.razorpay.allow_test_on_production' => true]);
+        $this->assertTrue(app(RazorpayPaymentService::class)->gateway()->isConfigured());
+        config(['payments.razorpay.allow_test_on_production' => false]);
         $this->app['env'] = 'testing';
         $this->assertTrue(app(RazorpayPaymentService::class)->gateway()->isConfigured());
     }

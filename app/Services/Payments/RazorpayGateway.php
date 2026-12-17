@@ -38,7 +38,7 @@ class RazorpayGateway implements PaymentGateway
         if (! str_starts_with($keyId, "rzp_{$mode}_")) {
             return "RAZORPAY_MODE is \"{$mode}\" but RAZORPAY_KEY_ID is not a {$mode}-mode key.";
         }
-        if ($mode === 'test' && app()->isProduction()) {
+        if ($mode === 'test' && app()->isProduction() && ! config('payments.razorpay.allow_test_on_production')) {
             // Test-mode payments move no real money; accepting them on the live site would ship unpaid orders.
             return 'Razorpay test mode is disabled on the production site.';
         }

@@ -16,6 +16,9 @@ return [
         'key_secret' => env('RAZORPAY_KEY_SECRET'),
         'webhook_secret' => env('RAZORPAY_WEBHOOK_SECRET'),
 
+        // Lets the production site take Razorpay test-mode payments (no real money moves). Off unless set explicitly.
+        'allow_test_on_production' => (bool) env('RAZORPAY_ALLOW_TEST_ON_PRODUCTION', false),
+
         'currency' => 'INR',
         'api_base' => 'https://api.razorpay.com/v1',
         'timeout' => 20,
