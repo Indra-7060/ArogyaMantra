@@ -276,7 +276,7 @@
        Logo rule: light surface → burgundy logo; dark surface → white logo.
          light    : default (the page starts on ivory/cream/white)
          dark     : the page starts with a dark photo hero  → body:has(main > .hero-photo:first-child)
-         scrolled : translucent deep burgundy (always dark)  → .is-scrolled
+         scrolled : frosted ivory glass (always light)       → .is-scrolled
        Colours come from the --hdr-* variables, so every element follows the state.
        --------------------------------------------------------------------------- */
     :root { --hdr-utility: 0px; --hdr-main: 80px; --header-h: calc(var(--hdr-utility) + var(--hdr-main)); }
@@ -290,7 +290,7 @@
         --hdr-badge-bg: var(--color-burgundy-600); --hdr-badge-fg: #fff;
         position: fixed; inset-inline: 0; top: 0; z-index: 40; color: var(--hdr-fg);
     }
-    body:has(main > .hero-photo:first-child) .site-header, .site-header.is-scrolled {
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) {
         --hdr-fg: #fff; --hdr-muted: rgb(252 244 242 / 0.82); --hdr-accent: var(--color-gold-300);
         --hdr-hover: rgb(255 255 255 / 0.1); --hdr-line: rgb(255 255 255 / 0.14);
         --hdr-cta-bg: var(--color-gold-500); --hdr-cta-fg: var(--color-burgundy-900); --hdr-cta-hover: var(--color-gold-400);
@@ -299,7 +299,7 @@
     /* Background layer (kept off the <header> itself so backdrop-filter never traps the fixed mobile menu). */
     .site-header-bg {
         position: absolute; inset: 0; z-index: -1; pointer-events: none;
-        background-color: rgb(66 5 4 / 0);
+        background-color: rgb(251 247 240 / 0);
         transition: background-color 350ms var(--ease-soft), box-shadow 350ms var(--ease-soft), backdrop-filter 350ms var(--ease-soft);
     }
     /* Over a photo, a soft top shade keeps the white logo, links and icons readable on bright parts of the image. */
@@ -307,8 +307,8 @@
         background-image: linear-gradient(180deg, rgb(42 8 6 / 0.55) 0%, rgb(42 8 6 / 0.18) 70%, rgb(42 8 6 / 0) 100%);
     }
     .site-header.is-scrolled .site-header-bg {
-        background-color: rgb(66 5 4 / 0.9); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-        box-shadow: 0 10px 28px -20px rgb(0 0 0 / 0.55);
+        background-color: rgb(251 247 240 / 0.86); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+        box-shadow: 0 10px 30px -22px rgb(46 36 33 / 0.35);
     }
     .site-header-utility {
         height: var(--hdr-utility); overflow: hidden; color: var(--hdr-muted); border-bottom: 1px solid var(--hdr-line);
@@ -326,8 +326,8 @@
     }
     /* Logo cross-fade: both files share one box, only the matching one is visible. */
     .logo-auto .logo-white { opacity: 0; }
-    body:has(main > .hero-photo:first-child) .site-header .logo-auto .logo-white, .site-header.is-scrolled .logo-auto .logo-white { opacity: 1; }
-    body:has(main > .hero-photo:first-child) .site-header .logo-auto .logo-burgundy, .site-header.is-scrolled .logo-auto .logo-burgundy { opacity: 0; }
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) .logo-auto .logo-white { opacity: 1; }
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) .logo-auto .logo-burgundy { opacity: 0; }
 
     .site-header .nav-link { color: var(--hdr-fg); transition: color 200ms ease-out; }
     .site-header .nav-link:hover, .site-header .nav-link.is-active { color: var(--hdr-accent); }
@@ -337,7 +337,7 @@
        menu and actions read as three separate parts. Colours follow the header state (--hdr-line / --hdr-pill-bg). */
     .site-header { --hdr-pill-bg: rgb(255 255 255 / 0.55); --hdr-pill-line: var(--hdr-line); --hdr-pill-shadow: none; }
     /* Over a photo or the scrolled header: dark frosted glass. */
-    body:has(main > .hero-photo:first-child) .site-header, .site-header.is-scrolled {
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) {
         --hdr-pill-bg: rgb(12 4 3 / 0.38); --hdr-pill-line: rgb(255 255 255 / 0.16);
         --hdr-pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px -12px rgb(0 0 0 / 0.5);
     }
@@ -360,7 +360,7 @@
         --hdr-menu-hover-bg: rgb(184 149 74 / 0.12); --hdr-menu-hover-fg: var(--color-burgundy-700);
         --hdr-menu-shadow: 0 18px 40px -18px rgb(60 20 15 / 0.35);
     }
-    body:has(main > .hero-photo:first-child) .site-header, .site-header.is-scrolled {
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) {
         --hdr-menu-bg: rgb(40 9 7 / 0.94); --hdr-menu-line: rgb(255 255 255 / 0.14); --hdr-menu-fg: rgb(252 244 242 / 0.86);
         --hdr-menu-hover-bg: rgb(255 255 255 / 0.08); --hdr-menu-hover-fg: var(--color-gold-300);
         --hdr-menu-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 22px 44px -16px rgb(0 0 0 / 0.6);

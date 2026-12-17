@@ -36,7 +36,7 @@
     Transparent header. It is fixed over the top of the page and has three looks, chosen in CSS (app.css → "Site header"):
       • light  — page starts on a light surface: transparent, burgundy logo, dark text;
       • dark   — page starts with a dark photo hero (main > .hero-photo:first-child): transparent, white logo, white text;
-      • scrolled — translucent deep burgundy with blur, white logo, white text, utility row folded away.
+      • scrolled — frosted ivory glass with blur, burgundy logo, dark text, utility row folded away.
 --}}
 <header x-data="{ mobile: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24"
         class="site-header" :class="scrolled && 'is-scrolled'">
