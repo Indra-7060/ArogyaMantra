@@ -67,7 +67,12 @@
                         @empty
                             <p class="text-burgundy-700">No payment method is currently available. Please contact the clinic to place your order.</p>
                         @endforelse
-                        @unless (isset($methods['online']))<p class="text-sm text-ink-muted"><i data-lucide="info" class="mr-1 inline h-4 w-4"></i> Online payment (UPI, cards, net banking) is not available at the moment@if (isset($methods['cod'])) — please choose Cash on Delivery@endif.</p>@endunless
+                        @unless (isset($methods['online']))
+                            <p class="text-sm text-ink-muted">
+                                <i data-lucide="info" class="mr-1 inline h-4 w-4"></i>
+                                Online payment (UPI, cards, net banking) is not available at the moment{{ isset($methods['cod']) ? ' — please choose Cash on Delivery' : '' }}.
+                            </p>
+                        @endunless
                         @error('payment_method')<p class="form-error">{{ $message }}</p>@enderror
                     </div>
                     <x-field name="notes" label="Order notes (optional)" type="textarea" rows="3" class="mt-6" placeholder="Delivery instructions, landmark, etc." />

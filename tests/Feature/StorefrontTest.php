@@ -199,6 +199,17 @@ class StorefrontTest extends TestCase
         $this->getJson('/cart/data')->assertJsonPath('totals.count', 0);
     }
 
+    public function test_checkout_explains_when_online_payment_is_unavailable(): void
+    {
+        config(['payments.razorpay.key_id' => null, 'payments.razorpay.key_secret' => null]);
+        $this->postJson('/cart/add', ['product_id' => $this->product()->id])->assertOk();
+
+        $this->get('/checkout')->assertOk()
+            ->assertSee('is not available at the moment — please choose Cash on Delivery.', false)
+            ->assertDontSee('@if', false)
+            ->assertDontSee('@endif', false);
+    }
+
     public function test_order_confirmation_requires_owner_or_token(): void
     {
         $this->postJson('/cart/add', ['product_id' => $this->product()->id])->assertOk();
