@@ -7,7 +7,7 @@
     <a href="{{ route('appointment.create', ['department' => 'panchakarma']) }}" class="btn-primary">Book a Panchakarma consultation</a>
 </x-page-hero>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site">
         <x-section-heading eyebrow="Therapies" title="Panchakarma therapies" subtitle="Each therapy is chosen by the doctor according to your condition." />
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
@@ -53,6 +53,8 @@
         </div>
     </div>
 </section>
+
+<x-treatment-products :products="$products" background="bg-texture" title="Products used in Panchakarma care" subtitle="Ayurvedic preparations from Arogya Mantra that go with these therapies." :shop-url="route('shop.collection', 'ayurvedic')" />
 
 <x-faq-list :faqs="$faqs" />
 <x-cta-band department="panchakarma" />

@@ -7,7 +7,7 @@
     <a href="{{ route('appointment.create', ['department' => 'yoga']) }}" class="btn-primary">Enquire about a batch</a>
 </x-page-hero>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site grid items-center gap-12 lg:grid-cols-2">
         <div class="prose-am text-lg" data-reveal>{{ content_html('yoga.intro') }}<div class="mt-6 rounded-2xl border border-beige bg-white p-6">{{ content_html('doctor.yoga') }}</div></div>
         <figure class="image-card min-h-[20rem] flex-col justify-end p-8 text-center lg:min-h-[24rem] lg:p-12" data-reveal>
@@ -18,7 +18,7 @@
     </div>
 </section>
 
-<section class="bg-texture py-12 lg:py-16">
+<section class="section bg-texture">
     <div class="container-site">
         <x-section-heading eyebrow="Special Batches" title="Yoga sessions designed around your needs" />
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
@@ -41,7 +41,7 @@
     </div>
 </section>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
             <p class="eyebrow mb-4">Session Enquiry</p>
@@ -53,6 +53,8 @@
         </div>
     </div>
 </section>
+
+<x-treatment-products :products="$products" title="Products for your practice" />
 
 <x-faq-list :faqs="$faqs" />
 @endsection

@@ -18,7 +18,7 @@
     <a href="{{ route('appointment.create', ['department' => $dept, 'treatment' => $service->name]) }}" class="btn-primary"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
 </x-page-hero>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     {{-- Photo and description on the left; "Helpful in" and the consultation card on the right (sticky), so the two columns stay balanced, so neither column leaves a large empty area. --}}
     <div class="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-8" data-reveal>
@@ -29,10 +29,21 @@
                     </div>
                 </div>
             @endif
-            <div class="prose-am text-lg">{{ rich_text($service->description) }}</div>
-            @if ($service->needs_review)
-                <p class="mt-6 flex items-start gap-2 rounded-xl border border-dashed border-gold-400 bg-gold-300/15 px-4 py-3 text-sm text-ink-soft"><i data-lucide="info" class="mt-0.5 h-4 w-4 shrink-0 text-gold-600"></i> This information is general and is being reviewed by the clinic. Treatment is advised only after a personal consultation.</p>
+            @php
+                $sections = rich_text_headings($service->description);
+            @endphp
+            @if (count($sections) >= 3)
+                {{-- Quick links to each part of a longer description (What is it, Benefits, Precautions …). --}}
+                <nav class="mb-8 rounded-2xl border border-beige bg-white/70 p-4 sm:p-5" aria-label="On this page">
+                    <p class="eyebrow mb-3">On this page</p>
+                    <ul class="flex flex-wrap gap-2">
+                        @foreach ($sections as $id => $heading)
+                            <li><a href="#{{ $id }}" class="inline-block rounded-full border border-sand bg-white px-3.5 py-1.5 text-sm text-ink-soft transition-colors hover:border-burgundy-300 hover:text-burgundy-700">{{ $heading }}</a></li>
+                        @endforeach
+                    </ul>
+                </nav>
             @endif
+            <div class="prose-am treatment-prose text-lg">{{ rich_text($service->description, anchors: true) }}</div>
         </div>
         <aside class="space-y-6 lg:sticky lg:top-28 lg:col-span-4" data-reveal>
             @if ($service->helpful_for)
@@ -53,6 +64,8 @@
         </aside>
     </div>
 </section>
+
+<x-treatment-products :products="$products" eyebrow="From our shop" :title="'Products for '.$service->name" subtitle="Products from our shop that go with this treatment. The doctor will advise what suits you." />
 
 @if ($related->isNotEmpty())
 <section class="section bg-texture">

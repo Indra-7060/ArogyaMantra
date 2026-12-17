@@ -3,7 +3,7 @@
 @section('meta_description', 'Articles on Ayurveda, Panchakarma, Yoga, skin care, hair care and wellness from Arogya Mantra, Hadapsar, Pune.')
 @section('content')
 <x-page-hero eyebrow="Blog" :title="$category?->name ?? 'Wellness Journal'" subtitle="Reading on Ayurveda, Panchakarma, Yoga, skin and hair care." bg-key="panchabhoutik.image" :breadcrumbs="array_filter(['Blog' => $category ? route('blog.index') : null] + ($category ? [$category->name => null] : []), fn ($v) => true)" />
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-9">
             @if (request('q'))<p class="mb-6 text-ink-muted">Results for “{{ request('q') }}”</p>@endif

@@ -5,7 +5,7 @@
 @section('content')
 <x-page-hero eyebrow="Contact" title="We'd love to hear from you" subtitle="Questions about treatments, products or orders — send us a message and our team will get back to you."  bg-key="contact.image" :breadcrumbs="['Contact' => null]" />
 
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <aside class="space-y-5 lg:col-span-5" data-reveal-stagger>
             <div class="card flex gap-4 p-6" data-reveal><span class="h-fit rounded-full bg-burgundy-50 p-3 text-burgundy-600"><i data-lucide="map-pin" class="h-5 w-5"></i></span><div><h2 class="font-sans text-base font-semibold">Clinic address</h2><p class="mt-1 whitespace-pre-line text-ink-soft">{{ setting('address_line') }}</p>@if (setting('google_maps_url'))<a href="{{ setting('google_maps_url') }}" target="_blank" rel="noopener" class="link-arrow mt-2 text-sm">Get directions <i data-lucide="external-link" class="h-4 w-4"></i></a>@endif</div></div>
@@ -29,7 +29,7 @@
     </div>
 </section>
 
-<section>
+<section class="section">
     <div class="container-site">
         @if (setting('google_maps_embed') && str_starts_with(setting('google_maps_embed'), 'https://www.google.com/maps/embed'))
             <iframe src="{{ setting('google_maps_embed') }}" class="h-96 w-full rounded-[var(--radius-card)] border border-beige" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to Arogya Mantra clinic"></iframe>

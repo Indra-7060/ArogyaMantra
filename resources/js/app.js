@@ -10,7 +10,7 @@ import {
     ClipboardList, Image, FileText, Settings, Megaphone, CircleHelp, Inbox, Scale, Filter, SlidersHorizontal, Eye, EyeOff, Pencil,
     Archive, RotateCcw, Upload, ExternalLink, Info, AlertTriangle, Sprout, Gem, Home, Clipboard, Receipt, Store, Gift, Lock,
     ChevronUp, MoveRight, Send, Wallet, Banknote, Ellipsis, Flame, Mountain, Orbit, ArrowUpRight, Images, ArrowDown,
-    CreditCard, XCircle, RefreshCw,
+    CreditCard, XCircle, RefreshCw, Pause, Play,
 } from 'lucide';
 
 window.Alpine = Alpine;
@@ -25,7 +25,7 @@ const icons = {
     LogOut, LayoutDashboard, ShoppingCart, Tag, Boxes, ClipboardList, Image, FileText, Settings, Megaphone, CircleHelp,
     Inbox, Scale, Filter, SlidersHorizontal, Eye, EyeOff, Pencil, Archive, RotateCcw, Upload, ExternalLink, Info, AlertTriangle, Sprout,
     Gem, Home, Clipboard, Receipt, Store, Gift, Lock, ChevronUp, MoveRight, Send, Wallet, Banknote, Ellipsis, Flame, Mountain, Orbit,
-    ArrowUpRight, Images, ArrowDown, CreditCard, XCircle, RefreshCw,
+    ArrowUpRight, Images, ArrowDown, CreditCard, XCircle, RefreshCw, Pause, Play,
 };
 const renderIcons = () => createIcons({ icons, attrs: { 'stroke-width': 1.6, 'aria-hidden': 'true' } });
 window.renderIcons = renderIcons;
@@ -172,6 +172,104 @@ function initCounters() {
     }, { threshold: 0.6 });
     els.forEach((el) => io.observe(el));
 }
+
+/**
+ * Home hero slideshow: whole slides (photo + copy) move sideways by themselves every 6 s, always forwards.
+ * A copy of the first slide sits after the last one: the show slides onto that copy, then jumps (without
+ * animation) back to the real first slide, so it never rewinds through every slide. No on-screen controls.
+ * It waits while keyboard focus is inside and while the tab is hidden. Off for reduced motion.
+ */
+Alpine.data('heroCarousel', (count) => ({
+    index: 0,
+    count,
+    timer: null,
+    focused: false,
+    jumping: false,
+    stopped: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    init() {
+        if (this.count > 1) this.appendFirstSlideCopy();
+        this.start();
+        document.addEventListener('visibilitychange', () => (document.hidden ? this.stop() : this.start()));
+        // Fetch the other slides' photos shortly after load so they are ready before they slide in.
+        setTimeout(() => this.$el.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; }), 1200);
+    },
+    appendFirstSlideCopy() {
+        const copy = this.$refs.track.firstElementChild.cloneNode(true);
+        [copy, ...copy.querySelectorAll('*')].forEach((el) => [...el.attributes]
+            .filter((attr) => /^(x-|:|@)/.test(attr.name))
+            .forEach((attr) => el.removeAttribute(attr.name)));
+        copy.setAttribute('aria-hidden', 'true');
+        copy.inert = true;
+        copy.querySelector('h1')?.setAttribute('role', 'presentation');
+        this.$refs.track.appendChild(copy);
+    },
+    start() {
+        if (this.count < 2 || this.timer) return;
+        this.timer = setInterval(() => {
+            if (this.focused || this.stopped || document.hidden) return;
+            if (this.index >= this.count) { this.loopBack(); return; }
+            this.index += 1;
+        }, 6000);
+    },
+    stop() { clearInterval(this.timer); this.timer = null; },
+    // After sliding onto the copy of the first slide, jump to the real one without animation.
+    loopBack() {
+        if (this.index < this.count) return;
+        this.jumping = true;
+        this.index = 0;
+        this.$nextTick(() => {
+            this.$refs.track.getBoundingClientRect();
+            requestAnimationFrame(() => { this.jumping = false; });
+        });
+    },
+}));
+
+/**
+ * Featured products slider: the row glides left at a constant speed without stopping, like a marquee.
+ * The cards are rendered twice; once the row has moved by one full set it wraps back by exactly that
+ * distance, which looks identical, so the motion is seamless and endless. No on-screen controls.
+ * Stays still when every card already fits, while keyboard focus is inside, and for reduced motion.
+ */
+Alpine.data('productSlider', (count) => ({
+    count,
+    offset: 0,
+    loopWidth: 0,
+    fits: true,
+    focused: false,
+    speed: 40, // pixels per second
+    stopped: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    init() {
+        // The copies are only for the loop: keep them out of the keyboard tab order.
+        this.$el.querySelectorAll('[data-slider-copy] a, [data-slider-copy] button').forEach((el) => el.setAttribute('tabindex', '-1'));
+        this.measure();
+        new ResizeObserver(() => this.measure()).observe(this.$el);
+        let last = performance.now();
+        const frame = (now) => {
+            const elapsed = Math.min(now - last, 100); // a long gap (hidden tab) must not jump the row
+            last = now;
+            if (!this.fits && !this.focused && !this.stopped && this.loopWidth > 0) {
+                this.offset = (this.offset + (this.speed * elapsed) / 1000) % this.loopWidth;
+                this.$refs.track.style.transform = `translate3d(${-this.offset}px, 0, 0)`;
+            }
+            requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+    },
+    measure() {
+        const track = this.$refs.track;
+        const copy = track.querySelector('[data-slider-copy]');
+        if (!copy) return;
+        // Distance from the first card to its copy = one full set of cards including gaps.
+        this.loopWidth = copy.offsetLeft - track.firstElementChild.offsetLeft;
+        this.fits = this.loopWidth <= this.$el.clientWidth + 1;
+        if (this.fits) {
+            this.offset = 0;
+            track.style.transform = '';
+        } else {
+            this.offset %= this.loopWidth;
+        }
+    },
+}));
 
 document.documentElement.classList.add('js');
 document.addEventListener('DOMContentLoaded', () => { renderIcons(); initReveal(); initParallax(); initCounters(); });

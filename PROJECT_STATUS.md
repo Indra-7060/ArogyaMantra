@@ -26,7 +26,7 @@ _Last updated: 14 Dec 2026 · Environment: local development only (not deployed,
 **Done**
 - Laravel 13 installed into the existing folder. The existing `.git` was preserved: no new repository, no commits, remote untouched.
 - MySQL 8.4 database `arogya_mantra` with its own user. Separate `arogya_mantra_test` database for tests.
-- Vite 8, Tailwind CSS v4 and Alpine.js. Fonts (Cormorant Garamond and Jost) are self-hosted at build time.
+- Vite 8, Tailwind CSS v4 and Alpine.js. Fonts (Playfair Display for headings, Lato for body text) are self-hosted at build time.
 - Brand theme taken from the logo: burgundy (#870706), leaf green, ivory/cream/beige and gold accents.
 - `.env` holds all secrets and is git-ignored. `.env.example` contains placeholders only.
 

@@ -6,6 +6,7 @@ use App\Models\AppointmentEnquiry;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\Service;
 use App\Models\User;
 use App\Models\WigEnquiry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,6 +67,35 @@ class StorefrontTest extends TestCase
             ->assertSee(money($product->effective_price))
             ->assertDontSee('Sample price');
         $this->get('/this-page-does-not-exist')->assertNotFound();
+    }
+
+    public function test_home_hero_is_a_slideshow_of_clinic_sections(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('aria-roledescription="carousel"', false)
+            ->assertSeeInOrder(['Ancient Wisdom.', 'Panchakarma.', 'The Soundarya Mantra.', 'Carefree life.', 'Prepared by Arogya Mantra.'])
+            ->assertSee(route('treatments.panchakarma'))
+            ->assertSee(route('skinergy.index'))
+            ->assertSee(route('hair-regain.index'))
+            ->assertSee(route('shop.index'));
+    }
+
+    public function test_treatment_pages_show_detailed_sections_with_quick_links(): void
+    {
+        $html = $this->get(route('services.show', 'vaman'))->assertOk()
+            // The client's own opening text is kept, followed by the researched sections.
+            ->assertSeeInOrder(['Vaman is a cleansing process.', 'What is Vaman?', 'How it is done', 'Precautions'])
+            ->assertSee('On this page')
+            ->getContent();
+
+        $this->assertStringContainsString('href="#how-it-is-done"', $html);
+        $this->assertStringContainsString('<h3 id="how-it-is-done">', $html);
+
+        // Every treatment page renders, and every treatment now has "Helpful in" points.
+        foreach (Service::where('is_published', true)->get() as $service) {
+            $this->get(route('services.show', $service))->assertOk()->assertSee('On this page');
+            $this->assertNotEmpty($service->helpful_for, $service->slug);
+        }
     }
 
     public function test_hair_regain_sub_pages_show_only_their_own_services(): void

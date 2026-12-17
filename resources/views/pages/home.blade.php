@@ -5,53 +5,103 @@
 @php
     // Section photographs are editable under Admin → Website content.
     $photo = fn (string $key, string $fallback = '') => content($key) ?: $fallback;
-    $heroImage = $photo('home.hero.image', 'images/optimized/abhyanga-tail-wood.webp');
     [$titleA, $titleB] = array_pad(explode('.', content('home.hero.title', 'Ancient Wisdom. Modern Wellness.'), 2), 2, '');
+
+    // Hero slideshow. Every line of copy comes from the matching page of this website; photos are the same
+    // ones those pages use (editable under Admin → Website content). Slide 1 is the original home hero.
+    $heroSlides = [
+        [
+            'eyebrow' => content('home.hero.eyebrow'),
+            'title' => [$titleA.'.', trim($titleB)],
+            'text' => content('home.hero.subtitle'),
+            'image' => $photo('home.hero.image', 'images/optimized/abhyanga-tail-wood.webp'),
+            'primary' => ['Book an Appointment', route('appointment.create'), 'calendar'],
+            'secondary' => ['Explore our services', '#specialities'],
+            'link' => '#specialities',
+            'chips' => [['Panchakarma', route('treatments.panchakarma')], ['Yoga Therapy', route('treatments.yoga')], ['Skinergy', route('skinergy.index')], ['Hair Regain', route('hair-regain.index')]],
+        ],
+        [
+            'eyebrow' => 'Treatments',
+            'title' => ['Ayurveda &', 'Panchakarma.'],
+            'text' => \Illuminate\Support\Str::of(content('panchakarma.intro'))->before('. ')->finish('.')->toString(),
+            'image' => $photo('panchakarma.hero_image', 'images/optimized/abhyanga-tail-wood.webp'),
+            'primary' => ['Explore Panchakarma', route('treatments.panchakarma'), 'leaf'],
+            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'link' => route('treatments.panchakarma'),
+            'chips' => [['Panchabhoutik Chikitsa', route('treatments.panchabhoutik')], ['Panchakarma', route('treatments.panchakarma')], ['Yoga Therapy', route('treatments.yoga')]],
+        ],
+        [
+            'eyebrow' => 'Skinergy',
+            'title' => ['Skinergy.', content('skinergy.tagline', 'The Soundarya Mantra').'.'],
+            'text' => 'Skin and cosmetology care — pimples, pigmentation, dark circles, skin sagging, hair loss and dandruff.',
+            'image' => $photo('skinergy.hero_image', 'images/optimized/kumkumadi-cream.webp'),
+            'primary' => ['Explore Skinergy', route('skinergy.index'), 'sparkles'],
+            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'link' => route('skinergy.index'),
+            'chips' => [['Skin Treatments', route('skinergy.page', 'skin-treatments')], ['Hair Treatments', route('skinergy.page', 'hair-treatments')], ['Advanced Facilities', route('skinergy.page', 'facilities')]],
+        ],
+        [
+            'eyebrow' => 'Hair Regain Clinic',
+            'title' => ['Natural look.', 'Carefree life.'],
+            'text' => 'Solutions for hair loss, balding in men and women, alopecia areata and dandruff — wigs, patches, toppers, bonding and extensions, with a natural look.',
+            'image' => $photo('hair_regain.hero_image'),
+            'primary' => ['Explore Hair Regain', route('hair-regain.index'), 'scissors'],
+            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'link' => route('hair-regain.index'),
+            'chips' => [['Hair Wigs', route('hair-regain.page', 'hair-wigs')], ['Hair Patches', route('hair-regain.page', 'hair-patches')], ['Hair Bonding', route('hair-regain.page', 'hair-bonding')], ['Hair Extensions', route('hair-regain.page', 'hair-extensions')]],
+        ],
+        [
+            'eyebrow' => 'Shop',
+            'title' => ['Ayurvedic Products.', 'Prepared by Arogya Mantra.'],
+            'text' => 'Ayurvedic oils, preparations, skin care and hair care — prepared by Arogya Mantra.',
+            'image' => 'images/optimized/gift-kit-products.webp',
+            'primary' => ['Shop all products', route('shop.index'), 'shopping-bag'],
+            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'link' => route('shop.index'),
+            'chips' => [['Ayurvedic Products', route('shop.collection', 'ayurvedic')], ['Hair Care', route('shop.collection', 'hair-care')], ['Skin Care', route('shop.collection', 'skin-care')], ['Hair Wigs & Patches', route('shop.collection', 'wigs-patches')]],
+        ],
+    ];
+    $heroSlides = array_values(array_filter($heroSlides, fn (array $slide): bool => filled($slide['image'])));
 @endphp
 
 @section('content')
-{{-- ================= 1. HERO ================= --}}
-<section class="hero-photo">
-    <div class="hero-media animate-hero-zoom" aria-hidden="true">
-        <x-picture :src="$heroImage" alt="" sizes="100vw" :eager="true" data-parallax="0.08" />
-    </div>
-    <div class="hero-scrim" aria-hidden="true"></div>
+{{-- ================= 1. HERO (full-width slideshow) ================= --}}
+<section class="hero-photo" x-data="heroCarousel({{ count($heroSlides) }})"
+         @focusin="focused = $event.target.matches(':focus-visible')" @focusout="focused = false"
+         role="region" aria-roledescription="carousel" aria-label="Arogya Mantra highlights">
+    <div x-ref="track" class="hero-carousel-track" :style="{ transform: `translateX(-${index * 100}%)`, transition: jumping ? 'none' : '' }" @transitionend.self="loopBack()">
+        @foreach ($heroSlides as $i => $slide)
+            <div class="hero-carousel-slide" role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count($heroSlides) }}"
+                 @if ($i > 0) aria-hidden="true" inert @endif :aria-hidden="index !== {{ $i }}" :inert="index !== {{ $i }}">
+                {{-- A click anywhere on the slide opens its page (keyboard users use the slide's own buttons). --}}
+                <a href="{{ $slide['link'] }}" class="hero-carousel-link" tabindex="-1" aria-hidden="true"></a>
+                <div class="hero-media" aria-hidden="true">
+                    <x-picture :src="$slide['image']" alt="" sizes="100vw" :eager="$i === 0" />
+                </div>
+                <div class="hero-scrim" aria-hidden="true"></div>
 
-    <div class="container-site relative grid items-center gap-10 pt-12 pb-32 sm:pt-16 lg:min-h-[min(660px,calc(100svh-var(--header-h)))] lg:grid-cols-12 lg:pt-14 lg:pb-36">
-        <div class="lg:col-span-7">
-            <p class="eyebrow animate-fade-in text-gold-300 before:bg-gold-300">{{ content('home.hero.eyebrow') }}</p>
-            <h1 class="heading-2xl mt-6 animate-fade-up" style="animation-delay:120ms">
-                {{ $titleA }}.<br><em class="font-medium text-gold-300 italic">{{ trim($titleB) }}</em>
-            </h1>
-            <p class="mt-6 max-w-xl text-lg leading-relaxed text-burgundy-50/90 animate-fade-up" style="animation-delay:240ms">{{ content('home.hero.subtitle') }}</p>
-            <div class="mt-10 flex flex-wrap gap-3 animate-fade-up" style="animation-delay:360ms">
-                <a href="{{ route('appointment.create') }}" class="btn-gold"><i data-lucide="calendar" class="h-4 w-4"></i> Book an Appointment</a>
-                <a href="#specialities" class="btn-outline-light">Explore our services <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-            </div>
-            <ul class="mt-10 flex flex-wrap gap-2 animate-fade-up" style="animation-delay:480ms" aria-label="Specialities">
-                @foreach ([['Panchakarma', route('treatments.panchakarma')], ['Yoga Therapy', route('treatments.yoga')], ['Skinergy', route('skinergy.index')], ['Hair Regain', route('hair-regain.index')]] as [$label, $url])
-                    <li><a href="{{ $url }}" class="chip-dark transition hover:border-gold-300 hover:text-white">{{ $label }}</a></li>
-                @endforeach
-            </ul>
-        </div>
-    </div>
-</section>
-
-{{-- ================= 2. FACTS (counts of services listed on this website) ================= --}}
-<section class="relative z-10 -mt-20 lg:-mt-24">
-    <div class="container-site">
-        <dl class="grid grid-cols-2 overflow-hidden rounded-[1.75rem] border border-beige/70 bg-white shadow-lift lg:grid-cols-4" data-reveal>
-            @foreach ([[$counts['panchakarma'], 'Panchakarma therapies', 'leaf'], [$counts['yoga'], 'Yoga therapy programmes', 'flower-2'], [$counts['skin'], 'Skin & hair treatments', 'sparkles'], [$counts['hair'], 'Hair Regain solutions', 'scissors']] as $i => [$n, $label, $icon])
-                <div class="flex items-center gap-4 p-5 sm:p-7 {{ $i % 2 ? '' : 'border-r' }} {{ $i < 2 ? 'border-b lg:border-b-0' : '' }} {{ $i === 1 ? 'lg:border-r' : '' }} border-beige/70">
-                    <span class="hidden rounded-2xl bg-burgundy-50 p-3 text-burgundy-600 sm:inline-flex"><i data-lucide="{{ $icon }}" class="h-6 w-6"></i></span>
-                    <div>
-                        <dd class="font-serif text-4xl leading-none font-semibold text-burgundy-700 tabular-nums" data-count="{{ $n }}">{{ $n }}</dd>
-                        <dt class="mt-1.5 text-sm text-ink-soft">{{ $label }}</dt>
+                <div class="container-site relative flex items-center pt-12 pb-16 sm:pt-16 sm:pb-20 lg:min-h-[min(660px,calc(100svh-var(--header-h)))] lg:pt-14 lg:pb-14">
+                    <div class="lg:w-7/12">
+                        <p class="eyebrow text-gold-300 before:bg-gold-300 {{ $i === 0 ? 'animate-fade-in' : '' }}">{{ $slide['eyebrow'] }}</p>
+                        <{{ $i === 0 ? 'h1' : 'h2' }} class="heading-2xl mt-6 {{ $i === 0 ? 'animate-fade-up' : '' }}" @if ($i === 0) style="animation-delay:120ms" @endif>
+                            {{ $slide['title'][0] }}<br><em class="font-medium text-gold-300 italic">{{ $slide['title'][1] }}</em>
+                        </{{ $i === 0 ? 'h1' : 'h2' }}>
+                        <p class="mt-6 max-w-xl text-lg leading-relaxed text-burgundy-50/90 {{ $i === 0 ? 'animate-fade-up' : '' }}" @if ($i === 0) style="animation-delay:240ms" @endif>{{ $slide['text'] }}</p>
+                        <div class="mt-10 flex flex-wrap gap-3 {{ $i === 0 ? 'animate-fade-up' : '' }}" @if ($i === 0) style="animation-delay:360ms" @endif>
+                            <a href="{{ $slide['primary'][1] }}" class="btn-gold"><i data-lucide="{{ $slide['primary'][2] }}" class="h-4 w-4"></i> {{ $slide['primary'][0] }}</a>
+                            <a href="{{ $slide['secondary'][1] }}" class="btn-outline-light">{{ $slide['secondary'][0] }} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+                        </div>
+                        <ul class="mt-10 flex flex-wrap gap-2 {{ $i === 0 ? 'animate-fade-up' : '' }}" @if ($i === 0) style="animation-delay:480ms" @endif aria-label="{{ $slide['eyebrow'] }} links">
+                            @foreach ($slide['chips'] as [$label, $url])
+                                <li><a href="{{ $url }}" class="chip-dark transition hover:border-gold-300 hover:text-white">{{ $label }}</a></li>
+                            @endforeach
+                        </ul>
                     </div>
                 </div>
-            @endforeach
-        </dl>
+            </div>
+        @endforeach
     </div>
+
 </section>
 
 {{-- ================= 3. SPECIALITIES ================= --}}
@@ -128,7 +178,7 @@
                     </li>
                 @endforeach
             </ul>
-            <div class="mt-9 flex flex-wrap gap-3">
+            <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('treatments.panchabhoutik') }}" class="btn-primary">Discover Panchabhoutik Chikitsa <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
             </div>
         </div>
@@ -160,7 +210,7 @@
                     <li class="flex items-start gap-3 rounded-2xl border border-beige/80 bg-white/70 p-4"><span class="rounded-full bg-burgundy-50 p-2 text-burgundy-600"><i data-lucide="{{ $i }}" class="h-4 w-4"></i></span><span class="pt-1 text-base">{{ $t }}</span></li>
                 @endforeach
             </ul>
-            <div class="mt-9 flex flex-wrap gap-3">
+            <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('about.doctor') }}" class="btn-primary">Read full profile <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
                 <a href="{{ route('appointment.create') }}" class="btn-secondary"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
             </div>
@@ -207,12 +257,12 @@
                     @endforeach
                 </ul>
             @endif
-            <div class="mt-9 flex flex-wrap gap-3">
+            <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('skinergy.index') }}" class="btn-primary">Discover Skinergy <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
                 <a href="{{ route('skinergy.page', 'facilities') }}" class="btn-secondary">Advanced facilities</a>
             </div>
         </div>
-        <div class="relative lg:col-span-6" data-reveal>
+        <div class="relative mb-8 lg:col-span-6" data-reveal>
             <div class="photo-edge ml-auto aspect-[5/4] w-[88%] overflow-hidden rounded-[1.5rem] shadow-lift lg:rounded-[2rem]" data-reveal="image">
                 <x-picture :src="$photo('home.skinergy.image', 'images/optimized/kumkumadi-cream.webp')" alt="Professional facial skincare" sizes="(min-width:1024px) 540px, 85vw" />
             </div>
@@ -249,7 +299,7 @@
                     <li><a href="{{ route('hair-regain.page', $page) }}" class="group flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:border-gold-300/60 hover:bg-white/10">{{ $label }} <i data-lucide="arrow-right" class="h-4 w-4 text-gold-300 transition-transform group-hover:translate-x-1"></i></a></li>
                 @endforeach
             </ul>
-            <div class="mt-9 flex flex-wrap gap-3">
+            <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('hair-regain.index') }}" class="btn-gold">Visit Hair Regain <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
                 <a href="{{ route('hair-regain.index') }}#wig-enquiry" class="btn-outline-light"><i data-lucide="send" class="h-4 w-4"></i> Wig enquiry</a>
             </div>
@@ -265,11 +315,21 @@
             <x-section-heading eyebrow="Arogya Mantra Products" title="Featured Ayurvedic products" subtitle="Prepared under the guidance of Dr. Vrushali Maisekar." :center="false" class="!mb-0" />
             <a href="{{ route('shop.index') }}" class="btn-secondary" data-reveal>View all products <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
-        {{-- Four cards fit on desktop; the rest are reached by scrolling sideways (touch, trackpad or the scrollbar). --}}
-        <div class="product-rail" data-reveal-stagger role="region" aria-label="Featured products, scroll sideways for more" tabindex="0">
-            @foreach ($featuredProducts as $product)
-                <div class="product-rail-item"><x-product-card :product="$product" /></div>
-            @endforeach
+        {{-- Five cards fit on desktop; the row glides left at a constant speed and loops endlessly. --}}
+        <div x-data="productSlider({{ $featuredProducts->count() }})" class="product-slider" data-reveal
+             @focusin="focused = $event.target.matches(':focus-visible')" @focusout="focused = false"
+             role="region" aria-roledescription="carousel" aria-label="Featured products">
+            <div x-ref="track" class="product-slider-track">
+                @foreach ($featuredProducts as $product)
+                    <div class="product-slider-item"><x-product-card :product="$product" /></div>
+                @endforeach
+                @if ($featuredProducts->count() > 1)
+                    {{-- Same cards again, so the row can keep moving forward into the first card. --}}
+                    @foreach ($featuredProducts as $product)
+                        <div class="product-slider-item" aria-hidden="true" data-slider-copy><x-product-card :product="$product" /></div>
+                    @endforeach
+                @endif
+            </div>
         </div>
     </div>
 </section>
@@ -292,29 +352,6 @@
     </div>
 </section>
 
-{{-- ================= 12. GALLERY ================= --}}
-@if ($gallery->isNotEmpty())
-<section class="section">
-    <div class="container-site">
-        <div class="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">
-            <x-section-heading eyebrow="Gallery" title="A glimpse of Arogya Mantra" :center="false" class="!mb-0" />
-            <a href="{{ route('gallery') }}" class="link-arrow" data-reveal>View the gallery <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-        </div>
-        {{-- 7 tiles fill the 4×3 bento exactly: tile 1 is 2×2 (cols 1-2), tile 3 is 1×2 (col 4), the last tile is 2×1 (cols 3-4 of row 3). Dense flow backfills any gap if the count changes. --}}
-        <div class="grid auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] sm:gap-4 md:grid-flow-row-dense md:grid-cols-4" data-reveal-stagger>
-            @foreach ($gallery as $i => $g)
-                <a href="{{ route('gallery') }}" class="photo-edge group overflow-hidden rounded-[1.25rem] bg-cream {{ $i === 0 ? 'col-span-2 row-span-2' : '' }} {{ $i === 2 ? 'md:row-span-2' : '' }} {{ $loop->last && $loop->count === 7 ? 'md:col-span-2' : '' }}" data-reveal>
-                    <x-picture :src="$g->image" :alt="$g->public_alt" sizes="{{ $i === 0 ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw' }}" class="transition-transform duration-700 group-hover:scale-105" />
-                    <span class="absolute inset-0 flex items-end bg-gradient-to-t from-ink/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                        <span class="text-sm font-medium text-white">{{ $g->public_title }}</span>
-                    </span>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-@endif
-
 {{-- ================= 13. TESTIMONIALS (genuine approved only; otherwise demo reviews if enabled) ================= --}}
 <section class="section bg-white">
     <div class="container-site">
@@ -328,7 +365,14 @@
                 @foreach ($shown as $t)
                     <figure class="card card-hover relative flex flex-col p-8 {{ $isSampleSet ? 'border-dashed' : '' }}" data-reveal>
                         <i data-lucide="quote" class="h-8 w-8 text-gold-400"></i>
-                        <blockquote class="mt-4 flex-1 text-ink-soft">{{ $t->content }}</blockquote>
+                        {{-- Fixed-height text: a long review shows "Read more", which lets it scroll inside the card (the card never grows). --}}
+                        <div class="mt-4 flex-1" x-data="{ expanded: false, long: false }"
+                             x-init="$nextTick(() => long = $refs.text.scrollHeight > $refs.text.clientHeight + 2)">
+                            <blockquote x-ref="text" class="review-text" :class="{ 'is-expanded': expanded, 'is-clamped': long && ! expanded }" tabindex="-1">{{ $t->content }}</blockquote>
+                            <button type="button" x-cloak x-show="long" class="review-toggle"
+                                    @click="expanded = ! expanded; if (! expanded) $refs.text.scrollTop = 0; else $refs.text.focus({ preventScroll: true })"
+                                    :aria-expanded="expanded" x-text="expanded ? 'Show less' : 'Read more'">Read more</button>
+                        </div>
                         <figcaption class="mt-6 flex items-center gap-3 border-t border-beige pt-4">
                             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-burgundy-50 font-serif text-lg text-burgundy-700">{{ mb_substr($t->name, 0, 1) }}</span>
                             <span><span class="block font-medium">{{ $t->name }}</span><span class="block text-sm text-ink-muted">{{ collect([$t->service, $t->location])->filter()->implode(' · ') }}</span></span>
@@ -344,7 +388,7 @@
 
 {{-- ================= PROMO (admin banner) ================= --}}
 @if ($promo)
-<section class="pt-12 lg:pt-16">
+<section class="section">
     <div class="container-site">
         <div class="grid items-stretch overflow-hidden rounded-[2rem] bg-cream lg:grid-cols-2" data-reveal>
             <div class="img-zoom relative aspect-[4/3] lg:aspect-auto lg:min-h-[24rem]">
@@ -377,31 +421,4 @@
     </div>
 </section>
 @endif
-
-{{-- ================= 15. APPOINTMENT CTA ================= --}}
-<x-cta-band />
-
-{{-- ================= 16. CONTACT ================= --}}
-<section class="pb-12 lg:pb-16">
-    <div class="container-site">
-        <div class="grid overflow-hidden rounded-[1.5rem] bg-white shadow-soft ring-1 ring-beige/70 ring-inset lg:grid-cols-12 lg:rounded-[2rem]" data-reveal>
-            <div class="relative min-h-60 lg:col-span-5">
-                <x-picture :src="$photo('home.contact.image', 'images/optimized/gift-hamper-table.webp')" alt="Consultation desk" sizes="(min-width:1024px) 40vw, 100vw" class="absolute inset-0" />
-            </div>
-            <div class="grid gap-6 p-8 sm:grid-cols-2 lg:col-span-7 lg:p-12">
-                <div class="sm:col-span-2">
-                    <p class="eyebrow mb-3">Visit the clinic</p>
-                    <h2 class="heading-md">We are here to help</h2>
-                </div>
-                <div class="flex items-start gap-4"><span class="rounded-full bg-burgundy-50 p-3 text-burgundy-600"><i data-lucide="map-pin" class="h-5 w-5"></i></span><div><p class="font-medium">Visit</p><p class="text-ink-soft whitespace-pre-line">{{ setting('address_line') }}</p></div></div>
-                <div class="flex items-start gap-4"><span class="rounded-full bg-burgundy-50 p-3 text-burgundy-600"><i data-lucide="phone" class="h-5 w-5"></i></span><div><p class="font-medium">Call</p>@if (setting('phone'))<a class="text-ink-soft hover:text-burgundy-700" href="tel:{{ preg_replace('/[^\d+]/', '', setting('phone')) }}">{{ setting('phone') }}</a>@else<p class="text-ink-soft">See contact page</p>@endif</div></div>
-                <div class="flex items-start gap-4 sm:col-span-2"><span class="rounded-full bg-burgundy-50 p-3 text-burgundy-600"><i data-lucide="clock" class="h-5 w-5"></i></span><div><p class="font-medium">Consultations</p><p class="text-ink-soft">{{ setting('opening_hours') ?: setting('appointment_note') }}</p></div></div>
-                <div class="flex flex-wrap gap-3 sm:col-span-2">
-                    <a href="{{ route('contact') }}" class="btn-primary btn-sm">Contact us</a>
-                    @if (whatsapp_link())<a href="{{ whatsapp_link('Hello Arogya Mantra, I would like to know more.') }}" target="_blank" rel="noopener" class="btn-secondary btn-sm"><i data-lucide="message-circle" class="h-4 w-4"></i> WhatsApp</a>@endif
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 @endsection

@@ -7,7 +7,7 @@
 <x-page-hero eyebrow="Shop" :title="$title" :subtitle="$category?->description ?? 'Ayurvedic oils, preparations, skin care and hair care — prepared by Arogya Mantra.'"
     :breadcrumbs="array_filter(['Shop' => ($collection || $category) ? route('shop.index') : null, ($collection ? \App\Models\ProductCategory::COLLECTIONS[$collection] : null) => ($category ? route('shop.collection', $collection) : null), ($category?->name) => null], fn ($v, $k) => $k !== '', ARRAY_FILTER_USE_BOTH)" />
 
-<section class="py-10 lg:py-14" x-data="{ filters: false }">
+<section class="section" x-data="{ filters: false }">
     <div class="container-site">
         {{-- Collection tiles (landing view only) --}}
         @if (! $collection && ! $category && ! request()->hasAny(['q', 'min', 'max', 'sort', 'page']))

@@ -13,7 +13,7 @@
     <a href="{{ route('appointment.create', ['department' => 'skinergy']) }}" class="btn-gold"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
     <a href="{{ route('skinergy.index') }}" class="btn-outline-light">About Skinergy</a>
 </x-page-hero>
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site">
         <div class="mb-10 flex flex-wrap gap-2">
             @foreach (['skin-treatments' => 'Skin Treatments', 'hair-treatments' => 'Hair Treatments', 'facilities' => 'Advanced Facilities'] as $p => $l)
@@ -28,6 +28,8 @@
         </div>
     </div>
 </section>
+<x-treatment-products :products="$products" :title="'Products for '.strtolower($title)" subtitle="Ayurvedic skin and hair care from Arogya Mantra, linked to the treatments on this page." />
+
 <x-faq-list :faqs="$faqs" />
 <x-cta-band department="skinergy" />
 @endsection

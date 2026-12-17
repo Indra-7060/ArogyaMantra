@@ -8,7 +8,7 @@
     <a href="#facilities" class="btn-secondary">Advanced facilities</a>
 </x-page-hero>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site grid gap-12 lg:grid-cols-12">
         <div class="lg:col-span-4" data-reveal>
             <p class="eyebrow mb-4">Our process</p><h2 class="heading-lg">History, analysis, diagnosis — then treatment</h2>
@@ -23,9 +23,9 @@
 </section>
 
 @foreach ([['Skin Treatments', $skin, 'skin-treatments', 'bg-white'], ['Hair Treatments', $hair, 'hair-treatments', 'bg-texture']] as [$title, $list, $page, $bg])
-<section class="{{ $bg }} py-12 lg:py-16">
+<section class="section {{ $bg }}">
     <div class="container-site">
-        <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">
             <x-section-heading eyebrow="Skinergy" :title="$title" :center="false" class="!mb-0" />
             <a href="{{ route('skinergy.page', $page) }}" class="link-arrow" data-reveal>View all <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
@@ -36,7 +36,7 @@
 </section>
 @endforeach
 
-<section id="facilities" class="scroll-mt-28 py-12 lg:py-16">
+<section id="facilities" class="section scroll-mt-28">
     <div class="container-site">
         <x-section-heading eyebrow="Equipment & Procedures" title="Advanced facilities" subtitle="Classical Ayurvedic procedures alongside modern skin and hair care equipment." />
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
@@ -51,7 +51,7 @@
 </section>
 
 @if ($products->isNotEmpty())
-<section class="bg-white py-12 lg:py-16">
+<section class="section bg-white">
     <div class="container-site">
         <x-section-heading eyebrow="Arogya Mantra Products" title="Ayurvedic skin & hair care" />
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
@@ -61,7 +61,7 @@
 </section>
 @endif
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site">
         <x-section-heading eyebrow="Gallery" title="Skinergy gallery" />
         @if ($gallery->isNotEmpty())
@@ -82,7 +82,7 @@
     </div>
 </section>
 
-<section class="bg-texture py-12 lg:py-16">
+<section class="section bg-texture">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Book a Skinergy consultation</h2><p class="mt-4 text-ink-soft">Share your concern and our team will call you to schedule a consultation.</p></div>
         <div class="card p-6 sm:p-8 lg:col-span-7" data-reveal>@include('pages.partials.appointment-form', ['fixedDepartment' => 'skinergy'])</div>

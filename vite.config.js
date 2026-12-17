@@ -9,8 +9,8 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('Cormorant Garamond', { weights: [500, 600, 700], styles: ['normal', 'italic'] }),
-                bunny('Jost', { weights: [300, 400, 500, 600] }),
+                bunny('Playfair Display', { weights: [400, 500, 600, 700], styles: ['normal', 'italic'] }),
+                bunny('Lato', { weights: [300, 400, 700], styles: ['normal', 'italic'] }),
             ],
         }),
         tailwindcss(),

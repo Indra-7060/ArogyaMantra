@@ -68,7 +68,7 @@
            x-effect="if (nav) $nextTick(() => $refs.closeNav?.focus())">
         <div class="flex items-center justify-between gap-3 border-b border-beige/70 px-5 py-4">
             <a href="{{ route('admin.dashboard') }}" class="flex min-w-0 items-center gap-3">
-                <x-logo variant="burgundy" class="h-12" />
+                <x-logo variant="burgundy" class="h-16" />
                 <span class="min-w-0">
                     <span class="block truncate font-serif text-lg leading-tight font-semibold text-ink">Arogya Mantra</span>
                     <span class="block text-base font-medium tracking-[0.18em] text-gold-600 uppercase">Admin panel</span>

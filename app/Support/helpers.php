@@ -4,6 +4,7 @@ use App\Models\ContentBlock;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 if (! function_exists('setting')) {
     /** Read a website setting (cached). */
@@ -56,9 +57,10 @@ if (! function_exists('content_html')) {
 if (! function_exists('rich_text')) {
     /**
      * Safe minimal formatting: escapes HTML, then supports paragraphs (blank line), line breaks,
-     * "- " bullet lists, "## " sub headings and **bold**.
+     * "- " bullet lists, "## " sub headings and **bold**. With $anchors, each sub heading gets an id
+     * (see rich_text_headings()) so a page can link to it.
      */
-    function rich_text(?string $text): HtmlString
+    function rich_text(?string $text, bool $anchors = false): HtmlString
     {
         $text = trim((string) $text);
         if ($text === '') {
@@ -71,13 +73,29 @@ if (! function_exists('rich_text')) {
             if (collect($lines)->every(fn ($l) => str_starts_with(ltrim($l), '- '))) {
                 $out[] = '<ul>'.collect($lines)->map(fn ($l) => '<li>'.$esc(substr(ltrim($l), 2)).'</li>')->implode('').'</ul>';
             } elseif (str_starts_with($block, '## ')) {
-                $out[] = '<h3>'.$esc(substr($lines[0], 3)).'</h3>'.(count($lines) > 1 ? '<p>'.collect(array_slice($lines, 1))->map($esc)->implode('<br>').'</p>' : '');
+                $heading = substr($lines[0], 3);
+                $id = $anchors ? ' id="'.e(Str::slug($heading)).'"' : '';
+                $out[] = '<h3'.$id.'>'.$esc($heading).'</h3>'.(count($lines) > 1 ? '<p>'.collect(array_slice($lines, 1))->map($esc)->implode('<br>').'</p>' : '');
             } else {
                 $out[] = '<p>'.collect($lines)->map($esc)->implode('<br>').'</p>';
             }
         }
 
         return new HtmlString(implode("\n", $out));
+    }
+}
+
+if (! function_exists('rich_text_headings')) {
+    /**
+     * The "## " sub headings of a rich_text() block, keyed by the id rich_text($text, anchors: true) gives them.
+     *
+     * @return array<string, string>
+     */
+    function rich_text_headings(?string $text): array
+    {
+        preg_match_all('/^## (.+)$/m', (string) $text, $matches);
+
+        return collect($matches[1])->mapWithKeys(fn ($h) => [Str::slug(trim($h)) => trim($h)])->all();
     }
 }
 

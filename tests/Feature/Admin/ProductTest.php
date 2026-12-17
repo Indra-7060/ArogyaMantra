@@ -5,6 +5,7 @@ namespace Tests\Feature\Admin;
 use App\Models\InventoryMovement;
 use App\Models\Product;
 use App\Models\ProductImage;
+use App\Models\Service;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
@@ -78,6 +79,32 @@ class ProductTest extends AdminTestCase
         $this->assertSame(1, $variant->fresh()->stock_quantity);
         $this->assertDatabaseHas('inventory_movements', ['product_id' => $product->id, 'product_variant_id' => null, 'change' => 5, 'balance_after' => 15, 'reason' => 'manual_adjustment', 'reference' => 'Product edit', 'user_id' => $admin->id]);
         $this->assertDatabaseHas('inventory_movements', ['product_variant_id' => $variant->id, 'change' => -1, 'balance_after' => 1]);
+    }
+
+    public function test_product_is_linked_to_treatments_and_shown_only_on_their_pages(): void
+    {
+        $product = $this->product(['name' => 'Keshya Tail Hair Oil']);
+        $hairFall = Service::create(['section' => 'skin-hair', 'name' => 'Hair Fall', 'slug' => 'hair-fall', 'short_description' => 'Hair fall care.', 'description' => 'About hair fall.', 'is_published' => true]);
+        $acne = Service::create(['section' => 'skin', 'name' => 'Acne Treatment', 'slug' => 'acne-treatment', 'short_description' => 'Acne care.', 'description' => 'About acne.', 'is_published' => true]);
+        $admin = $this->staff();
+        $payload = ['name' => $product->name, 'slug' => $product->slug, 'sku' => $product->sku, 'product_category_id' => $product->product_category_id,
+            'price' => 300, 'stock_quantity' => 10, 'availability' => 'in_stock', 'status' => 'published'];
+
+        $this->actingAs($admin)->get(route('admin.products.edit', $product))->assertOk()->assertSee('Show on treatment pages')->assertSee('Hair Fall');
+        $this->actingAs($admin)->put(route('admin.products.update', $product), $payload + ['sync_services' => '1', 'services' => [$hairFall->id]])
+            ->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertSame([$hairFall->id], $product->services()->pluck('services.id')->all());
+
+        $this->get(route('services.show', $hairFall))->assertOk()->assertSee('Products for Hair Fall')->assertSee('Keshya Tail Hair Oil');
+        $this->get(route('services.show', $acne))->assertOk()->assertDontSee('Keshya Tail Hair Oil');
+        $this->get(route('skinergy.page', 'hair-treatments'))->assertOk()->assertSee('Keshya Tail Hair Oil');
+        $this->get(route('skinergy.page', 'skin-treatments'))->assertOk()->assertDontSee('Keshya Tail Hair Oil');
+
+        // A submit without the checklist keeps the links; with it and nothing ticked, they are cleared.
+        $this->actingAs($admin)->put(route('admin.products.update', $product), $payload)->assertSessionHasNoErrors();
+        $this->assertSame(1, $product->services()->count());
+        $this->actingAs($admin)->put(route('admin.products.update', $product), $payload + ['sync_services' => '1'])->assertSessionHasNoErrors();
+        $this->assertSame(0, $product->services()->count());
     }
 
     public function test_variants_are_kept_when_editor_was_not_rendered_and_removed_when_omitted(): void

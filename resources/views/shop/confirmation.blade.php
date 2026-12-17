@@ -2,7 +2,7 @@
 @section('title', 'Order '.$order->order_number)
 @section('noindex', true)
 @section('content')
-<section class="bg-texture py-10 lg:py-14">
+<section class="section bg-texture">
     <div class="container-site max-w-3xl">
         <div class="text-center animate-fade-up">
             @if ($order->awaitingOnlinePayment())

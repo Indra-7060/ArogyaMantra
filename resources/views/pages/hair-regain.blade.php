@@ -120,8 +120,8 @@
 @if ($products->isNotEmpty())
 <section class="section bg-white">
     <div class="container-site">
-        <div class="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <x-section-heading eyebrow="Catalogue" title="Wigs, patches and toppers" :center="false" class="!mb-0" />
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">
+            <x-section-heading eyebrow="From our shop" title="Hair systems & hair care" :center="false" class="!mb-0" />
             <a href="{{ route('shop.collection', 'wigs-patches') }}" class="btn-secondary" data-reveal>Full catalogue <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>

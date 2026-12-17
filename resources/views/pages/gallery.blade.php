@@ -3,9 +3,10 @@
 @section('meta_description', "Photographs from Dr. Maisekar's Arogya Mantra — Ayurvedic products, festive hampers and the clinic.")
 @section('content')
 @php $heroItem = $items->first(fn ($i) => ! $i->is_demo_image) ?? $items->first(); @endphp
-<x-page-hero eyebrow="Gallery" title="Gallery" subtitle="Arogya Mantra products and festive hampers, with representative wellness photographs until clinic photographs are added." :bg="$heroItem?->image" :breadcrumbs="['Gallery' => null]" />
-<section class="py-10 lg:py-14" x-data="{ filter: 'all', lightbox: null }">
+<x-page-hero eyebrow="Gallery" title="A glimpse of Arogya Mantra" subtitle="Ayurvedic products, festive hampers, therapies and moments from Dr. Maisekar's Arogya Mantra in Hadapsar, Pune." :bg="$heroItem?->image" :breadcrumbs="['Gallery' => null]" />
+<section class="section" x-data="{ filter: 'all', lightbox: null }">
     <div class="container-site">
+        <x-section-heading eyebrow="Photo gallery" title="Browse by category" subtitle="Choose a category to filter the photographs, and tap any photo to see it larger." />
         <div class="mb-10 flex flex-wrap justify-center gap-2">
             <button type="button" @click="filter = 'all'" :class="filter === 'all' ? 'bg-burgundy-600 text-white' : 'border border-sand bg-white'" class="rounded-full px-5 py-2 text-sm transition">All</button>
             @foreach ($categories as $k => $l)

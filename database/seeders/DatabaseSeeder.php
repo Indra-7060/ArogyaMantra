@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
             ContentBlockSeeder::class,
             CatalogSeeder::class,
             ServiceSeeder::class,
+            TreatmentContentSeeder::class,
+            ProductServiceSeeder::class,
             FaqSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,

@@ -3,7 +3,7 @@
 @section('noindex', true)
 @section('content')
 <x-page-hero eyebrow="Shop" title="Your cart" :breadcrumbs="['Shop' => route('shop.index'), 'Cart' => null]" />
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site">
         @if ($items->isEmpty())
             <div class="card mx-auto max-w-xl p-12 text-center">

@@ -7,7 +7,7 @@
     <a href="{{ route('appointment.create', ['department' => 'ayurveda']) }}" class="btn-primary">Book a consultation</a>
 </x-page-hero>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site">
         <div class="prose-am max-w-4xl text-lg" data-reveal>{{ content_html('panchabhoutik.intro') }}</div>
         <div class="mt-8" data-reveal>
@@ -43,7 +43,7 @@
     </div>
 </section>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site">
         <x-section-heading eyebrow="Conditions" title="Conditions treated at Arogya Mantra" subtitle="These and many such conditions are treated after a detailed consultation." />
         <div class="grid gap-6 md:grid-cols-3" data-reveal-stagger>
@@ -53,6 +53,8 @@
         </div>
     </div>
 </section>
+
+<x-treatment-products :products="$products" title="Ayurvedic products from our shop" subtitle="Preparations from Arogya Mantra related to the conditions above." />
 
 <x-faq-list :faqs="$faqs" />
 <x-cta-band department="ayurveda" />

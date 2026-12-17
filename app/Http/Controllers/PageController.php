@@ -28,7 +28,6 @@ class PageController extends Controller
             'skinConcerns' => Service::section(['skin', 'skin-hair'])->take(8)->get(),
             'testimonials' => $testimonials,
             'sampleTestimonials' => $sampleTestimonials,
-            'gallery' => $this->homeGallery(),
             'counts' => [
                 'panchakarma' => Service::section('panchakarma')->count(),
                 'yoga' => Service::section('yoga')->count(),
@@ -38,19 +37,6 @@ class PageController extends Controller
             'posts' => BlogPost::published()->with('category')->latest('published_at')->take(3)->get(),
             'promo' => Banner::where('placement', 'home-promo')->where('is_active', true)->orderBy('sort_order')->first(),
         ]);
-    }
-
-    /** A mix of clinic-supplied product/event photographs and (labelled) representative photographs. */
-    private function homeGallery()
-    {
-        $items = GalleryItem::where('is_published', true)->orderBy('sort_order')->get();
-        [$demo, $client] = $items->partition(fn ($g) => $g->is_demo_image);
-
-        if ($demo->isEmpty() || $client->isEmpty()) {
-            return $items->take(7)->values();
-        }
-
-        return $demo->take(4)->values()->zip($client->take(3)->values())->flatten()->filter()->values();
     }
 
     public function about()
@@ -67,6 +53,7 @@ class PageController extends Controller
     {
         return view('pages.panchabhoutik', [
             'conditions' => Service::section('panchabhoutik')->get(),
+            'products' => Product::forTreatments(['sections' => ['panchabhoutik']])->get(),
             'faqs' => Faq::for('panchabhoutik'),
         ]);
     }
@@ -75,6 +62,7 @@ class PageController extends Controller
     {
         return view('pages.panchakarma', [
             'therapies' => Service::section('panchakarma')->get(),
+            'products' => Product::forTreatments(['sections' => ['panchakarma'], 'slugs' => ['panchakarma-treatments']])->get(),
             'faqs' => Faq::for('panchakarma'),
         ]);
     }
@@ -83,6 +71,7 @@ class PageController extends Controller
     {
         return view('pages.yoga', [
             'batches' => Service::section('yoga')->get(),
+            'products' => Product::forTreatments(['sections' => ['yoga']])->get(),
             'faqs' => Faq::for('yoga'),
         ]);
     }
@@ -91,8 +80,9 @@ class PageController extends Controller
     {
         abort_unless($service->is_published, 404);
         $related = Service::section($service->section)->whereKeyNot($service->id)->take(3)->get();
+        $products = $service->products()->with(['images', 'category', 'activeVariants'])->get();
 
-        return view('pages.service', compact('service', 'related'));
+        return view('pages.service', compact('service', 'related', 'products'));
     }
 
     public function skinergy()
@@ -101,8 +91,7 @@ class PageController extends Controller
             'skin' => Service::section('skin')->get(),
             'hair' => Service::section('skin-hair')->get(),
             'facilities' => Service::section('facility')->get(),
-            'products' => Product::published()->whereHas('category', fn ($q) => $q->whereIn('collection', ['skin-care', 'hair-care']))
-                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->take(4)->get(),
+            'products' => Product::forTreatments(['sections' => ['skin', 'skin-hair']])->take(8)->get(),
             'gallery' => GalleryItem::where('is_published', true)->whereIn('category', ['skinergy'])->orderBy('sort_order')->get(),
             'faqs' => Faq::for('skinergy'),
         ]);
@@ -119,6 +108,7 @@ class PageController extends Controller
         return view('pages.skinergy-list', [
             'title' => $title, 'intro' => $intro, 'page' => $page,
             'services' => Service::section($section)->get(),
+            'products' => Product::forTreatments(['sections' => [$section]])->get(),
             'faqs' => Faq::for('skinergy'),
         ]);
     }
@@ -128,8 +118,7 @@ class PageController extends Controller
         return view('pages.hair-regain', [
             'concerns' => Service::section('hair-regain-concern')->get(),
             'services' => Service::section('hair-regain-service')->get(),
-            'products' => Product::published()->whereHas('category', fn ($q) => $q->where('collection', 'wigs-patches'))
-                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->take(8)->get(),
+            'products' => Product::forTreatments(['sections' => ['hair-regain-concern', 'hair-regain-service']])->take(8)->get(),
             'gallery' => GalleryItem::where('is_published', true)->where('category', 'hair-regain')->orderBy('sort_order')->get(),
             'faqs' => Faq::for('hair-regain'),
         ]);
@@ -150,8 +139,10 @@ class PageController extends Controller
         return view('pages.hair-regain-list', [
             'title' => $title, 'intro' => $intro, 'page' => $page,
             'services' => $sections ? Service::section($sections)->when($onlySlugs, fn ($q) => $q->whereIn('slug', $onlySlugs))->get() : collect(),
+            // Wig, patch and extension pages list their whole catalogue category; the others show the products linked to their treatments.
             'products' => $categories ? Product::published()->whereHas('category', fn ($q) => $q->whereIn('slug', $categories))
-                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->get() : collect(),
+                ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->get()
+                : Product::forTreatments($onlySlugs ? ['slugs' => $onlySlugs] : ['sections' => $sections])->get(),
             'faqs' => Faq::for('hair-regain'),
         ]);
     }

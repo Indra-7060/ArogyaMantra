@@ -21,7 +21,7 @@
 @endpush
 
 @section('content')
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site">
         <nav aria-label="Breadcrumb" class="mb-8 text-sm text-ink-muted">
             <ol class="flex flex-wrap items-center gap-1.5">
@@ -171,7 +171,7 @@
 </section>
 
 @if ($related->isNotEmpty())
-<section class="bg-white py-10 lg:py-14">
+<section class="section bg-white">
     <div class="container-site">
         <x-section-heading eyebrow="You may also like" title="Related products" />
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>@foreach ($related as $r){{-- An odd last card would sit alone in the 2-column tablet row, so it is hidden there only. --}}<div class="grid {{ $loop->last && $loop->count % 2 === 1 && $loop->count > 1 ? 'sm:max-lg:hidden' : '' }}"><x-product-card :product="$r" /></div>@endforeach</div>

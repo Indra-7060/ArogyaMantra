@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
+use App\Models\Service;
 use App\Services\OrderService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -55,7 +56,8 @@ class ProductController extends AdminController
 
     public function create()
     {
-        return view('admin.products.form', ['product' => new Product(['status' => 'draft', 'availability' => 'in_stock', 'manage_stock' => true, 'stock_quantity' => 0, 'sort_order' => 0]), 'categories' => $this->categoryOptions()]);
+        return view('admin.products.form', ['product' => new Product(['status' => 'draft', 'availability' => 'in_stock', 'manage_stock' => true, 'stock_quantity' => 0, 'sort_order' => 0]),
+            'categories' => $this->categoryOptions(), 'treatments' => $this->treatmentOptions(), 'linkedServices' => []]);
     }
 
     public function store(Request $request)
@@ -74,6 +76,7 @@ class ProductController extends AdminController
             if ($request->input('sync_variants') === '1') {
                 $this->syncVariants($product, $data['variants'] ?? []);
             }
+            $product->services()->sync($data['services'] ?? []);
             $this->storeImages($request, $product);
 
             return $product;
@@ -85,9 +88,10 @@ class ProductController extends AdminController
 
     public function edit(Product $product)
     {
-        $product->load(['images', 'variants', 'category']);
+        $product->load(['images', 'variants', 'category', 'services']);
 
-        return view('admin.products.form', ['product' => $product, 'categories' => $this->categoryOptions($product->product_category_id)]);
+        return view('admin.products.form', ['product' => $product, 'categories' => $this->categoryOptions($product->product_category_id),
+            'treatments' => $this->treatmentOptions(), 'linkedServices' => $product->services->modelKeys()]);
     }
 
     public function update(Request $request, Product $product)
@@ -113,6 +117,10 @@ class ProductController extends AdminController
             // so a JavaScript failure can never wipe existing variants.
             if ($request->input('sync_variants') === '1') {
                 $this->syncVariants($product, $data['variants'] ?? []);
+            }
+            // Only when the treatment checklist was on the form, so a partial submit never clears the links.
+            if ($request->input('sync_services') === '1') {
+                $product->services()->sync($data['services'] ?? []);
             }
             $this->storeImages($request, $product);
         });
@@ -181,6 +189,20 @@ class ProductController extends AdminController
             ->groupBy(fn ($c) => ProductCategory::COLLECTIONS[$c->collection] ?? $c->collection);
     }
 
+    /**
+     * Treatments grouped by page section, for the "Show on treatment pages" checklist.
+     *
+     * @return array<string, array<int, string>> section label => [service id => name]
+     */
+    protected function treatmentOptions(): array
+    {
+        return Service::orderBy('sort_order')->get(['id', 'section', 'name'])
+            ->groupBy('section')
+            ->sortBy(fn ($rows, $section) => array_search($section, array_keys(Service::SECTIONS), true))
+            ->mapWithKeys(fn ($rows, $section) => [Service::SECTIONS[$section] ?? $section => $rows->pluck('name', 'id')->all()])
+            ->all();
+    }
+
     protected function validated(Request $request, ?Product $product = null): array
     {
         $variantInput = (array) $request->input('variants', []);
@@ -201,6 +223,8 @@ class ProductController extends AdminController
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:100000'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
+            'services' => ['nullable', 'array'],
+            'services.*' => ['integer', Rule::exists('services', 'id')->whereNull('deleted_at')],
             'images' => ['nullable', 'array', 'max:12'],
             'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'image_meta' => ['nullable', 'array'],

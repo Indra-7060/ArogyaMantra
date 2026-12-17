@@ -1,6 +1,6 @@
 @props(['title' => null, 'body' => null, 'department' => null])
-{{-- The burgundy card carries its own padding, so the outer section adds only bottom spacing (the previous section's padding sits above it). --}}
-<section class="pt-2 pb-12 lg:pb-16">
+{{-- Standard section spacing; after another plain section the top is trimmed by the shared rule in app.css. --}}
+<section class="section">
     <div class="container-site">
         <div class="bg-burgundy-glow relative isolate overflow-hidden rounded-[2rem] px-6 py-10 text-center text-white shadow-lift sm:px-12 lg:py-12" data-reveal="zoom">
             <div class="pointer-events-none absolute -top-24 -right-24 -z-10 h-72 w-72 rounded-full bg-burgundy-500/30 blur-2xl"></div>

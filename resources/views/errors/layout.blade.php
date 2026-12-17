@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('noindex', true)
 @section('content')
-<section class="page-hero bg-texture py-10 lg:py-14">
+<section class="section page-hero bg-texture">
     <div class="container-site max-w-xl text-center">
         <p class="font-serif text-7xl text-burgundy-600">@yield('code')</p>
         <h1 class="heading-lg mt-4">@yield('heading')</h1>

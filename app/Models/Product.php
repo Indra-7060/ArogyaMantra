@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -52,6 +53,27 @@ class Product extends Model
     public function activeVariants(): HasMany
     {
         return $this->variants()->where('is_active', true);
+    }
+
+    /** Treatments this product is shown with (Treatments, Skinergy and Hair Regain pages). */
+    public function services(): BelongsToMany
+    {
+        return $this->belongsToMany(Service::class);
+    }
+
+    /**
+     * Published products linked to a published treatment in the given section(s) or with the given slug(s).
+     *
+     * @param  array{sections?: array<int, string>, slugs?: array<int, string>}  $treatments
+     */
+    public function scopeForTreatments(Builder $q, array $treatments): Builder
+    {
+        return $q->published()
+            ->whereHas('services', fn ($s) => $s->where('is_published', true)
+                ->where(fn ($w) => $w->when($treatments['sections'] ?? [], fn ($x, $v) => $x->orWhereIn('section', $v))
+                    ->when($treatments['slugs'] ?? [], fn ($x, $v) => $x->orWhereIn('slug', $v))))
+            ->with(['images', 'category', 'activeVariants'])
+            ->orderBy('sort_order');
     }
 
     public function inventoryMovements(): HasMany

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('noindex', true)
 @section('content')
-<section class="bg-texture py-10 lg:py-14">
+<section class="section bg-texture">
     <div class="container-site max-w-md">
         <div class="card p-8 animate-fade-up sm:p-10">
             <h1 class="heading-md text-center">@yield('heading')</h1>

@@ -3,7 +3,7 @@
 @section('meta_description', 'Request an appointment at Arogya Mantra, Hadapsar, Pune — Ayurveda, Panchakarma, Yoga therapy, Skinergy, Hair Regain and wig consultation.')
 @section('content')
 <x-page-hero eyebrow="Appointments" title="Book an Appointment" subtitle="Send a request and our team will call you to confirm a suitable date and time."  bg-key="contact.image" :breadcrumbs="['Book Appointment' => null]" />
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="card p-6 sm:p-8 lg:col-span-8" data-reveal>@include('pages.partials.appointment-form')</div>
         <aside class="space-y-5 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>

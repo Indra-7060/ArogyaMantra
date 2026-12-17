@@ -28,7 +28,7 @@
     </div>
 </section>
 
-<section class="py-12 lg:py-16">
+<section class="section">
     <div class="container-site grid gap-6 md:grid-cols-2" data-reveal-stagger>
         @foreach ([
             ['graduation-cap', 'Educational Background', 'doctor.education'],

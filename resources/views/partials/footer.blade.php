@@ -26,7 +26,7 @@
         <div class="col-span-2 lg:col-span-4">
             <a href="{{ route('home') }}" class="inline-block transition-opacity hover:opacity-85" aria-label="{{ setting('site_name') }} — home">
                 {{-- Dark burgundy background → official white transparent logo, unmodified, no backing plate --}}
-                <x-logo variant="white" class="h-24 lg:h-28" loading="lazy" />
+                <x-logo variant="white" class="h-28 lg:h-36" loading="lazy" />
             </a>
             <p class="mt-5 max-w-sm text-base leading-relaxed text-burgundy-100/80">{{ setting('site_tagline') }}. Blending ancient knowledge with modern science for health, skin and hair.</p>
             <div class="mt-6 flex gap-3">
@@ -67,7 +67,6 @@
                 @if ($phoneHref)<li class="flex gap-3"><i data-lucide="phone" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><a class="footer-link" href="{{ $phoneHref }}">{{ setting('phone') }}</a></li>@endif
                 @if (setting('email'))<li class="flex gap-3"><i data-lucide="mail" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><a class="footer-link" href="mailto:{{ setting('email') }}">{{ setting('email') }}</a></li>@endif
                 @if (setting('opening_hours'))<li class="flex gap-3"><i data-lucide="clock" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><span class="whitespace-pre-line">{{ setting('opening_hours') }}</span></li>@endif
-                <li class="flex gap-3"><i data-lucide="truck" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><span>Shop orders: Cash on Delivery. Online payment is not available yet.</span></li>
             </ul>
         </div>
     </div>

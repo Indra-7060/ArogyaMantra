@@ -2,7 +2,7 @@
 @section('title', 'Thank you')
 @section('noindex', true)
 @section('content')
-<section class="bg-texture py-10 lg:py-14">
+<section class="section bg-texture">
     <div class="container-site max-w-2xl text-center animate-fade-up">
         <span class="mx-auto inline-flex rounded-full bg-leaf-50 p-5 text-leaf-600"><i data-lucide="check-circle-2" class="h-10 w-10"></i></span>
         <h1 class="heading-lg mt-6">

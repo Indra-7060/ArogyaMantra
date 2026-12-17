@@ -2,7 +2,7 @@
 @section('title', 'Pay for order '.$order->order_number)
 @section('noindex', true)
 @section('content')
-<section class="bg-texture py-10 lg:py-14">
+<section class="section bg-texture">
     <div class="container-site max-w-2xl">
         <div class="text-center">
             <h1 class="heading-lg">Complete your payment</h1>

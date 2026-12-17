@@ -10,7 +10,7 @@
     <a href="#wig-enquiry" class="btn-gold"><i data-lucide="send" class="h-4 w-4"></i> Send an enquiry</a>
     <a href="{{ route('hair-regain.index') }}#solutions" class="btn-outline-light">All solutions</a>
 </x-page-hero>
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site">
         <div class="mb-10 flex flex-wrap gap-2">
             @foreach (['hair-loss-treatments' => 'Hair Loss', 'hair-wigs' => 'Hair Wigs', 'hair-patches' => 'Hair Patches', 'hair-bonding' => 'Bonding & Clipping', 'hair-extensions' => 'Extensions'] as $p => $l)

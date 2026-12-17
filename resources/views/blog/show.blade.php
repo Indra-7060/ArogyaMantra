@@ -26,7 +26,7 @@
     </div>
 </article>
 @if ($related->isNotEmpty())
-<section class="bg-white py-10 lg:py-14">
+<section class="section bg-white">
     <div class="container-site"><x-section-heading eyebrow="Keep reading" title="Related articles" /><div class="grid gap-8 {{ $related->count() >= 3 ? 'sm:grid-cols-2 xl:grid-cols-3' : 'mx-auto max-w-4xl sm:grid-cols-2' }}" data-reveal-stagger>@foreach ($related as $post)@include('blog.partials.card', ['wide' => $related->count() >= 3 && $loop->last && $loop->count % 2 === 1])@endforeach</div></div>
 </section>
 @endif

@@ -15,7 +15,7 @@ shop with cart, checkout and orders, appointment/wig/contact enquiries, a blog, 
 | Views | Blade, Tailwind CSS v4, Alpine.js (+ collapse plugin) |
 | Icons | Lucide |
 | Database | MySQL 8 (Eloquent ORM, migrations, seeders) |
-| Build | Vite 8 (`laravel-vite-plugin`, self-hosted Cormorant Garamond + Jost fonts) |
+| Build | Vite 8 (`laravel-vite-plugin`, self-hosted Playfair Display + Lato fonts) |
 
 No React, Next.js, Node/Express backend or MongoDB is used. Node is only needed to build CSS/JS assets.
 

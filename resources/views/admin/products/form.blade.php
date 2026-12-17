@@ -209,6 +209,32 @@
                 </div>
             </section>
 
+            {{-- Treatment links: the product also appears on these Treatments / Skinergy / Hair Regain pages. --}}
+            @php
+                $checkedServices = array_map('intval', (array) old('services', session()->hasOldInput() ? [] : $linkedServices));
+            @endphp
+            <section class="card p-5 sm:p-6" id="treatments">
+                <input type="hidden" name="sync_services" value="1">
+                <h2 class="mb-1 text-2xl">Show on treatment pages</h2>
+                <p class="mb-5 text-sm text-ink-muted">Tick the treatments this product belongs to. It will be shown on those treatment pages and on their Treatments, Skinergy or Hair Regain section page. Leave all unticked to show it in the shop only.</p>
+                <div class="grid gap-5 md:grid-cols-2">
+                    @foreach ($treatments as $group => $options)
+                        <fieldset>
+                            <legend class="mb-2 text-xs font-semibold tracking-wide text-ink-muted uppercase">{{ $group }}</legend>
+                            <div class="grid gap-1.5">
+                                @foreach ($options as $id => $name)
+                                    <label class="flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm text-ink-soft hover:bg-cream">
+                                        <input type="checkbox" name="services[]" value="{{ $id }}" @checked(in_array($id, $checkedServices, true)) class="h-4 w-4 shrink-0 rounded accent-burgundy-600">
+                                        {{ $name }}
+                                    </label>
+                                @endforeach
+                            </div>
+                        </fieldset>
+                    @endforeach
+                </div>
+                @error('services.*')<p class="mt-3 text-sm text-red-700">{{ $message }}</p>@enderror
+            </section>
+
             {{-- SEO --}}
             <section class="card p-5 sm:p-6">
                 <h2 class="mb-4 text-2xl">Search engine listing</h2>

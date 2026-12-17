@@ -17,7 +17,7 @@
 @section('content')
     {{-- Print-only header --}}
     <div class="mb-6 hidden items-center justify-between border-b border-beige pb-4 print:flex">
-        <x-logo variant="burgundy" class="h-16" />
+        <x-logo variant="burgundy" class="h-20" />
         <div class="text-right text-sm">
             <p class="font-serif text-2xl font-semibold">Order summary</p>
             <p>{{ $order->order_number }} · {{ $order->created_at->format('d M Y') }}</p>

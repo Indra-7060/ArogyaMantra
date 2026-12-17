@@ -1,12 +1,7 @@
 @php
     $nav = [
         ['Home', route('home'), null],
-        ['About Us', route('about'), [
-            ['About Our Clinic', route('about').'#clinic'],
-            ['Dr. Vrushali Maisekar', route('about.doctor')],
-            ['Our Founders', route('about').'#founders'],
-            ['Our Approach', route('about').'#approach'],
-        ]],
+        ['About Us', route('about'), null],
         ['Treatments', route('treatments.panchabhoutik'), [
             ['Panchabhoutik Chikitsa', route('treatments.panchabhoutik')],
             ['Panchakarma', route('treatments.panchakarma')],
@@ -31,6 +26,7 @@
             ['Skin Care', route('shop.collection', 'skin-care')],
             ['Hair Wigs & Patches', route('shop.collection', 'wigs-patches')],
         ]],
+        ['Gallery', route('gallery'), null],
         ['Blog', route('blog.index'), null],
         ['Contact', route('contact'), null],
     ];
@@ -48,26 +44,26 @@
 
 
     <div class="site-header-main">
-        <div class="container-site flex h-full items-center justify-between gap-4">
-            <a href="{{ route('home') }}" class="shrink-0" aria-label="{{ setting('site_name') }} — home">
+        <div class="container-site flex h-full items-center justify-between gap-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-6 2xl:gap-8">
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center xl:justify-self-start" aria-label="{{ setting('site_name') }} — home">
                 <x-logo variant="auto" class="site-header-logo" />
             </a>
 
-            <nav class="hidden xl:block" aria-label="Main navigation">
-                <ul class="flex items-center gap-0.5">
+            <nav class="hidden xl:block xl:justify-self-center" aria-label="Main navigation">
+                <ul class="hdr-pill flex items-center gap-1 whitespace-nowrap min-[1360px]:gap-1.5 min-[1440px]:gap-1.5 2xl:gap-1.5">
                     @foreach ($nav as [$label, $url, $children])
                         <li class="relative" @if ($children) x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false" @endif>
                             <a href="{{ $url }}" @if ($children) @focus="open = true" aria-haspopup="true" :aria-expanded="open" @endif
-                               class="nav-link flex items-center gap-1 rounded-full px-2 py-2 text-base font-medium {{ $isActive($url) ? 'is-active' : '' }}" @if ($isActive($url) && ! $children) aria-current="page" @endif>
+                               class="nav-link flex items-center gap-1 rounded-full px-1 py-2 text-[0.9375rem] font-medium min-[1360px]:text-base min-[1440px]:px-1.5 min-[1440px]:text-[1.0625rem] 2xl:text-lg {{ $isActive($url) ? 'is-active' : '' }}" @if ($isActive($url) && ! $children) aria-current="page" @endif>
                                 {{ $label }} @if ($children)<i data-lucide="chevron-down" class="h-3.5 w-3.5 opacity-70 transition-transform duration-200" :class="open && 'rotate-180'"></i>@endif
                             </a>
                             @if ($children)
                                 <div x-cloak x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
                                      x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
                                      class="absolute top-full left-0 z-50 pt-2" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
-                                    <ul class="min-w-60 rounded-2xl border border-beige bg-white p-2 shadow-lift">
+                                    <ul class="hdr-dropdown">
                                         @foreach ($children as [$cLabel, $cUrl])
-                                            <li><a href="{{ $cUrl }}" class="block rounded-xl px-4 py-2.5 text-base text-ink-soft transition-colors hover:bg-cream hover:text-burgundy-700">{{ $cLabel }}</a></li>
+                                            <li><a href="{{ $cUrl }}" class="hdr-dropdown-link {{ rtrim($cUrl, '/') === rtrim(url()->current(), '/') ? 'is-active' : '' }}">{{ $cLabel }}</a></li>
                                         @endforeach
                                     </ul>
                                 </div>
@@ -77,7 +73,9 @@
                 </ul>
             </nav>
 
-            <div class="flex items-center gap-1 sm:gap-1.5">
+            <div class="flex items-center gap-1 whitespace-nowrap sm:gap-1.5 xl:justify-self-end">
+                {{-- Search, account and cart share one rounded group (desktop), set apart from the menu and the appointment button. --}}
+                <div class="hdr-pill flex items-center gap-1 sm:gap-1.5 xl:gap-0.5">
                 <a href="{{ route('shop.index') }}?focus=search" class="hdr-icon hidden sm:inline-flex" aria-label="Search products"><i data-lucide="search" class="h-5 w-5"></i></a>
                 @auth
                     <a href="{{ route('account.wishlist') }}" class="hdr-icon hidden sm:inline-flex" aria-label="Wishlist"><i data-lucide="heart" class="h-5 w-5"></i></a>
@@ -92,7 +90,8 @@
                     <span x-cloak x-show="$store.cart.count > 0" x-text="$store.cart.count" :class="$store.cart.pulse && 'animate-pop'"
                           class="hdr-badge absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-base font-semibold"></span>
                 </button>
-                <a href="{{ route('appointment.create') }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
+                </div>
+                <a href="{{ route('appointment.create') }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-2"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
                 <button type="button" class="hdr-icon xl:hidden" @click="mobile = true" aria-label="Open menu"><i data-lucide="menu" class="h-6 w-6"></i></button>
             </div>
         </div>
@@ -105,7 +104,7 @@
              x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full"
              class="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col bg-ivory text-ink shadow-lift">
             <div class="flex items-center justify-between border-b border-beige px-5 py-4">
-                <x-logo variant="burgundy" class="h-12" />
+                <x-logo variant="burgundy" class="h-16" />
                 <button type="button" @click="mobile = false" class="rounded-full p-2 hover:bg-cream" aria-label="Close menu"><i data-lucide="x" class="h-6 w-6"></i></button>
             </div>
             <nav class="mobile-nav flex-1 overflow-y-auto px-3 py-4" :class="mobile && 'is-open'" aria-label="Mobile navigation">

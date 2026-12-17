@@ -2,7 +2,7 @@
 @section('noindex', true)
 @section('content')
 <x-page-hero eyebrow="My Account" :title="$heading ?? 'My account'" :breadcrumbs="['My Account' => null]" />
-<section class="py-10 lg:py-14">
+<section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <aside class="lg:sticky lg:top-24 lg:col-span-3 lg:self-start">
             <nav class="card p-3" aria-label="Account">

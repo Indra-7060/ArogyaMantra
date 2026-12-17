@@ -11,8 +11,8 @@
    Primary burgundy sampled from the official logo (#860A08 ≈ #870706)
    ========================================================= */
 @theme {
-    --font-sans: 'Jost', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+    --font-sans: 'Lato', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
     --text-xs: 1rem;
     --text-sm: 1rem;
 
@@ -84,7 +84,7 @@
 @layer base {
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     body { @apply bg-ivory font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.7; overflow-x: clip; }
-    h1, h2, h3, .font-display { @apply font-serif font-semibold tracking-tight text-ink; line-height: 1.12; }
+    h1, h2, h3, h4, h5, h6, .font-display { @apply font-serif font-medium text-ink; letter-spacing: -0.01em; line-height: 1.18; }
     small, sub, sup { font-size: 1rem; }
     ::selection { @apply bg-burgundy-600 text-white; }
     [x-cloak] { display: none !important; }
@@ -93,7 +93,7 @@
 }
 
 @utility btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-medium tracking-wide transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[0.9375rem] font-bold tracking-[0.03em] transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50;
 }
 
 @utility badge {
@@ -112,25 +112,25 @@
     /* Fluid page gutter: 20px on phones → ~50px at 1440 → 48px max; content up to 1472px wide. */
     .container-site { @apply mx-auto w-full max-w-[92rem] px-[clamp(1.25rem,3.5vw,3rem)]; }
 
-    .eyebrow { @apply inline-flex items-center gap-2 text-xs font-medium tracking-[0.22em] text-gold-600 uppercase; }
+    .eyebrow { @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.22em] text-gold-600 uppercase; }
     .eyebrow::before { content: ''; @apply h-px w-8 bg-gold-500; }
 
-    .heading-xl { @apply text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.5rem]; }
-    .heading-lg { @apply text-3xl sm:text-4xl lg:text-[2.75rem]; }
-    .heading-md { @apply text-2xl sm:text-3xl; }
+    .heading-xl { @apply text-[2.125rem] leading-[1.12] sm:text-[2.75rem] lg:text-[3.25rem]; }
+    .heading-lg { @apply text-[1.75rem] leading-[1.2] sm:text-[2.125rem] lg:text-[2.5rem]; }
+    .heading-md { @apply text-[1.375rem] leading-[1.25] sm:text-[1.75rem]; }
 
     .btn-primary { @apply btn bg-burgundy-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-burgundy-700 hover:shadow-lift active:translate-y-0; }
     .btn-secondary { @apply btn border border-burgundy-600/30 bg-white/60 text-burgundy-700 hover:border-burgundy-600 hover:bg-burgundy-50; }
     .btn-green { @apply btn bg-leaf-600 text-white shadow-soft hover:-translate-y-0.5 hover:bg-leaf-700; }
     .btn-ghost { @apply btn px-3 text-burgundy-700 hover:bg-burgundy-50; }
     .btn-sm { @apply px-4 py-2 text-sm; }
-    .link-arrow { @apply inline-flex items-center gap-1.5 font-medium text-burgundy-700 transition-all duration-300 hover:gap-2.5 hover:text-burgundy-800; }
+    .link-arrow { @apply inline-flex items-center gap-1.5 font-bold text-burgundy-700 transition-all duration-300 hover:gap-2.5 hover:text-burgundy-800; }
 
     .card-hover { @apply transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lift; }
 
     .badge-sample { @apply badge border border-dashed border-gold-500 bg-gold-300/25 text-gold-600; }
 
-    .form-label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
+    .form-label { @apply mb-1.5 block text-sm font-bold text-ink-soft; }
     /* 16px on phones: iOS Safari zooms the page when a focused field is under 16px. */
     .form-input { @apply block w-full rounded-xl border border-sand bg-white px-4 py-3 text-base text-ink shadow-xs transition placeholder:text-ink-muted/70 focus:border-burgundy-400 focus:ring-4 focus:ring-burgundy-100 focus:outline-none; }
     .form-error { @apply mt-1 text-sm text-burgundy-600; }
@@ -141,7 +141,11 @@
     .prose-am ul { @apply mb-5 space-y-2 pl-0; }
     .prose-am ul li { @apply relative pl-6; }
     .prose-am ul li::before { content: ''; @apply absolute top-[0.7em] left-0 h-1.5 w-1.5 rounded-full bg-gold-500; }
-    .prose-am strong { @apply font-semibold text-ink; }
+    .prose-am strong { @apply font-bold text-ink; }
+    /* No trailing margin after the last block, so text columns end flush with the section spacing. */
+    .prose-am > :last-child { margin-bottom: 0; }
+    /* Treatment pages: headings are link targets ("On this page"), so keep them clear of the fixed header. */
+    .treatment-prose h3 { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
 
     .divider-leaf { @apply flex items-center justify-center gap-3 text-gold-500; }
     .divider-leaf::before, .divider-leaf::after { content: ''; @apply h-px w-16 bg-gold-400/60; }
@@ -163,18 +167,32 @@
     /* ---------- Premium redesign: sections, image cards, hero ---------- */
     /* Section rhythm: 40 px (mobile) / 56 px (desktop) each side → about 110–130 px between the content of two sections. */
     .section { @apply py-10 lg:py-14; }
-    /* Horizontal product rail: 1.2 cards on phones, 2.2 on tablets, exactly 4 on desktop; scroll-snap for the rest. */
-    .product-rail {
-        @apply -mx-2 flex snap-x snap-mandatory gap-5 overflow-x-auto px-2 pt-2 pb-5 lg:gap-6;
-        scrollbar-width: thin; scrollbar-color: var(--color-gold-400) transparent; overscroll-behavior-x: contain;
-    }
-    .product-rail:focus-visible { @apply outline-2 outline-offset-4 outline-burgundy-600 rounded-xl; }
-    .product-rail-item { @apply flex shrink-0 snap-start; width: 82%; }
-    .product-rail-item > * { @apply w-full; }
-    @media (min-width: 640px) { .product-rail-item { width: calc((100% - 1.25rem * 2) / 2.2); } }
-    @media (min-width: 1024px) { .product-rail-item { width: calc((100% - 1.5rem * 3) / 4); } }
+    /* Testimonial text: same height in every card; long reviews fade out, and "Read more" makes them scroll inside the card. */
+    .review-text { @apply relative h-[11.25rem] overflow-hidden whitespace-pre-line text-ink-soft outline-none; }
+    .review-text.is-clamped { mask-image: linear-gradient(180deg, #000 70%, transparent); }
+    .review-text.is-expanded { @apply overflow-y-auto pr-2; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-gold-400) transparent; }
+    .review-toggle { @apply mt-3 text-sm font-bold text-burgundy-600 underline-offset-4 hover:underline focus-visible:underline; }
+    /* Featured products slider: 1.6 cards on phones, 3.3 on tablets, exactly 5 on desktop. It glides left at a constant
+       speed (Alpine productSlider); a second, hidden-from-screen-readers set of cards makes the loop seamless. */
+    .product-slider { @apply -mx-2 overflow-hidden px-2 pt-2 pb-5; }
+    .product-slider-track { @apply flex gap-5 lg:gap-6; will-change: transform; }
+    /* Shorter cards in the slider: square photos instead of the shop's tall 4:5 ones. */
+    .product-slider article > .relative > a { aspect-ratio: 1 / 1 !important; }
+    .product-slider-item { @apply flex shrink-0; width: 62%; }
+    .product-slider-item > * { @apply w-full; }
+    @media (min-width: 640px) { .product-slider-item { width: calc((100% - 1.25rem * 3) / 3.3); } }
+    @media (min-width: 1024px) { .product-slider-item { width: calc((100% - 1.5rem * 4) / 5); } }
+    /* Compact card text inside the slider (overrides the shop card's utility classes). */
+    .product-slider article > div:last-child { padding: 1rem !important; }
+    .product-slider article h3 { font-size: 1.0625rem !important; min-height: 2.8rem !important; margin-top: 0.25rem !important; }
+    .product-slider article h3 + div { margin-top: 0.5rem !important; }
+    .product-slider article h3 + div > span:first-child { font-size: 1rem !important; }
+    .product-slider article div.mt-auto { padding-top: 0.75rem !important; }
+    .product-slider article .text-xs { font-size: 0.6875rem !important; }
+    /* Cards in the slider appear together with the row (which reveals itself), not one by one as they slide in. */
+    .js .product-slider [data-reveal] { opacity: 1; transform: none; }
 
-    .heading-2xl { @apply text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-[4.6rem]; }
+    .heading-2xl { @apply text-[2.5rem] leading-[1.08] sm:text-[3.5rem] lg:text-[4.25rem]; }
 
     .btn-gold { @apply btn bg-gold-500 text-burgundy-900 shadow-soft hover:-translate-y-0.5 hover:bg-gold-400 hover:shadow-lift; }
     .btn-light { @apply btn bg-ivory text-burgundy-700 shadow-soft hover:-translate-y-0.5 hover:bg-white hover:shadow-lift; }
@@ -199,6 +217,13 @@
     .hero-photo h1, .hero-photo h2 { @apply text-white; }
     .hero-photo .btn-primary { @apply bg-gold-500 text-burgundy-900 hover:bg-gold-400; }
     .hero-photo .btn-secondary { @apply border-white/45 bg-white/10 text-white backdrop-blur-sm hover:border-white hover:bg-white/20; }
+    /* Home hero slideshow: full-width slides (own photo, scrim and copy) moved sideways by Alpine (heroCarousel). */
+    .hero-carousel-track { @apply flex; transition: transform 900ms var(--ease-soft); }
+    .hero-carousel-slide { @apply relative isolate w-full shrink-0; }
+    .hero-carousel-link { @apply absolute inset-0 z-0; }
+    .hero-carousel-slide > .container-site { @apply pointer-events-none; }
+    .hero-carousel-slide > .container-site a { @apply pointer-events-auto; }
+    @media (prefers-reduced-motion: reduce) { .hero-carousel-track { transition: none; } }
 
     /* Image-led cards: photo, gradient scrim, caption on top */
     .image-card { @apply relative isolate flex overflow-hidden rounded-[var(--radius-card)] bg-burgundy-900 text-white shadow-soft transition duration-500 ease-out hover:-translate-y-1 hover:shadow-lift; }
@@ -254,8 +279,8 @@
          scrolled : translucent deep burgundy (always dark)  → .is-scrolled
        Colours come from the --hdr-* variables, so every element follows the state.
        --------------------------------------------------------------------------- */
-    :root { --hdr-utility: 0px; --hdr-main: 72px; --header-h: calc(var(--hdr-utility) + var(--hdr-main)); }
-    @media (min-width: 1024px) { :root { --hdr-main: 88px; } }
+    :root { --hdr-utility: 0px; --hdr-main: 80px; --header-h: calc(var(--hdr-utility) + var(--hdr-main)); }
+    @media (min-width: 1024px) { :root { --hdr-main: 96px; } }
     html { scroll-padding-top: 5.5rem; }
 
     .site-header {
@@ -291,13 +316,13 @@
     }
     .site-header.is-scrolled .site-header-utility { height: 0; opacity: 0; border-color: transparent; }
     .site-header-main { height: var(--hdr-main); transition: height 350ms var(--ease-soft); }
-    .site-header.is-scrolled .site-header-main { height: 64px; }
-    .site-header-logo { height: 54px; transition: height 350ms var(--ease-soft), opacity 350ms var(--ease-soft); }
-    .site-header.is-scrolled .site-header-logo { height: 46px; }
+    .site-header.is-scrolled .site-header-main { height: 70px; }
+    .site-header-logo { height: 66px; transition: height 350ms var(--ease-soft), opacity 350ms var(--ease-soft); }
+    .site-header.is-scrolled .site-header-logo { height: 56px; }
     @media (min-width: 1024px) {
-        .site-header.is-scrolled .site-header-main { height: 72px; }
-        .site-header-logo { height: 72px; }
-        .site-header.is-scrolled .site-header-logo { height: 58px; }
+        .site-header.is-scrolled .site-header-main { height: 80px; }
+        .site-header-logo { height: 84px; }
+        .site-header.is-scrolled .site-header-logo { height: 70px; }
     }
     /* Logo cross-fade: both files share one box, only the matching one is visible. */
     .logo-auto .logo-white { opacity: 0; }
@@ -308,6 +333,52 @@
     .site-header .nav-link:hover, .site-header .nav-link.is-active { color: var(--hdr-accent); }
     .site-header .hdr-link { transition: color 200ms ease-out; }
     .site-header .hdr-link:hover { color: var(--hdr-fg); }
+    /* Desktop header groups: the menu and the icon set each sit in their own soft rounded bar, so the logo,
+       menu and actions read as three separate parts. Colours follow the header state (--hdr-line / --hdr-pill-bg). */
+    .site-header { --hdr-pill-bg: rgb(255 255 255 / 0.55); --hdr-pill-line: var(--hdr-line); --hdr-pill-shadow: none; }
+    /* Over a photo or the scrolled header: dark frosted glass. */
+    body:has(main > .hero-photo:first-child) .site-header, .site-header.is-scrolled {
+        --hdr-pill-bg: rgb(12 4 3 / 0.38); --hdr-pill-line: rgb(255 255 255 / 0.16);
+        --hdr-pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+    }
+    @media (min-width: 1280px) {
+        .hdr-pill {
+            border: 1px solid var(--hdr-pill-line); background-color: var(--hdr-pill-bg); box-shadow: var(--hdr-pill-shadow);
+            -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
+            border-radius: 9999px; padding: 0.25rem;
+            transition: background-color 350ms var(--ease-soft), border-color 350ms var(--ease-soft);
+        }
+        ul.hdr-pill { padding-inline: 0.5rem; }
+        .hdr-pill .hdr-icon { padding: 0.5rem; }
+    }
+
+    /* Menu dropdowns: same look as the bars above them. A soft cream panel on light pages; deep burgundy glass
+       over a photo or the scrolled header. The panel sits inside the blurred menu bar, which stops a nested
+       backdrop blur from reaching the page, so it uses a near-solid tint instead. */
+    .site-header {
+        --hdr-menu-bg: rgb(255 252 247 / 0.97); --hdr-menu-line: var(--hdr-line); --hdr-menu-fg: var(--color-ink-soft);
+        --hdr-menu-hover-bg: rgb(184 149 74 / 0.12); --hdr-menu-hover-fg: var(--color-burgundy-700);
+        --hdr-menu-shadow: 0 18px 40px -18px rgb(60 20 15 / 0.35);
+    }
+    body:has(main > .hero-photo:first-child) .site-header, .site-header.is-scrolled {
+        --hdr-menu-bg: rgb(40 9 7 / 0.94); --hdr-menu-line: rgb(255 255 255 / 0.14); --hdr-menu-fg: rgb(252 244 242 / 0.86);
+        --hdr-menu-hover-bg: rgb(255 255 255 / 0.08); --hdr-menu-hover-fg: var(--color-gold-300);
+        --hdr-menu-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 22px 44px -16px rgb(0 0 0 / 0.6);
+    }
+    .hdr-dropdown {
+        @apply min-w-60 rounded-[1.25rem] p-1.5;
+        border: 1px solid var(--hdr-menu-line); background-color: var(--hdr-menu-bg); box-shadow: var(--hdr-menu-shadow);
+    }
+    .hdr-dropdown-link {
+        @apply flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-base;
+        color: var(--hdr-menu-fg); transition: color 200ms ease-out, background-color 200ms ease-out;
+    }
+    .hdr-dropdown-link::before {
+        content: ''; @apply h-1.5 w-1.5 shrink-0 rounded-full bg-gold-400;
+        opacity: 0.35; transition: opacity 200ms ease-out, transform 200ms ease-out;
+    }
+    .hdr-dropdown-link:hover, .hdr-dropdown-link:focus-visible, .hdr-dropdown-link.is-active { color: var(--hdr-menu-hover-fg); background-color: var(--hdr-menu-hover-bg); outline: none; }
+    .hdr-dropdown-link:hover::before, .hdr-dropdown-link:focus-visible::before, .hdr-dropdown-link.is-active::before { opacity: 1; transform: scale(1.3); }
     .hdr-icon { @apply inline-flex items-center justify-center rounded-full p-2.5; color: var(--hdr-fg); transition: color 200ms ease-out, background-color 200ms ease-out; }
     .hdr-icon:hover { color: var(--hdr-accent); background-color: var(--hdr-hover); }
     .hdr-badge { background-color: var(--hdr-badge-bg); color: var(--hdr-badge-fg); }
@@ -318,6 +389,9 @@
        header sits on the hero's own photo or texture. */
     main#main { padding-top: var(--header-h); }
     main > .hero-photo:first-child, main > .page-hero:first-child { margin-top: calc(-1 * var(--header-h)); padding-top: var(--header-h); }
+    /* Home slideshow: each slide's photo must run up behind the transparent header, so the header space is added inside every slide. */
+    main > .hero-photo:first-child:has(> .hero-carousel-track) { padding-top: 0; }
+    main > .hero-photo:first-child .hero-carousel-slide { padding-top: var(--header-h); }
 
     .nav-link { @apply relative; }
     .nav-link::after { content: ''; @apply absolute right-3 bottom-1 left-3 h-px origin-center scale-x-0 bg-gold-500 transition-transform duration-300 ease-out; }

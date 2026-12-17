@@ -15,7 +15,7 @@
         <div class="w-full max-w-md">
             <div class="mb-8 text-center">
                 <a href="{{ route('home') }}" class="inline-block" aria-label="Go to the website">
-                    <x-logo variant="burgundy" class="mx-auto h-32" />
+                    <x-logo variant="burgundy" class="mx-auto h-40" />
                 </a>
                 <p class="eyebrow mt-5 justify-center">Admin panel</p>
             </div>

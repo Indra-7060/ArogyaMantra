@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Service extends Model
@@ -26,6 +27,12 @@ class Service extends Model
     public function scopeSection($q, string|array $section)
     {
         return $q->whereIn('section', (array) $section)->where('is_published', true)->orderBy('sort_order');
+    }
+
+    /** Shop products linked to this treatment (published ones only). */
+    public function products(): BelongsToMany
+    {
+        return $this->belongsToMany(Product::class)->published()->orderBy('sort_order');
     }
 
     public function getRouteKeyName(): string
