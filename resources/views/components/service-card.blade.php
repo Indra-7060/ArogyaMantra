@@ -2,9 +2,12 @@
 @php $showImage = $image && $service->image; @endphp
 <article class="card card-hover group relative flex flex-col overflow-hidden" data-reveal>
     @if ($showImage)
-        <div class="relative -mx-px -mt-px aspect-[16/10] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
-            <x-picture :src="$service->image" :alt="$service->name" sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 ease-out group-hover:scale-105" />
-            <span class="absolute -bottom-5 left-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-4 border-white bg-burgundy-600 text-white shadow-soft"><i data-lucide="{{ $service->icon ?: 'leaf' }}" class="h-5 w-5"></i></span>
+        {{-- The icon badge sits outside the cropped photo box so it can overlap the card body without being cut off. --}}
+        <div class="relative -mx-px -mt-px">
+            <div class="aspect-[16/10] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
+                <x-picture :src="$service->image" :alt="$service->name" sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 ease-out group-hover:scale-105" />
+            </div>
+            <span class="absolute -bottom-5 left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-4 border-white bg-burgundy-600 text-white shadow-soft"><i data-lucide="{{ $service->icon ?: 'leaf' }}" class="h-5 w-5"></i></span>
         </div>
     @endif
     <div @class(['flex flex-1 flex-col p-6', 'pt-8' => $showImage])>
