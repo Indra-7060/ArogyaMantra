@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AppointmentEnquiry;
+use App\Models\ContentBlock;
 use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
@@ -78,6 +79,17 @@ class StorefrontTest extends TestCase
             ->assertSee(route('skinergy.index'))
             ->assertSee(route('hair-regain.index'))
             ->assertSee(route('shop.index'));
+    }
+
+    public function test_hero_slides_and_clinic_photos_follow_admin_website_content(): void
+    {
+        ContentBlock::where('key', 'home.slide4.title_2')->firstOrFail()->update(['value' => 'Confidence restored.']);
+        ContentBlock::where('key', 'about.inside.1.caption')->firstOrFail()->update(['value' => 'Our front desk']);
+
+        $this->get('/')->assertOk()->assertSeeInOrder(['Natural look.', 'Confidence restored.', 'Prepared by Arogya Mantra.']);
+
+        $this->get(route('about'))->assertOk()
+            ->assertSeeInOrder(['Our front desk', 'Reception', 'Waiting area']);
     }
 
     public function test_treatment_pages_show_detailed_sections_with_quick_links(): void

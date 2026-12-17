@@ -15,6 +15,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\WigEnquiry;
+use Database\Seeders\EditableSlidesAndPhotosSeeder;
 
 class AccessTest extends AdminTestCase
 {
@@ -66,7 +67,10 @@ class AccessTest extends AdminTestCase
         $this->actingAs($editor)->get(route('admin.products.index'))->assertForbidden();
         $this->actingAs($editor)->get(route('admin.orders.index'))->assertForbidden();
         $this->actingAs($editor)->get(route('admin.users.index'))->assertForbidden();
-        $this->actingAs($editor)->get(route('admin.content.index'))->assertOk();
+        $this->seed(EditableSlidesAndPhotosSeeder::class);
+        $this->actingAs($editor)->get(route('admin.content.index'))->assertOk()
+            ->assertSee('Hero slide 5 (Shop) — background photograph')
+            ->assertSee('Inside the clinic — photo 8 caption');
         $this->actingAs($editor)->get(route('admin.dashboard'))->assertOk()->assertDontSee('Recent orders')->assertDontSee('>Products<', false);
     }
 

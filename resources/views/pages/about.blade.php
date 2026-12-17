@@ -27,32 +27,27 @@
 
 {{-- Real photographs of the clinic, supplied by the client. Tap a photo to see it larger. --}}
 @php
-    $clinicPhotos = [
-        ['clinic-entrance', 'Clinic entrance'],
-        ['clinic-reception', 'Reception'],
-        ['clinic-waiting-area', 'Waiting area'],
-        ['clinic-product-shelf', 'Ayurvedic products'],
-        ['clinic-therapy-room', 'Therapy room'],
-        ['clinic-shirodhara-room', 'Panchakarma therapy room'],
-        ['clinic-skinergy-room', 'Skinergy Clinic'],
-        ['clinic-hair-regain-station', 'Hair Regain Clinic'],
-    ];
+    // Editable under Admin → Website content → About ("Inside the clinic — photo N"). Empty photos are skipped.
+    $clinicPhotos = collect(\Database\Seeders\EditableSlidesAndPhotosSeeder::CLINIC_PHOTOS)
+        ->map(fn (array $default, int $i): array => [
+            content('about.inside.'.($i + 1).'.image', "images/optimized/{$default[0]}.webp"),
+            content('about.inside.'.($i + 1).'.caption', $default[1]),
+        ])
+        ->filter(fn (array $photo): bool => filled(media_url($photo[0])));
 @endphp
 <section id="inside" class="section scroll-mt-28 bg-texture" x-data="{ lightbox: null }">
     <div class="container-site">
         <x-section-heading eyebrow="Inside the clinic" title="A look around Arogya Mantra" subtitle="Our clinic in Hadapsar, Pune, home to Arogya Mantra, Skinergy and Hair Regain under one roof." />
         <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5" data-reveal-stagger>
-            @foreach ($clinicPhotos as [$file, $caption])
+            @foreach ($clinicPhotos as [$image, $caption])
                 @php
-                    $full = media_url("images/optimized/{$file}.webp");
+                    $full = media_url($image);
                 @endphp
                 <figure class="group" data-reveal>
                     <button type="button" class="block w-full overflow-hidden rounded-2xl shadow-soft focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:outline-none"
                             @click="lightbox = { src: '{{ $full }}', alt: @js($caption) }" aria-label="View larger: {{ $caption }}">
-                        <img src="{{ $full }}" srcset="{{ media_url("images/optimized/{$file}-sm.webp") }} 450w, {{ $full }} 765w"
-                             sizes="(min-width:1280px) 320px, (min-width:1024px) 23vw, 46vw" alt="{{ $caption }} at Dr. Maisekar's Arogya Mantra, Hadapsar"
-                             width="765" height="1020" loading="lazy" decoding="async"
-                             class="aspect-[3/4] h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03]">
+                        <x-picture :src="$image" :alt="$caption.' at Dr. Maisekar\'s Arogya Mantra, Hadapsar'" sizes="(min-width:1280px) 320px, (min-width:1024px) 23vw, 46vw"
+                                   width="765" height="1020" class="aspect-[3/4] h-auto w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
                     </button>
                     <figcaption class="mt-2.5 text-center text-sm text-ink-soft">{{ $caption }}</figcaption>
                 </figure>

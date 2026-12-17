@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ServiceSeeder::class,
             TreatmentContentSeeder::class,
             ProductServiceSeeder::class,
+            EditableSlidesAndPhotosSeeder::class,
             FaqSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,
