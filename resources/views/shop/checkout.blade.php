@@ -7,7 +7,7 @@
     $stateOptions = array_combine($states, $states);
 @endphp
 @section('content')
-<x-page-hero eyebrow="Shop" title="Checkout" :breadcrumbs="['Cart' => route('cart.index'), 'Checkout' => null]" />
+<x-page-hero compact eyebrow="Shop" title="Checkout" :breadcrumbs="['Cart' => route('cart.index'), 'Checkout' => null]" />
 <section class="section">
     <div class="container-site">
         @if ($errors->has('cart'))<div class="mb-6 rounded-2xl border border-burgundy-200 bg-burgundy-50 px-5 py-4 text-burgundy-800">{{ $errors->first('cart') }} <a href="{{ route('cart.index') }}" class="underline">Review cart</a></div>@endif

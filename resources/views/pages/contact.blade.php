@@ -3,7 +3,7 @@
 @section('meta_description', "Contact Dr. Maisekar's Arogya Mantra clinic in Hadapsar, Pune — phone, address, map and enquiry form.")
 
 @section('content')
-<x-page-hero eyebrow="Contact" title="We'd love to hear from you" subtitle="Questions about treatments, products or orders — send us a message and our team will get back to you."  bg-key="contact.image" :breadcrumbs="['Contact' => null]" />
+<x-page-hero compact eyebrow="Contact" title="We'd love to hear from you" subtitle="Questions about treatments, products or orders — send us a message and our team will get back to you."  bg-key="contact.image" :breadcrumbs="['Contact' => null]" />
 
 <section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">

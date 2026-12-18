@@ -2,7 +2,7 @@
 @section('title', 'Your Cart')
 @section('noindex', true)
 @section('content')
-<x-page-hero eyebrow="Shop" title="Your cart" :breadcrumbs="['Shop' => route('shop.index'), 'Cart' => null]" />
+<x-page-hero compact eyebrow="Shop" title="Your cart" :breadcrumbs="['Shop' => route('shop.index'), 'Cart' => null]" />
 <section class="section">
     <div class="container-site">
         @if ($items->isEmpty())

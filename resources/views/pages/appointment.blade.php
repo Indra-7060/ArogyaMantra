@@ -2,7 +2,7 @@
 @section('title', 'Book an Appointment')
 @section('meta_description', 'Request an appointment at Arogya Mantra, Hadapsar, Pune — Ayurveda, Panchakarma, Yoga therapy, Skinergy, Hair Regain and wig consultation.')
 @section('content')
-<x-page-hero eyebrow="Appointments" title="Book an Appointment" subtitle="Send a request and our team will call you to confirm a suitable date and time."  bg-key="contact.image" :breadcrumbs="['Book Appointment' => null]" />
+<x-page-hero compact eyebrow="Appointments" title="Book an Appointment" subtitle="Send a request and our team will call you to confirm a suitable date and time."  bg-key="contact.image" :breadcrumbs="['Book Appointment' => null]" />
 <section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="card p-6 sm:p-8 lg:col-span-8" data-reveal>@include('pages.partials.appointment-form')</div>
