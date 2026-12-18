@@ -46,6 +46,14 @@ if (! function_exists('content_image_is_demo')) {
     }
 }
 
+if (! function_exists('without_client_notes')) {
+    /** Removes internal notes such as "(Profile to be provided by the client.)" before text is shown to visitors. */
+    function without_client_notes(?string $text): string
+    {
+        return trim((string) preg_replace('/\s*\([^()]*to be provided[^()]*\)/i', '', (string) $text));
+    }
+}
+
 if (! function_exists('content_html')) {
     /** Content block rendered as paragraphs; HTML is escaped, blank lines become paragraphs. */
     function content_html(string $key, string $default = ''): HtmlString

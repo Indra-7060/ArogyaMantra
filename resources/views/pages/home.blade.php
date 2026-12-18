@@ -169,9 +169,9 @@
             <p class="eyebrow mb-4">Our core approach</p>
             <h2 class="heading-lg">Panchabhoutik Chikitsa</h2>
             <p class="mt-6 text-lg text-ink-soft">{{ \Illuminate\Support\Str::of(content('panchabhoutik.intro'))->explode("\n")->filter()->first() }}</p>
-            <ul class="mt-8 grid grid-cols-3 gap-2 text-center min-[480px]:grid-cols-5" aria-label="The five elements">
+            <ul class="mt-8 flex flex-wrap justify-center gap-2 text-center" aria-label="The five elements">
                 @foreach ([['mountain', 'Prithvi', 'Earth'], ['droplet', 'Jal', 'Water'], ['flame', 'Agni', 'Fire'], ['wind', 'Vayu', 'Air'], ['orbit', 'Akash', 'Space']] as [$icon, $sk, $en])
-                    <li class="group rounded-2xl border border-beige bg-white px-1 py-4 transition duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-soft">
+                    <li class="group w-[calc((100%-1rem)/3)] rounded-2xl border border-beige bg-white px-1 py-4 transition min-[480px]:w-[calc((100%-2rem)/5)] duration-300 hover:-translate-y-1 hover:border-gold-400 hover:shadow-soft">
                         <i data-lucide="{{ $icon }}" class="mx-auto h-6 w-6 text-burgundy-600 transition-transform duration-300 group-hover:scale-110"></i>
                         <p class="mt-2 font-serif text-base leading-tight sm:text-lg">{{ $sk }}</p>
                         <p class="text-base tracking-wider text-ink-muted uppercase">{{ $en }}</p>

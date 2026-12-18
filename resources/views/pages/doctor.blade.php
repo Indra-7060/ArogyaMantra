@@ -43,7 +43,7 @@
                     <span class="rounded-2xl bg-burgundy-50 p-3 text-burgundy-600"><i data-lucide="{{ $icon }}" class="h-6 w-6"></i></span>
                     <h2 class="font-serif text-2xl">{{ $title }}</h2>
                 </div>
-                <div class="prose-am mt-5">{{ content_html($key) }}</div>
+                <div class="prose-am mt-5">{{ rich_text(without_client_notes(content($key))) }}</div>
             </article>
         @endforeach
     </div>

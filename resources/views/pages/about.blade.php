@@ -84,6 +84,7 @@
                 <div class="card p-6 {{ $i === 4 ? 'col-span-2' : '' }}" data-reveal>
                     <p class="font-serif text-3xl text-burgundy-600">{{ $s }}</p>
                     <p class="text-sm tracking-[0.14em] text-ink-muted uppercase">{{ $e }}</p>
+                    @if (content('panchabhoutik.element.'.strtolower($s)))<p class="mt-3 text-sm text-ink-soft">{{ content('panchabhoutik.element.'.strtolower($s)) }}</p>@endif
                 </div>
             @endforeach
             <p class="col-span-2 text-sm text-ink-muted" data-reveal>The five elements (Panchamahabhuta) form the basis of Panchabhoutik Chikitsa. <a class="text-burgundy-700 underline" href="{{ route('treatments.panchabhoutik') }}">Learn more</a></p>
@@ -103,7 +104,14 @@
                     <div>
                         <h3 class="font-serif text-2xl">{{ $name }}</h3>
                         <p class="text-sm text-gold-600">{{ $role }}</p>
-                        <p class="mt-3 text-ink-soft">{{ content($key) }}</p>
+                        @php
+                            $bio = without_client_notes(content($key));
+                            // Until the client sends a profile, describe the co-founder from the founders introduction.
+                            if ($key === 'about.founders.kailash' && $bio === 'Co-founder of Arogya Mantra.') {
+                                $bio = 'Co-founder of Arogya Mantra, the doctor-founded clinic in Hadapsar, Pune, that he built together with Dr. Vrushali Maisekar.';
+                            }
+                        @endphp
+                        <p class="mt-3 text-ink-soft">{{ $bio }}</p>
                         @if ($link)<a href="{{ $link }}" class="link-arrow mt-4 text-sm">Full profile <i data-lucide="arrow-right" class="h-4 w-4"></i></a>@endif
                     </div>
                 </article>

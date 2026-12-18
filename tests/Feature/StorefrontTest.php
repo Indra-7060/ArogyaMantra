@@ -97,6 +97,15 @@ class StorefrontTest extends TestCase
         $this->get(route('treatments.yoga'))->assertOk()->assertSee('What a yoga therapy session includes');
     }
 
+    public function test_internal_client_notes_are_not_shown_to_visitors(): void
+    {
+        ContentBlock::updateOrCreate(['key' => 'about.founders.kailash'], ['group' => 'about', 'label' => 'Kailash', 'type' => 'textarea', 'value' => 'Co-founder of Arogya Mantra. (Profile to be provided by the client.)']);
+        ContentBlock::updateOrCreate(['key' => 'doctor.awards'], ['group' => 'doctor', 'label' => 'Awards', 'type' => 'textarea', 'value' => 'She has received various awards. (Award names to be provided by the client.)']);
+
+        $this->get(route('about'))->assertOk()->assertDontSee('to be provided')->assertSee('built together with Dr. Vrushali Maisekar');
+        $this->get(route('about.doctor'))->assertOk()->assertDontSee('to be provided')->assertSee('She has received various awards.');
+    }
+
     public function test_skinergy_pages_show_treatment_steps_and_added_faqs_without_duplicates(): void
     {
         $this->seed(SkinergyHairRegainDetailsSeeder::class);
