@@ -4,7 +4,7 @@
 
 @section('content')
 <x-page-hero eyebrow="About Us" :title="content('about.clinic.title')" subtitle="Individual care with attention to detail — blending ancient knowledge with modern science." image="images/optimized/abhyanga-tail.webp" bg-key="about.hero_image" :breadcrumbs="['About Us' => null]">
-    <a href="{{ route('appointment.create') }}" class="btn-primary">Book an Appointment</a>
+    <a href="{{ route('appointment.create').'#appointment-form' }}" class="btn-primary">Book an Appointment</a>
     <a href="{{ route('about.doctor') }}" class="btn-secondary">Meet Dr. Vrushali</a>
 </x-page-hero>
 

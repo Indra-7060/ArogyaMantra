@@ -12,7 +12,7 @@
             <p class="font-serif text-3xl leading-tight text-white sm:text-4xl">{{ content('home.intro.title') }}</p>
         </div>
         <div class="flex flex-wrap gap-3">
-            <a href="{{ route('appointment.create') }}" class="btn-gold"><i data-lucide="calendar" class="h-4 w-4"></i> Book an Appointment</a>
+            <a href="{{ route('appointment.create').'#appointment-form' }}" class="btn-gold"><i data-lucide="calendar" class="h-4 w-4"></i> Book an Appointment</a>
             @if (whatsapp_link())
                 <a href="{{ whatsapp_link('Hello, I would like to know more about Arogya Mantra.') }}" target="_blank" rel="noopener" class="btn-outline-light"><i data-lucide="message-circle" class="h-4 w-4"></i> WhatsApp</a>
             @elseif ($phoneHref)

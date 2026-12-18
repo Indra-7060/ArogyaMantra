@@ -15,7 +15,7 @@
             'title' => [$titleA.'.', trim($titleB)],
             'text' => content('home.hero.subtitle'),
             'image' => $photo('home.hero.image', 'images/optimized/abhyanga-tail-wood.webp'),
-            'primary' => ['Book an Appointment', route('appointment.create'), 'calendar'],
+            'primary' => ['Book an Appointment', route('appointment.create').'#appointment-form', 'calendar'],
             'secondary' => ['Explore our services', '#specialities'],
             'link' => '#specialities',
             'chips' => [['Panchakarma', route('treatments.panchakarma')], ['Yoga Therapy', route('treatments.yoga')], ['Skinergy', route('skinergy.index')], ['Hair Regain', route('hair-regain.index')]],
@@ -26,7 +26,7 @@
             'text' => content('home.slide2.text', \Illuminate\Support\Str::of(content('panchakarma.intro'))->before('. ')->finish('.')->toString()),
             'image' => $photo('panchakarma.hero_image', 'images/optimized/abhyanga-tail-wood.webp'),
             'primary' => ['Explore Panchakarma', route('treatments.panchakarma'), 'leaf'],
-            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'secondary' => ['Book an Appointment', route('appointment.create').'#appointment-form'],
             'link' => route('treatments.panchakarma'),
             'chips' => [['Panchabhoutik Chikitsa', route('treatments.panchabhoutik')], ['Panchakarma', route('treatments.panchakarma')], ['Yoga Therapy', route('treatments.yoga')]],
         ],
@@ -36,7 +36,7 @@
             'text' => content('home.slide3.text', 'Skin and cosmetology care — pimples, pigmentation, dark circles, skin sagging, hair loss and dandruff.'),
             'image' => $photo('skinergy.hero_image', 'images/optimized/kumkumadi-cream.webp'),
             'primary' => ['Explore Skinergy', route('skinergy.index'), 'sparkles'],
-            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'secondary' => ['Book an Appointment', route('appointment.create').'#appointment-form'],
             'link' => route('skinergy.index'),
             'chips' => [['Skin Treatments', route('skinergy.page', 'skin-treatments')], ['Hair Treatments', route('skinergy.page', 'hair-treatments')], ['Advanced Facilities', route('skinergy.page', 'facilities')]],
         ],
@@ -46,7 +46,7 @@
             'text' => content('home.slide4.text', 'Solutions for hair loss, balding in men and women, alopecia areata and dandruff — wigs, patches, toppers, bonding and extensions, with a natural look.'),
             'image' => $photo('hair_regain.hero_image'),
             'primary' => ['Explore Hair Regain', route('hair-regain.index'), 'scissors'],
-            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'secondary' => ['Book an Appointment', route('appointment.create').'#appointment-form'],
             'link' => route('hair-regain.index'),
             'chips' => [['Hair Wigs', route('hair-regain.page', 'hair-wigs')], ['Hair Patches', route('hair-regain.page', 'hair-patches')], ['Hair Bonding', route('hair-regain.page', 'hair-bonding')], ['Hair Extensions', route('hair-regain.page', 'hair-extensions')]],
         ],
@@ -56,7 +56,7 @@
             'text' => content('home.slide5.text', 'Ayurvedic oils, preparations, skin care and hair care — prepared by Arogya Mantra.'),
             'image' => $photo('home.slide5.image', 'images/optimized/gift-kit-products.webp'),
             'primary' => ['Shop all products', route('shop.index'), 'shopping-bag'],
-            'secondary' => ['Book an Appointment', route('appointment.create')],
+            'secondary' => ['Book an Appointment', route('appointment.create').'#appointment-form'],
             'link' => route('shop.index'),
             'chips' => [['Ayurvedic Products', route('shop.collection', 'ayurvedic')], ['Hair Care', route('shop.collection', 'hair-care')], ['Skin Care', route('shop.collection', 'skin-care')], ['Hair Wigs & Patches', route('shop.collection', 'wigs-patches')]],
         ],
@@ -212,7 +212,7 @@
             </ul>
             <div class="mt-8 flex flex-wrap gap-3">
                 <a href="{{ route('about.doctor') }}" class="btn-primary">Read full profile <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-                <a href="{{ route('appointment.create') }}" class="btn-secondary"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
+                <a href="{{ route('appointment.create').'#appointment-form' }}" class="btn-secondary"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
             </div>
         </div>
     </div>

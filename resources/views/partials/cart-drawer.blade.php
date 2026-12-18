@@ -52,7 +52,7 @@
             <div class="flex justify-between border-t border-beige pt-3 text-lg font-semibold"><span>Total</span><span x-text="$store.cart.totals.total"></span></div>
             <div class="grid grid-cols-2 gap-3 pt-3">
                 <a href="{{ route('cart.index') }}" class="btn-secondary btn-sm">View cart</a>
-                <a href="{{ route('checkout.create') }}" class="btn-primary btn-sm">Checkout</a>
+                <a href="{{ route('checkout.create').'#checkout-form' }}" class="btn-primary btn-sm">Checkout</a>
             </div>
         </div>
     </aside>

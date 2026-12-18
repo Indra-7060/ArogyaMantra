@@ -2,7 +2,7 @@
 @section('title', 'Your Cart')
 @section('noindex', true)
 @section('content')
-<x-page-hero compact eyebrow="Shop" title="Your cart" :breadcrumbs="['Shop' => route('shop.index'), 'Cart' => null]" />
+<x-page-hero eyebrow="Shop" title="Your cart" :breadcrumbs="['Shop' => route('shop.index'), 'Cart' => null]" />
 <section class="section">
     <div class="container-site">
         @if ($items->isEmpty())
@@ -65,7 +65,7 @@
                                 </form>
                             @endif
                             @include('shop.partials-summary')
-                            <a href="{{ route('checkout.create') }}" class="btn-primary mt-6 w-full"><i data-lucide="lock" class="h-4 w-4"></i> Proceed to checkout</a>
+                            <a href="{{ route('checkout.create').'#checkout-form' }}" class="btn-primary mt-6 w-full"><i data-lucide="lock" class="h-4 w-4"></i> Proceed to checkout</a>
                         </div>
                     </div>
                 </aside>

@@ -91,7 +91,7 @@
                           class="hdr-badge absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-base font-semibold"></span>
                 </button>
                 </div>
-                <a href="{{ route('appointment.create') }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-2"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
+                <a href="{{ route('appointment.create').'#appointment-form' }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-2"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
                 <button type="button" class="hdr-icon xl:hidden" @click="mobile = true" aria-label="Open menu"><i data-lucide="menu" class="h-6 w-6"></i></button>
             </div>
         </div>
@@ -128,7 +128,7 @@
                 </ul>
             </nav>
             <div class="space-y-3 border-t border-beige p-5">
-                <a href="{{ route('appointment.create') }}" class="btn-primary w-full"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
+                <a href="{{ route('appointment.create').'#appointment-form' }}" class="btn-primary w-full"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
                 <div class="grid grid-cols-2 gap-3">
                     @auth
                         <a href="{{ auth()->user()->isStaff() ? route('admin.dashboard') : route('account.index') }}" class="btn-secondary btn-sm"><i data-lucide="user" class="h-4 w-4"></i> Account</a>

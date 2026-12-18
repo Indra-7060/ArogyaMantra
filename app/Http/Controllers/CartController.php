@@ -50,7 +50,7 @@ class CartController extends Controller
         ]);
         $this->cart->add(Product::findOrFail($data['product_id']), (int) ($data['quantity'] ?? 1), $data['variant_id'] ?? null);
 
-        return redirect()->route('checkout.create');
+        return redirect()->to(route('checkout.create').'#checkout-form');
     }
 
     public function update(Request $request, int $item)

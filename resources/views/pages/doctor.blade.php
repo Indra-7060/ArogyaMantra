@@ -23,7 +23,7 @@
             <p class="mt-3 text-lg text-gold-600">{{ content('doctor.title') }}</p>
             <p class="mt-6 max-w-2xl text-lg text-ink-soft">{{ content('doctor.intro') }}</p>
             @if (content('doctor.registration'))<p class="mt-4 text-sm text-ink-muted">Registration: {{ content('doctor.registration') }}</p>@endif
-            <a href="{{ route('appointment.create') }}" class="btn-primary mt-8"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
+            <a href="{{ route('appointment.create').'#appointment-form' }}" class="btn-primary mt-8"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
         </div>
     </div>
 </section>
