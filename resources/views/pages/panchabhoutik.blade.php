@@ -9,12 +9,28 @@
 
 <section class="section">
     <div class="container-site">
-        <div class="prose-am max-w-4xl text-lg" data-reveal>{{ content_html('panchabhoutik.intro') }}</div>
-        <div class="mt-8" data-reveal>
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div @class(['prose-am text-lg', 'lg:col-span-7' => content('panchabhoutik.glance'), 'lg:col-span-12 max-w-4xl' => ! content('panchabhoutik.glance')]) data-reveal>{{ content_html('panchabhoutik.intro') }}</div>
+            @if (content('panchabhoutik.glance'))
+                <aside class="card bg-cream/60 p-7 lg:col-span-5 lg:p-8" data-reveal>
+                    <p class="eyebrow mb-4">At a glance</p>
+                    <ul class="space-y-3.5">
+                        @foreach (preg_split('/\R/', content('panchabhoutik.glance')) as $point)
+                            @continue(trim(ltrim($point, '- ')) === '')
+                            <li class="flex gap-3 text-ink-soft"><i data-lucide="check" class="mt-1 h-4 w-4 shrink-0 text-gold-500"></i><span>{{ trim(ltrim($point, '- ')) }}</span></li>
+                        @endforeach
+                    </ul>
+                </aside>
+            @endif
+        </div>
+        <div class="mt-12" data-reveal>
             <p class="eyebrow mb-4">The Five Elements</p>
-            <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+            <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
                 @foreach ([['mountain', 'Prithvi', 'Earth'], ['droplet', 'Jal', 'Water'], ['flame', 'Agni', 'Fire'], ['wind', 'Vayu', 'Air'], ['orbit', 'Akash', 'Space']] as [$i, $s, $e])
-                    <li class="card flex items-center gap-3 px-5 py-4"><i data-lucide="{{ $i }}" class="h-5 w-5 shrink-0 text-gold-500"></i><span><span class="block font-serif text-2xl leading-tight text-burgundy-700">{{ $s }}</span><span class="text-xs tracking-[0.14em] text-ink-muted uppercase">{{ $e }}</span></span></li>
+                    <li class="card flex flex-col gap-3 px-5 py-5">
+                        <span class="flex items-center gap-3"><i data-lucide="{{ $i }}" class="h-5 w-5 shrink-0 text-gold-500"></i><span><span class="block font-serif text-2xl leading-tight text-burgundy-700">{{ $s }}</span><span class="text-xs tracking-[0.14em] text-ink-muted uppercase">{{ $e }}</span></span></span>
+                        @if (content('panchabhoutik.element.'.strtolower($s)))<span class="text-sm leading-relaxed text-ink-soft">{{ content('panchabhoutik.element.'.strtolower($s)) }}</span>@endif
+                    </li>
                 @endforeach
             </ul>
         </div>
@@ -43,7 +59,25 @@
     </div>
 </section>
 
+@if (content('panchabhoutik.step.1.title'))
 <section class="section">
+    <div class="container-site">
+        <x-section-heading eyebrow="Your consultation" title="How treatment begins" />
+        <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+            @foreach (range(1, 4) as $n)
+                @continue(! content("panchabhoutik.step.{$n}.title"))
+                <li class="card p-7" data-reveal>
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-burgundy-600 font-serif text-lg text-white">{{ $n }}</span>
+                    <h3 class="mt-5 font-serif text-2xl">{{ content("panchabhoutik.step.{$n}.title") }}</h3>
+                    <p class="mt-2 text-ink-soft">{{ content("panchabhoutik.step.{$n}.text") }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </div>
+</section>
+@endif
+
+<section class="section bg-white">
     <div class="container-site">
         <x-section-heading eyebrow="Conditions" title="Conditions treated at Arogya Mantra" subtitle="These and many such conditions are treated after a detailed consultation." />
         <div class="grid gap-6 md:grid-cols-3" data-reveal-stagger>

@@ -183,6 +183,7 @@
                 <li class="flex items-center gap-3"><i data-lucide="calendar" class="h-5 w-5 text-leaf-600"></i> We call you to arrange a time</li>
             </ul>
             @if (setting('phone'))<a href="tel:{{ preg_replace('/[^\d+]/', '', setting('phone')) }}" class="btn-secondary mt-8"><i data-lucide="phone" class="h-4 w-4"></i> {{ setting('phone') }}</a>@endif
+            <x-consultation-info :steps="false" class="mt-8" />
         </div>
         <div class="card p-6 sm:p-8 lg:col-span-7" data-reveal>@include('pages.partials.wig-form')</div>
     </div>

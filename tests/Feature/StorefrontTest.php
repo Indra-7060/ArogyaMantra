@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\TreatmentPageDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -79,6 +80,19 @@ class StorefrontTest extends TestCase
             ->assertSee(route('skinergy.index'))
             ->assertSee(route('hair-regain.index'))
             ->assertSee(route('shop.index'));
+    }
+
+    public function test_treatment_page_details_are_editable_and_seeding_keeps_staff_edits(): void
+    {
+        $this->seed(TreatmentPageDetailsSeeder::class);
+        ContentBlock::where('key', 'panchakarma.stage.1.title')->update(['value' => 'Edited stage title']);
+        $this->seed(TreatmentPageDetailsSeeder::class);
+
+        $this->get(route('treatments.panchakarma'))->assertOk()
+            ->assertSee('What is Panchakarma?')
+            ->assertSee('Edited stage title');
+        $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')->assertSee('How treatment begins');
+        $this->get(route('treatments.yoga'))->assertOk()->assertSee('What a yoga therapy session includes');
     }
 
     public function test_hero_slides_and_clinic_photos_follow_admin_website_content(): void

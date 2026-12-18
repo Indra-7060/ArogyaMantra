@@ -88,7 +88,7 @@
 
 <section class="section bg-texture">
     <div class="container-site grid gap-10 lg:grid-cols-12">
-        <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Book a Skinergy consultation</h2><p class="mt-4 text-ink-soft">Share your concern and our team will call you to schedule a consultation.</p></div>
+        <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Book a Skinergy consultation</h2><p class="mt-4 text-ink-soft">Share your concern and our team will call you to schedule a consultation.</p><x-consultation-info class="mt-8" /></div>
         <div class="card p-6 sm:p-8 lg:col-span-7" data-reveal>@include('pages.partials.appointment-form', ['fixedDepartment' => 'skinergy'])</div>
     </div>
 </section>

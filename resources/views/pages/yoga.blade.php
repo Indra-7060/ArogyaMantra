@@ -18,12 +18,30 @@
     </div>
 </section>
 
+@if (content('yoga.part.1.title'))
+<section class="section bg-white">
+    <div class="container-site">
+        <x-section-heading eyebrow="In every session" title="What a yoga therapy session includes" />
+        <div class="grid gap-6 md:grid-cols-3" data-reveal-stagger>
+            @foreach ([1 => 'person-standing', 2 => 'wind', 3 => 'flower-2'] as $n => $icon)
+                @continue(! content("yoga.part.{$n}.title"))
+                <article class="card p-7 text-center" data-reveal>
+                    <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-leaf-50 text-leaf-600"><i data-lucide="{{ $icon }}" class="h-7 w-7"></i></span>
+                    <h3 class="mt-5 font-serif text-2xl">{{ content("yoga.part.{$n}.title") }}</h3>
+                    <p class="mt-2 text-ink-soft">{{ content("yoga.part.{$n}.text") }}</p>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
+
 <section class="section bg-texture">
     <div class="container-site">
         <x-section-heading eyebrow="Special Batches" title="Yoga sessions designed around your needs" />
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+        <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
             @foreach ($batches as $batch)
-                <article class="card card-hover group flex flex-col overflow-hidden" data-reveal>
+                <article class="card card-hover group flex w-full flex-col overflow-hidden sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]" data-reveal>
                     @if ($batch->image)
                         <div class="relative -mx-px -mt-px aspect-[4/3] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
                             <x-picture :src="$batch->image" :alt="$batch->name" sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 group-hover:scale-105" />
@@ -47,6 +65,7 @@
             <p class="eyebrow mb-4">Session Enquiry</p>
             <h2 class="heading-lg">Join a yoga batch</h2>
             <p class="mt-4 text-ink-soft">Tell us which batch interests you. Our team will call you with timings and details. Submitting this form does not confirm a seat.</p>
+            <x-consultation-info :steps="false" class="mt-8" />
         </div>
         <div class="card p-6 sm:p-8 lg:col-span-7" data-reveal>
             @include('pages.partials.appointment-form', ['fixedDepartment' => 'yoga', 'treatmentOptions' => $batches->pluck('name', 'name')->all()])

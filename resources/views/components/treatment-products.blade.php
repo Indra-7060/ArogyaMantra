@@ -7,8 +7,9 @@
             <x-section-heading :eyebrow="$eyebrow" :title="$title" :subtitle="$subtitle" :center="false" class="!mb-0" />
             <a href="{{ $shopUrl ?: route('shop.index') }}" class="btn-secondary" data-reveal>Visit the shop <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
-            @foreach ($products as $product)<x-product-card :product="$product" />@endforeach
+        {{-- Flex-wrap so a short last row is centred rather than left alone on one side. --}}
+        <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
+            @foreach ($products as $product)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]"><x-product-card :product="$product" /></div>@endforeach
         </div>
     </div>
 </section>

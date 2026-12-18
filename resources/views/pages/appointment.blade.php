@@ -15,9 +15,7 @@
                     <li class="flex gap-3"><span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-burgundy-600 text-sm text-white">3</span> Our team calls you to confirm the appointment.</li>
                 </ol>
             </div>
-            @if (setting('phone'))
-                <div class="card p-6"><p class="text-sm text-ink-muted">Prefer to call?</p><a href="tel:{{ preg_replace('/[^\d+]/', '', setting('phone')) }}" class="mt-1 block font-serif text-2xl text-burgundy-700">{{ setting('phone') }}</a></div>
-            @endif
+            <x-consultation-info :steps="false" />
         </aside>
     </div>
 </section>

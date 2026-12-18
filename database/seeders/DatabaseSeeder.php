@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ProductServiceSeeder::class,
             EditableSlidesAndPhotosSeeder::class,
             ClinicGalleryPhotosSeeder::class,
+            TreatmentPageDetailsSeeder::class,
             FaqSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,
