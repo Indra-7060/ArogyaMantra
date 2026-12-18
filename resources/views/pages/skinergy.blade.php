@@ -33,8 +33,8 @@
             <x-section-heading eyebrow="Skinergy" :title="$title" :center="false" class="!mb-0" />
             <a href="{{ route('skinergy.page', $page) }}" class="link-arrow" data-reveal>View all <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
-            @foreach ($list as $service)<x-service-card :service="$service" />@endforeach
+        <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
+            @foreach ($list as $service)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$service" /></div>@endforeach
         </div>
     </div>
 </section>
@@ -43,9 +43,9 @@
 <section id="facilities" class="section scroll-mt-28">
     <div class="container-site">
         <x-section-heading eyebrow="Equipment & Procedures" title="Advanced facilities" subtitle="Classical Ayurvedic procedures alongside modern skin and hair care equipment." />
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+        <div class="flex flex-wrap justify-center gap-4" data-reveal-stagger>
             @foreach ($facilities as $f)
-                <a href="{{ route('services.show', $f) }}" class="card card-hover flex items-center gap-4 p-5" data-reveal>
+                <a href="{{ route('services.show', $f) }}" class="card card-hover flex w-full items-center gap-4 p-5 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]" data-reveal>
                     <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-burgundy-50 text-burgundy-600"><i data-lucide="{{ $f->icon ?: 'sparkles' }}" class="h-5 w-5"></i></span>
                     <span class="font-medium leading-snug">{{ $f->name }}</span>
                 </a>

@@ -5,11 +5,13 @@ namespace Tests\Feature;
 use App\Models\AppointmentEnquiry;
 use App\Models\ContentBlock;
 use App\Models\Coupon;
+use App\Models\Faq;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\SkinergyHairRegainDetailsSeeder;
 use Database\Seeders\TreatmentPageDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -93,6 +95,17 @@ class StorefrontTest extends TestCase
             ->assertSee('Edited stage title');
         $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')->assertSee('How treatment begins');
         $this->get(route('treatments.yoga'))->assertOk()->assertSee('What a yoga therapy session includes');
+    }
+
+    public function test_skinergy_pages_show_treatment_steps_and_added_faqs_without_duplicates(): void
+    {
+        $this->seed(SkinergyHairRegainDetailsSeeder::class);
+        $this->seed(SkinergyHairRegainDetailsSeeder::class);
+
+        $this->assertSame(1, Faq::where('question', 'How many sessions will I need?')->count());
+        $this->get(route('skinergy.page', 'hair-treatments'))->assertOk()
+            ->assertSee('How Skinergy treatment works')
+            ->assertSee('Precise diagnosis');
     }
 
     public function test_hero_slides_and_clinic_photos_follow_admin_website_content(): void

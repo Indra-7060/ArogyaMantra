@@ -92,7 +92,10 @@ class PageController extends Controller
             'hair' => Service::section('skin-hair')->get(),
             'facilities' => Service::section('facility')->get(),
             'products' => Product::forTreatments(['sections' => ['skin', 'skin-hair']])->take(8)->get(),
-            'gallery' => GalleryItem::where('is_published', true)->whereIn('category', ['skinergy'])->orderBy('sort_order')->get(),
+            // Skinergy photos, plus the real Skinergy Clinic room photo from the clinic gallery (shown first).
+            'gallery' => GalleryItem::where('is_published', true)
+                ->where(fn ($query) => $query->where('category', 'skinergy')->orWhere('image', 'images/optimized/clinic-skinergy-room.webp'))
+                ->orderByRaw("image = 'images/optimized/clinic-skinergy-room.webp' desc")->orderBy('sort_order')->get(),
             'faqs' => Faq::for('skinergy'),
         ]);
     }

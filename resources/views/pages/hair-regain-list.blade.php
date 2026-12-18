@@ -21,20 +21,20 @@
             <div class="mb-8 flex items-end justify-between gap-4" data-reveal>
                 <div><p class="eyebrow mb-2">{{ $page === 'hair-loss-treatments' ? 'Concerns we help with' : 'Our service' }}</p><h2 class="heading-md">{{ $page === 'hair-loss-treatments' ? 'Every concern is assessed first' : $title.' at Hair Regain' }}</h2></div>
             </div>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>@foreach ($services as $s)<x-service-card :service="$s" />@endforeach</div>
+            <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>@foreach ($services as $s)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$s" /></div>@endforeach</div>
         @endif
         @if ($products->isNotEmpty())
             <div class="{{ $services->isNotEmpty() ? 'mt-12 lg:mt-14' : '' }} mb-8 flex flex-wrap items-end justify-between gap-4" data-reveal>
                 <div><p class="eyebrow mb-2">Catalogue</p><h2 class="heading-md">Styles we can show you</h2></div>
                 <p class="max-w-md text-sm text-ink-muted">Photos are representative. Every wig, patch or extension is chosen and fitted after a consultation; prices are samples until confirmed.</p>
             </div>
-            <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>@foreach ($products as $product)<x-product-card :product="$product" />@endforeach</div>
+            <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>@foreach ($products as $product)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]"><x-product-card :product="$product" /></div>@endforeach</div>
         @endif
     </div>
 </section>
 <section id="wig-enquiry" class="section scroll-mt-28 bg-texture">
     <div class="container-site grid gap-10 lg:grid-cols-12">
-        <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Talk to our hair experts</h2><p class="mt-4 text-ink-soft">Tell us what you're looking for and we'll call you back.</p></div>
+        <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Talk to our hair experts</h2><p class="mt-4 text-ink-soft">Tell us what you're looking for and we'll call you back.</p><x-consultation-info :steps="false" class="mt-8" /></div>
         <div class="card p-6 sm:p-8 lg:col-span-7" data-reveal>@include('pages.partials.wig-form', ['interest' => ['hair-wigs' => 'hair-wig', 'hair-patches' => 'hair-patch', 'hair-bonding' => 'hair-bonding', 'hair-extensions' => 'hair-extension'][$page] ?? null])</div>
     </div>
 </section>

@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
             EditableSlidesAndPhotosSeeder::class,
             ClinicGalleryPhotosSeeder::class,
             TreatmentPageDetailsSeeder::class,
+            SkinergyHairRegainDetailsSeeder::class,
             FaqSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,

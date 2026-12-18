@@ -23,12 +23,30 @@
         @if ($page === 'facilities')
             <p class="mb-8 max-w-3xl text-ink-soft" data-reveal>These are the procedures offered at Skinergy. Whether a procedure suits you is decided only after a consultation and skin or hair assessment.</p>
         @endif
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
-            @foreach ($services as $service)<x-service-card :service="$service" />@endforeach
+        <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
+            @foreach ($services as $service)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$service" /></div>@endforeach
         </div>
     </div>
 </section>
-<x-treatment-products :products="$products" :title="'Products for '.strtolower($title)" subtitle="Ayurvedic skin and hair care from Arogya Mantra, linked to the treatments on this page." />
+@if (content('skinergy.step.1.title'))
+<section class="section bg-white">
+    <div class="container-site">
+        <x-section-heading eyebrow="Our process" title="How Skinergy treatment works" subtitle="Every treatment starts with understanding your skin or hair — never with a procedure." />
+        <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+            @foreach (range(1, 4) as $n)
+                @continue(! content("skinergy.step.{$n}.title"))
+                <li class="card p-7" data-reveal>
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-burgundy-600 font-serif text-lg text-white">{{ $n }}</span>
+                    <h3 class="mt-5 font-serif text-2xl">{{ content("skinergy.step.{$n}.title") }}</h3>
+                    <p class="mt-2 text-ink-soft">{{ content("skinergy.step.{$n}.text") }}</p>
+                </li>
+            @endforeach
+        </ol>
+    </div>
+</section>
+@endif
+
+<x-treatment-products background="bg-texture" :products="$products" :title="'Products for '.strtolower($title)" subtitle="Ayurvedic skin and hair care from Arogya Mantra, linked to the treatments on this page." />
 
 <x-faq-list :faqs="$faqs" />
 <x-cta-band department="skinergy" />
