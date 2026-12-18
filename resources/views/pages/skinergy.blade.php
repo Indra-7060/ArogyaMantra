@@ -9,16 +9,20 @@
 </x-page-hero>
 
 <section class="section">
-    <div class="container-site grid gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-4" data-reveal>
-            <p class="eyebrow mb-4">Our process</p><h2 class="heading-lg">History, analysis, diagnosis — then treatment</h2>
-            @if (content('skinergy.image'))
-                <div class="photo-edge mt-8 aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-soft" data-reveal="image">
-                    <x-picture :src="content('skinergy.image')" alt="Skin care treatment" sizes="(min-width:1024px) 380px, 92vw" />
-                </div>
-            @endif
+    {{-- Heading and text read together on the left; the photograph sits beside them, centred on the text. --}}
+    <div class="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div @class(['lg:col-span-7' => content('skinergy.image'), 'lg:col-span-12' => ! content('skinergy.image')]) data-reveal>
+            <p class="eyebrow mb-4">Our process</p>
+            <h2 class="heading-lg">History, analysis, diagnosis — then treatment</h2>
+            <div class="prose-am mt-6 text-lg">{{ content_html('skinergy.intro') }}<p>{{ content('skinergy.products') }}</p></div>
         </div>
-        <div class="prose-am text-lg lg:col-span-8" data-reveal>{{ content_html('skinergy.intro') }}<p class="text-base">{{ content('skinergy.products') }}</p></div>
+        @if (content('skinergy.image'))
+            <div class="lg:col-span-5">
+                <div class="photo-edge aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-soft lg:aspect-[4/5]" data-reveal="image">
+                    <x-picture :src="content('skinergy.image')" alt="Skin care treatment" sizes="(min-width:1024px) 480px, 92vw" />
+                </div>
+            </div>
+        @endif
     </div>
 </section>
 
