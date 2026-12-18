@@ -73,7 +73,11 @@
 
     <div class="border-t border-burgundy-100/10">
         <div class="container-site flex flex-col gap-4 py-6 text-base text-burgundy-100/70 md:flex-row md:items-center md:justify-between">
-            <p>© {{ date('Y') }} {{ setting('site_name') }}. All rights reserved.</p>
+            <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>© {{ date('Y') }} {{ setting('site_name') }}. All rights reserved.</span>
+                <span class="text-burgundy-100/30" aria-hidden="true">|</span>
+                <span>Develop by Nivtech</span>
+            </p>
             <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal">
                 <a class="hover:text-white" href="{{ route('legal', 'privacy-policy') }}">Privacy Policy</a>
                 <a class="hover:text-white" href="{{ route('legal', 'terms-and-conditions') }}">Terms</a>
