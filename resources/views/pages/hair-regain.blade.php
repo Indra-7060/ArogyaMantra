@@ -136,8 +136,9 @@
 <section class="section">
     <div class="container-site">
         <x-section-heading eyebrow="Services" title="Hair Regain services" />
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
-            @foreach ($services as $s)<x-service-card :service="$s" />@endforeach
+        <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
+            {{-- Icons only: the solutions above already show a photo of each of these. --}}
+            @foreach ($services as $s)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$s" :image="false" /></div>@endforeach
         </div>
     </div>
 </section>

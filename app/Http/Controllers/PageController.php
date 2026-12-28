@@ -136,7 +136,7 @@ class PageController extends Controller
             'concerns' => Service::section('hair-regain-concern')->get(),
             'services' => Service::section('hair-regain-service')->get(),
             'products' => Product::forTreatments(['sections' => ['hair-regain-concern', 'hair-regain-service']])->take(8)->get(),
-            'gallery' => $this->galleryWithPhotos('hair-regain', ['keshya-tail-box', 'shikakai-shampoo']),
+            'gallery' => $this->galleryWithPhotos('hair-regain', ['clinic-entrance', 'clinic-waiting-area', 'clinic-product-shelf']),
             'faqs' => Faq::for('hair-regain'),
         ]);
     }

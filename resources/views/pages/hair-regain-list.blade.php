@@ -3,7 +3,7 @@
 @section('meta_description', $intro)
 
 @php
-    $heroKey = 'hair_regain.solution.'.(['hair-wigs' => 'natural_wigs', 'hair-patches' => 'mens_patches', 'hair-bonding' => 'bonding', 'hair-extensions' => 'extensions', 'hair-loss-treatments' => 'restoration'][$page] ?? 'natural_wigs');
+    $heroKey = 'hair_regain.solution.'.(['hair-wigs' => 'natural_wigs', 'hair-patches' => 'mens_patches', 'hair-bonding' => 'replacement', 'hair-extensions' => 'extensions', 'hair-loss-treatments' => 'restoration'][$page] ?? 'natural_wigs');
 @endphp
 @section('content')
 <x-page-hero eyebrow="Hair Regain" :title="$title" :subtitle="$intro" :bg="content($heroKey) ?: content('hair_regain.hero_image')" :breadcrumbs="['Hair Regain' => route('hair-regain.index'), $title => null]">
