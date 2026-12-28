@@ -110,10 +110,10 @@
         <x-section-heading eyebrow="Our Specialities" title="Care for body, mind, skin and hair" subtitle="Four specialities under one roof, each guided by Dr. Vrushali Maisekar." />
         @php
             $specialities = [
-                ['Ayurveda & Panchakarma', 'Panchabhoutik Chikitsa, Agni-centred care and classical Panchakarma therapies.', route('treatments.panchakarma'), $photo('panchakarma.hero_image')],
+                ['Ayurveda & Panchakarma', 'Panchabhoutik Chikitsa, Agni-centred care and classical Panchakarma therapies.', route('treatments.panchakarma'), $photo('home.speciality.panchakarma.image', 'images/demo/panchakarma-abhyanga.webp')],
                 ['Yoga Therapy', 'Special batches for PCOD, menopause, face yoga and weight loss.', route('treatments.yoga'), $photo('yoga.hero_image')],
                 ['Skinergy', 'The Soundarya Mantra — skin and hair concerns with modern and Ayurvedic care.', route('skinergy.index'), 'images/optimized/kumkumadi-cream.webp'],
-                ['Hair Regain', 'Hair loss solutions — wigs, patches, toppers, bonding and extensions.', route('hair-regain.index'), $photo('hair_regain.hero_image')],
+                ['Hair Regain', 'Hair loss solutions — wigs, patches, toppers, bonding and extensions.', route('hair-regain.index'), $photo('home.speciality.hair_regain.image', 'images/demo/hair-wig-styling-mannequin.webp')],
             ];
         @endphp
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>

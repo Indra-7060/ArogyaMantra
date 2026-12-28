@@ -121,15 +121,17 @@ class StorefrontTest extends TestCase
         $this->assertDatabaseHas('appointment_enquiries', ['department' => 'programs', 'treatment' => 'Weight Loss Program']);
     }
 
-    public function test_treatment_pages_do_not_repeat_a_photo(): void
+    public function test_pages_do_not_repeat_a_photo(): void
     {
         $paths = [
-            '/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma',
+            '/', '/about', '/treatments/yoga-therapy', '/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma',
             '/hair-regain', '/hair-regain/hair-loss-treatments', '/hair-regain/hair-wigs', '/hair-regain/hair-patches', '/hair-regain/hair-bonding', '/hair-regain/hair-extensions',
         ];
 
         foreach ($paths as $path) {
             $main = str($this->get($path)->assertOk()->getContent())->between('<main', '</main>');
+            // The home product slider repeats its cards on purpose, so that it can loop.
+            $main = $main->replaceMatches('#data-slider-copy.*?</section>#s', '');
             $photos = $main->matchAll('#<img[^>]*?\ssrc="[^"]*/images/([^"]+?)(?:-sm)?\.webp#');
 
             $this->assertNotEmpty($photos);
