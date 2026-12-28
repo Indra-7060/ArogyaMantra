@@ -124,7 +124,7 @@ class StorefrontTest extends TestCase
     public function test_pages_do_not_repeat_a_photo(): void
     {
         $paths = [
-            '/', '/about', '/treatments/yoga-therapy', '/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma',
+            '/', '/about', '/gallery', '/shop', '/treatments/yoga-therapy', '/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma',
             '/hair-regain', '/hair-regain/hair-loss-treatments', '/hair-regain/hair-wigs', '/hair-regain/hair-patches', '/hair-regain/hair-bonding', '/hair-regain/hair-extensions',
         ];
 

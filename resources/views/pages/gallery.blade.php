@@ -2,8 +2,13 @@
 @section('title', 'Gallery')
 @section('meta_description', "Photographs from Dr. Maisekar's Arogya Mantra — Ayurvedic products, festive hampers and the clinic.")
 @section('content')
-@php $heroItem = $items->first(fn ($i) => ! $i->is_demo_image) ?? $items->first(); @endphp
-<x-page-hero eyebrow="Gallery" title="A glimpse of Arogya Mantra" subtitle="Ayurvedic products, festive hampers, therapies and moments from Dr. Maisekar's Arogya Mantra in Hadapsar, Pune." :bg="$heroItem?->image" :breadcrumbs="['Gallery' => null]" />
+@php
+    // A clinic product photo that is not in the gallery below, so that the header does not repeat one of its photos.
+    $headerPhoto = collect(['hair-oil-batch', 'abhyanga-oil-batch', 'abhyanga-oil-classic'])
+        ->map(fn (string $photo): string => "images/optimized/{$photo}.webp")
+        ->diff($items->pluck('image'))->first();
+@endphp
+<x-page-hero eyebrow="Gallery" title="A glimpse of Arogya Mantra" subtitle="Ayurvedic products, festive hampers, therapies and moments from Dr. Maisekar's Arogya Mantra in Hadapsar, Pune." :bg="$headerPhoto" :breadcrumbs="['Gallery' => null]" />
 <section class="section" x-data="{ filter: 'all', lightbox: null }">
     <div class="container-site">
         <x-section-heading eyebrow="Photo gallery" title="Browse by category" subtitle="Choose a category to filter the photographs, and tap any photo to see it larger." />
