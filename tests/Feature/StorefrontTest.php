@@ -128,7 +128,11 @@ class StorefrontTest extends TestCase
             '/hair-regain', '/hair-regain/hair-loss-treatments', '/hair-regain/hair-wigs', '/hair-regain/hair-patches', '/hair-regain/hair-bonding', '/hair-regain/hair-extensions',
         ];
 
-        foreach ($paths as $path) {
+        $servicePaths = Service::where('is_published', true)->whereNotNull('image')->get()
+            ->map(fn (Service $service): string => route('services.show', $service, false));
+        $this->assertNotEmpty($servicePaths);
+
+        foreach ([...$paths, ...$servicePaths] as $path) {
             $main = str($this->get($path)->assertOk()->getContent())->between('<main', '</main>');
             // The home product slider repeats its cards on purpose, so that it can loop.
             $main = $main->replaceMatches('#data-slider-copy.*?</section>#s', '');

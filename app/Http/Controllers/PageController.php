@@ -11,6 +11,7 @@ use App\Models\Service;
 use App\Models\Testimonial;
 use App\Support\Programs;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Collection as SupportCollection;
 
 class PageController extends Controller
 {
@@ -94,10 +95,34 @@ class PageController extends Controller
     public function service(Service $service)
     {
         abort_unless($service->is_published, 404);
-        $related = Service::section($service->section)->whereKeyNot($service->id)->take(3)->get();
         $products = $service->products()->with(['images', 'category', 'activeVariants'])->get();
+        // The product cards show the first two photos of each product.
+        $photos = $products->flatMap(fn (Product $product) => $product->images->take(2)->pluck('path'))->push($service->image)->filter();
 
-        return view('pages.service', compact('service', 'related', 'products'));
+        $related = Service::section($service->section)->whereKeyNot($service->id)->get()
+            ->reject(fn (Service $other): bool => $photos->contains($other->image))->take(3)->values();
+        $headerPhoto = $service->image ? $this->serviceHeaderPhoto($service, $photos->concat($related->pluck('image'))) : null;
+
+        return view('pages.service', compact('service', 'related', 'products', 'headerPhoto'));
+    }
+
+    /**
+     * The section's own header photo, so that the service's photo below it is not shown twice.
+     * Returns null (a plain header) when every candidate is already on the page.
+     *
+     * @param  SupportCollection<int, string|null>  $photos  photos already used on the page
+     */
+    private function serviceHeaderPhoto(Service $service, SupportCollection $photos): ?string
+    {
+        $page = match ($service->section) {
+            'panchakarma', 'panchabhoutik', 'yoga' => $service->section,
+            'skin', 'facility' => 'skinergy',
+            default => 'hair_regain',
+        };
+
+        return collect(["{$page}.hero_image", "{$page}.image", 'home.contact.image'])
+            ->map(fn (string $key): ?string => content($key))
+            ->first(fn (?string $photo): bool => filled($photo) && ! $photos->contains($photo));
     }
 
     public function skinergy()
