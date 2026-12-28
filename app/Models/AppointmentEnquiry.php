@@ -19,6 +19,7 @@ class AppointmentEnquiry extends Model
     public const DEPARTMENTS = [
         'ayurveda' => 'Ayurveda (Panchabhoutik Chikitsa)', 'panchakarma' => 'Panchakarma', 'yoga' => 'Yoga Therapy',
         'skinergy' => 'Skinergy (Skin & Hair)', 'hair-regain' => 'Hair Regain', 'wig-consultation' => 'Wig Consultation',
+        'programs' => 'Programs (Bride & Bridegroom, Women\'s Health, Weight Loss)',
     ];
 
     public const TIME_SLOTS = ['morning' => 'Morning (10 am – 1 pm)', 'afternoon' => 'Afternoon (1 pm – 4 pm)', 'evening' => 'Evening (4 pm – 8 pm)'];

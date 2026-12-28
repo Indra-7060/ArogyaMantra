@@ -9,8 +9,10 @@ use App\Models\Faq;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Service;
+use App\Models\Setting;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
 use Database\Seeders\TreatmentPageDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -55,7 +57,7 @@ class StorefrontTest extends TestCase
     public function test_public_pages_render(): void
     {
         $paths = [
-            '/', '/about', '/about/dr-vrushali-maisekar', '/treatments/panchabhoutik-chikitsa', '/treatments/panchakarma',
+            '/', '/about', '/about/dr-vrushali-maisekar', '/panchabhoutik-chikitsa', '/programs/bride-and-bridegroom', '/programs/womens-health', '/programs/weight-loss', '/contact', '/treatments/panchakarma',
             '/treatments/yoga-therapy', '/skinergy', '/hair-regain', '/hair-regain/hair-wigs', '/shop', '/blog',
             '/gallery', '/contact', '/book-appointment', '/cart', '/login', '/register', '/sitemap.xml', '/robots.txt',
             '/policies/privacy-policy', '/policies/terms-and-conditions', '/policies/shipping-policy', '/policies/refund-policy',
@@ -95,6 +97,36 @@ class StorefrontTest extends TestCase
             ->assertSee('Edited stage title');
         $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')->assertSee('How treatment begins');
         $this->get(route('treatments.yoga'))->assertOk()->assertSee('What a yoga therapy session includes');
+    }
+
+    public function test_panchabhoutik_chikitsa_has_its_own_address_and_the_old_one_redirects(): void
+    {
+        $this->assertSame(url('/panchabhoutik-chikitsa'), route('treatments.panchabhoutik'));
+        $this->get('/treatments/panchabhoutik-chikitsa')->assertStatus(301)->assertRedirect('/panchabhoutik-chikitsa');
+    }
+
+    public function test_programs_show_staff_edits_and_accept_enquiries(): void
+    {
+        $this->seed(ProgramsAndSecondPhoneSeeder::class);
+        ContentBlock::where('key', 'program.weight-loss.item.1.title')->firstOrFail()->update(['value' => 'Edited gut step']);
+        $this->seed(ProgramsAndSecondPhoneSeeder::class);
+
+        $this->get(route('programs.show', 'weight-loss'))->assertOk()->assertSee('Edited gut step')->assertSee('Stress management');
+        $this->get('/programs/unknown')->assertNotFound();
+
+        $this->post(route('appointment.store'), [
+            'patient_name' => 'Test Client', 'phone' => '9876543210', 'department' => 'programs', 'treatment' => 'Weight Loss Program', 'consent' => '1',
+        ])->assertSessionHasNoErrors()->assertRedirect(route('enquiry.thanks', 'appointment'));
+        $this->assertDatabaseHas('appointment_enquiries', ['department' => 'programs', 'treatment' => 'Weight Loss Program']);
+    }
+
+    public function test_both_clinic_phone_numbers_are_shown_and_an_empty_second_number_is_skipped(): void
+    {
+        $this->seed(ProgramsAndSecondPhoneSeeder::class);
+        $this->get(route('contact'))->assertOk()->assertSee('tel:+919545453720', false)->assertSee('tel:+917030913715', false);
+
+        Setting::where('key', 'phone_alt')->firstOrFail()->update(['value' => '']);
+        $this->get(route('contact'))->assertOk()->assertSee('tel:+919545453720', false)->assertDontSee('tel:+917030913715', false);
     }
 
     public function test_internal_client_notes_are_not_shown_to_visitors(): void

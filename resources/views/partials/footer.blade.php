@@ -47,6 +47,9 @@
                 <li><a class="footer-link" href="{{ route('treatments.yoga') }}">Yoga Therapy</a></li>
                 <li><a class="footer-link" href="{{ route('skinergy.index') }}">Skinergy</a></li>
                 <li><a class="footer-link" href="{{ route('hair-regain.index') }}">Hair Regain</a></li>
+                @foreach (\App\Support\Programs::all() as $program)
+                    <li><a class="footer-link" href="{{ route('programs.show', $program['slug']) }}">{{ $program['name'] }}</a></li>
+                @endforeach
             </ul>
         </div>
         <div class="col-span-1 lg:col-span-2">
@@ -64,7 +67,7 @@
             <h2 class="mb-5 font-sans text-sm font-semibold tracking-[0.18em] text-gold-300 uppercase">Visit us</h2>
             <ul class="space-y-3.5 text-base">
                 <li class="flex gap-3"><i data-lucide="map-pin" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><span class="whitespace-pre-line">{{ setting('address_line') }}</span></li>
-                @if ($phoneHref)<li class="flex gap-3"><i data-lucide="phone" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><a class="footer-link" href="{{ $phoneHref }}">{{ setting('phone') }}</a></li>@endif
+                @foreach (clinic_phones() as $phone)<li class="flex gap-3"><i data-lucide="phone" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><a class="footer-link" href="{{ $phone['href'] }}">{{ $phone['label'] }}</a></li>@endforeach
                 @if (setting('email'))<li class="flex gap-3"><i data-lucide="mail" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><a class="footer-link" href="mailto:{{ setting('email') }}">{{ setting('email') }}</a></li>@endif
                 @if (setting('opening_hours'))<li class="flex gap-3"><i data-lucide="clock" class="mt-1 h-4 w-4 shrink-0 text-gold-400"></i><span class="whitespace-pre-line">{{ setting('opening_hours') }}</span></li>@endif
             </ul>

@@ -17,6 +17,7 @@ class SettingSeeder extends Seeder
             ['clinic_name', 'general', 'Clinic legal name', 'text', "Dr. Maisekar's Arogya Mantra – Multispeciality Clinic", true],
 
             ['phone', 'contact', 'Phone number', 'text', '+91 95454 53720', true],
+            ['phone_alt', 'contact', 'Second phone number', 'text', '+91 70309 13715', false],
             ['whatsapp_number', 'contact', 'WhatsApp number', 'text', '9545453720', true],
             ['email', 'contact', 'Email address', 'email', '', true],
             ['address_line', 'contact', 'Clinic address', 'textarea', 'Hadapsar, Pune, Maharashtra, India', true],

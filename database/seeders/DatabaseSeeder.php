@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             ClinicGalleryPhotosSeeder::class,
             TreatmentPageDetailsSeeder::class,
             SkinergyHairRegainDetailsSeeder::class,
+            ProgramsAndSecondPhoneSeeder::class,
             FaqSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,

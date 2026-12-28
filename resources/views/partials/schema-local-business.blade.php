@@ -7,7 +7,7 @@
         'url' => url('/'),
         'logo' => asset('images/logo/arogya-mantra-logo-burgundy-480.png'),
         'image' => asset('images/logo/arogya-mantra-logo.png'),
-        'telephone' => setting('phone'),
+        'telephone' => array_column(clinic_phones(), 'label'),
         'email' => setting('email'),
         'medicalSpecialty' => ['Ayurveda', 'Dermatology'],
         'address' => array_filter([

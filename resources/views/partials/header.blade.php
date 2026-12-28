@@ -2,10 +2,11 @@
     $nav = [
         ['Home', route('home'), null],
         ['About Us', route('about'), null],
-        ['Treatments', route('treatments.panchabhoutik'), [
-            ['Panchabhoutik Chikitsa', route('treatments.panchabhoutik')],
+        ['Panchabhoutik Chikitsa', route('treatments.panchabhoutik'), null],
+        ['Treatments', route('treatments.panchakarma'), [
             ['Panchakarma', route('treatments.panchakarma')],
             ['Yoga Therapy', route('treatments.yoga')],
+            ...array_map(fn (array $program): array => [$program['name'], route('programs.show', $program['slug'])], \App\Support\Programs::all()),
         ]],
         ['Skinergy', route('skinergy.index'), [
             ['Skin Treatments', route('skinergy.page', 'skin-treatments')],
@@ -50,12 +51,14 @@
             </a>
 
             <nav class="hidden xl:block xl:justify-self-center" aria-label="Main navigation">
-                <ul class="hdr-pill flex items-center gap-1 whitespace-nowrap min-[1360px]:gap-1.5 min-[1440px]:gap-1.5 2xl:gap-1.5">
+                <ul class="hdr-pill flex items-center gap-1 whitespace-nowrap min-[1440px]:gap-1.5">
                     @foreach ($nav as [$label, $url, $children])
+                        @php $active = $isActive($url) || collect($children)->contains(fn (array $child): bool => $isActive($child[1])); @endphp
                         <li class="relative" @if ($children) x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false" @endif>
                             <a href="{{ $url }}" @if ($children) @focus="open = true" aria-haspopup="true" :aria-expanded="open" @endif
-                               class="nav-link flex items-center gap-1 rounded-full px-1 py-2 text-[0.9375rem] font-medium min-[1360px]:text-base min-[1440px]:px-1.5 min-[1440px]:text-[1.0625rem] 2xl:text-lg {{ $isActive($url) ? 'is-active' : '' }}" @if ($isActive($url) && ! $children) aria-current="page" @endif>
-                                {{ $label }} @if ($children)<i data-lucide="chevron-down" class="h-3.5 w-3.5 opacity-70 transition-transform duration-200" :class="open && 'rotate-180'"></i>@endif
+                               class="nav-link flex items-center gap-1 rounded-full px-1 py-2 text-[0.9rem] font-medium min-[1360px]:text-[0.9375rem] 2xl:px-1.5 2xl:text-base {{ $active ? 'is-active' : '' }}" @if ($isActive($url) && ! $children) aria-current="page" @endif>
+                                {{-- The long name would push the logo out of the bar, so the desktop menu shows its first word. --}}
+                                @if ($label === 'Panchabhoutik Chikitsa')<span>Panchabhoutik<span class="sr-only"> Chikitsa</span></span>@else{{ $label }}@endif @if ($children)<i data-lucide="chevron-down" class="h-3.5 w-3.5 opacity-70 transition-transform duration-200" :class="open && 'rotate-180'"></i>@endif
                             </a>
                             @if ($children)
                                 <div x-cloak x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
@@ -91,7 +94,7 @@
                           class="hdr-badge absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-base font-semibold"></span>
                 </button>
                 </div>
-                <a href="{{ route('appointment.create').'#appointment-form' }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-2"><i data-lucide="calendar" class="h-4 w-4"></i> Book Appointment</a>
+                <a href="{{ route('appointment.create').'#appointment-form' }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-2"><i data-lucide="calendar" class="h-4 w-4"></i> <span>Book<span class="xl:max-[1439px]:sr-only"> Appointment</span></span></a>
                 <button type="button" class="hdr-icon xl:hidden" @click="mobile = true" aria-label="Open menu"><i data-lucide="menu" class="h-6 w-6"></i></button>
             </div>
         </div>

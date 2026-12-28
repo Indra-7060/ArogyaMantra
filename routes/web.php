@@ -11,6 +11,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\RazorpayPaymentController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShopController;
+use App\Support\Programs;
 use Illuminate\Support\Facades\Route;
 
 /* ---------------- Public website ---------------- */
@@ -18,9 +19,11 @@ Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/about/dr-vrushali-maisekar', [PageController::class, 'doctor'])->name('about.doctor');
 
-Route::get('/treatments/panchabhoutik-chikitsa', [PageController::class, 'panchabhoutik'])->name('treatments.panchabhoutik');
+Route::get('/panchabhoutik-chikitsa', [PageController::class, 'panchabhoutik'])->name('treatments.panchabhoutik');
+Route::permanentRedirect('/treatments/panchabhoutik-chikitsa', '/panchabhoutik-chikitsa'); // its address before it became its own section
 Route::get('/treatments/panchakarma', [PageController::class, 'panchakarma'])->name('treatments.panchakarma');
 Route::get('/treatments/yoga-therapy', [PageController::class, 'yoga'])->name('treatments.yoga');
+Route::get('/programs/{program}', [PageController::class, 'program'])->whereIn('program', array_keys(Programs::ALL))->name('programs.show');
 Route::get('/services/{service:slug}', [PageController::class, 'service'])->name('services.show');
 
 Route::get('/skinergy', [PageController::class, 'skinergy'])->name('skinergy.index');

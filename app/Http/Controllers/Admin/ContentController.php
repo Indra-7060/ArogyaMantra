@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 class ContentController extends AdminController
 {
     public const GROUP_LABELS = [
-        'home' => 'Home page', 'about' => 'About', 'doctor' => 'Dr. Vrushali Maisekar', 'treatments' => 'Treatments',
+        'home' => 'Home page', 'about' => 'About', 'doctor' => 'Dr. Vrushali Maisekar', 'treatments' => 'Treatments', 'programs' => 'Programs',
         'skinergy' => 'Skinergy', 'hair-regain' => 'Hair Regain', 'contact' => 'Contact', 'shop' => 'Shop', 'legal' => 'Policies',
     ];
 

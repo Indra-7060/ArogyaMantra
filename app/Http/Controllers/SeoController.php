@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Service;
+use App\Support\Programs;
 use Illuminate\Support\Facades\Cache;
 
 class SeoController extends Controller
@@ -20,6 +21,9 @@ class SeoController extends Controller
             ])->map(fn ($u) => ['loc' => $u, 'lastmod' => null]);
             foreach (['skin-treatments', 'hair-treatments', 'facilities'] as $p) {
                 $urls->push(['loc' => route('skinergy.page', $p), 'lastmod' => null]);
+            }
+            foreach (array_keys(Programs::ALL) as $p) {
+                $urls->push(['loc' => route('programs.show', $p), 'lastmod' => null]);
             }
             foreach (['hair-loss-treatments', 'hair-wigs', 'hair-patches', 'hair-bonding', 'hair-extensions'] as $p) {
                 $urls->push(['loc' => route('hair-regain.page', $p), 'lastmod' => null]);

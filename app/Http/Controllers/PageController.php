@@ -9,6 +9,7 @@ use App\Models\GalleryItem;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\Testimonial;
+use App\Support\Programs;
 
 class PageController extends Controller
 {
@@ -34,6 +35,7 @@ class PageController extends Controller
                 'skin' => Service::section(['skin', 'skin-hair', 'facility'])->count(),
                 'hair' => Service::section(['hair-regain-concern', 'hair-regain-service'])->count(),
             ],
+            'programs' => Programs::all(),
             'posts' => BlogPost::published()->with('category')->latest('published_at')->take(3)->get(),
             'promo' => Banner::where('placement', 'home-promo')->where('is_active', true)->orderBy('sort_order')->first(),
         ]);
@@ -73,6 +75,17 @@ class PageController extends Controller
             'batches' => Service::section('yoga')->get(),
             'products' => Product::forTreatments(['sections' => ['yoga']])->get(),
             'faqs' => Faq::for('yoga'),
+        ]);
+    }
+
+    public function program(string $program)
+    {
+        [$current, $others] = collect(Programs::all())->partition('slug', $program);
+
+        return view('pages.program', [
+            'program' => $current->first(),
+            'otherPrograms' => $others,
+            'programNames' => collect(Programs::all())->pluck('name', 'name')->all(),
         ]);
     }
 

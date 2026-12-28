@@ -151,6 +151,20 @@ if (! function_exists('media_srcset')) {
     }
 }
 
+if (! function_exists('clinic_phones')) {
+    /**
+     * The clinic's phone numbers from Admin → Settings, ready to display and to dial.
+     *
+     * @return list<array{label: string, href: string}>
+     */
+    function clinic_phones(): array
+    {
+        return collect([setting('phone'), setting('phone_alt')])->filter()->unique()
+            ->map(fn (string $phone): array => ['label' => $phone, 'href' => 'tel:'.preg_replace('/[^\d+]/', '', $phone)])
+            ->values()->all();
+    }
+}
+
 if (! function_exists('whatsapp_link')) {
     function whatsapp_link(?string $text = null): ?string
     {

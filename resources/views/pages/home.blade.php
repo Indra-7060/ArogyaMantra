@@ -243,6 +243,16 @@
     </div>
 </section>
 
+{{-- ================= PROGRAMS ================= --}}
+<section id="programs" class="section scroll-mt-28 bg-white">
+    <div class="container-site">
+        <x-section-heading eyebrow="Programs" title="Complete care, planned as one program" subtitle="For your wedding, for women's health and for weight loss — each begins with a consultation." />
+        <div class="grid gap-6 lg:grid-cols-3" data-reveal-stagger>
+            @foreach ($programs as $program)<x-program-card :program="$program" />@endforeach
+        </div>
+    </div>
+</section>
+
 {{-- ================= 8. SKINERGY ================= --}}
 <section class="section bg-botanical border-y border-beige/60 overflow-hidden">
     <div class="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-14">

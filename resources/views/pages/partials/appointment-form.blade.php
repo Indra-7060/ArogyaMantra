@@ -15,7 +15,7 @@
         <x-field name="department" label="Department" type="select" required :options="AppointmentEnquiry::DEPARTMENTS" :value="$department ?? null" />
     @endif
     @if ($treatmentOptions)
-        <x-field name="treatment" label="{{ $fixedDepartment === 'yoga' ? 'Batch' : 'Treatment' }}" type="select" :options="$treatmentOptions" :value="$treatment ?? null" class="{{ $fixedDepartment ? 'sm:col-span-2' : '' }}" />
+        <x-field name="treatment" :label="$treatmentLabel ?? ($fixedDepartment === 'yoga' ? 'Batch' : 'Treatment')" type="select" :options="$treatmentOptions" :value="$treatment ?? null" class="{{ $fixedDepartment ? 'sm:col-span-2' : '' }}" />
     @else
         <x-field name="treatment" label="Treatment / concern" placeholder="e.g. Shirodhara, hair fall, PCOD" :value="$treatment ?? null" />
     @endif

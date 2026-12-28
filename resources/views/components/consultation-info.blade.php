@@ -2,7 +2,7 @@
 {{-- Sits beside enquiry forms: what happens after sending the form, and how to reach the clinic (from Admin → Settings). --}}
 @php
     $address = setting('address_line');
-    $phone = setting('phone');
+    $phones = clinic_phones();
     $email = setting('email');
 @endphp
 <div {{ $attributes->merge(['class' => 'space-y-5']) }}>
@@ -16,16 +16,16 @@
             </ol>
         </div>
     @endif
-    @if ($visit && ($address || $phone || $email))
+    @if ($visit && ($address || $phones || $email))
         <div class="card bg-white/80 p-6">
             <h3 class="font-serif text-2xl">Visit the clinic</h3>
             <ul class="mt-4 space-y-3 text-base text-ink-soft">
                 @if ($address)
                     <li class="flex gap-3"><i data-lucide="map-pin" class="mt-1 h-4 w-4 shrink-0 text-gold-500"></i><span>{{ $address }}<a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($address) }}" target="_blank" rel="noopener" class="mt-1 block text-sm font-bold text-burgundy-700 hover:underline">Get directions</a></span></li>
                 @endif
-                @if ($phone)
-                    <li class="flex gap-3"><i data-lucide="phone" class="mt-1 h-4 w-4 shrink-0 text-gold-500"></i><a href="tel:{{ preg_replace('/[^\d+]/', '', $phone) }}" class="hover:text-burgundy-700">{{ $phone }}</a></li>
-                @endif
+                @foreach ($phones as $phone)
+                    <li class="flex gap-3"><i data-lucide="phone" class="mt-1 h-4 w-4 shrink-0 text-gold-500"></i><a href="{{ $phone['href'] }}" class="hover:text-burgundy-700">{{ $phone['label'] }}</a></li>
+                @endforeach
                 @if ($email)
                     <li class="flex gap-3"><i data-lucide="mail" class="mt-1 h-4 w-4 shrink-0 text-gold-500"></i><a href="mailto:{{ $email }}" class="break-all hover:text-burgundy-700">{{ $email }}</a></li>
                 @endif

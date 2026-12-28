@@ -10,7 +10,7 @@ import {
     ClipboardList, Image, FileText, Settings, Megaphone, CircleHelp, Inbox, Scale, Filter, SlidersHorizontal, Eye, EyeOff, Pencil,
     Archive, RotateCcw, Upload, ExternalLink, Info, AlertTriangle, Sprout, Gem, Home, Clipboard, Receipt, Store, Gift, Lock,
     ChevronUp, MoveRight, Send, Wallet, Banknote, Ellipsis, Flame, Mountain, Orbit, ArrowUpRight, Images, ArrowDown,
-    CreditCard, XCircle, RefreshCw, Pause, Play,
+    CreditCard, XCircle, RefreshCw, Pause, Play, Bone, Dumbbell, PersonStanding,
 } from 'lucide';
 
 window.Alpine = Alpine;
@@ -25,7 +25,7 @@ const icons = {
     LogOut, LayoutDashboard, ShoppingCart, Tag, Boxes, ClipboardList, Image, FileText, Settings, Megaphone, CircleHelp,
     Inbox, Scale, Filter, SlidersHorizontal, Eye, EyeOff, Pencil, Archive, RotateCcw, Upload, ExternalLink, Info, AlertTriangle, Sprout,
     Gem, Home, Clipboard, Receipt, Store, Gift, Lock, ChevronUp, MoveRight, Send, Wallet, Banknote, Ellipsis, Flame, Mountain, Orbit,
-    ArrowUpRight, Images, ArrowDown, CreditCard, XCircle, RefreshCw, Pause, Play,
+    ArrowUpRight, Images, ArrowDown, CreditCard, XCircle, RefreshCw, Pause, Play, Bone, Dumbbell, PersonStanding,
 };
 const renderIcons = () => createIcons({ icons, attrs: { 'stroke-width': 1.6, 'aria-hidden': 'true' } });
 window.renderIcons = renderIcons;
