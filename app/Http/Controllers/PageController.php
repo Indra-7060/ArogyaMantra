@@ -10,6 +10,7 @@ use App\Models\Product;
 use App\Models\Service;
 use App\Models\Testimonial;
 use App\Support\Programs;
+use Illuminate\Database\Eloquent\Collection;
 
 class PageController extends Controller
 {
@@ -105,10 +106,8 @@ class PageController extends Controller
             'hair' => Service::section('skin-hair')->get(),
             'facilities' => Service::section('facility')->get(),
             'products' => Product::forTreatments(['sections' => ['skin', 'skin-hair']])->take(8)->get(),
-            // Skinergy photos, plus the real Skinergy Clinic room photo from the clinic gallery (shown first).
-            'gallery' => GalleryItem::where('is_published', true)
-                ->where(fn ($query) => $query->where('category', 'skinergy')->orWhere('image', 'images/optimized/clinic-skinergy-room.webp'))
-                ->orderByRaw("image = 'images/optimized/clinic-skinergy-room.webp' desc")->orderBy('sort_order')->get(),
+            // The clinic room comes first, followed by the clinic's own skin care products.
+            'gallery' => $this->galleryWithProducts('skinergy', ['kumkumadi-cream', 'chandan-facepack']),
             'faqs' => Faq::for('skinergy'),
         ]);
     }
@@ -135,7 +134,7 @@ class PageController extends Controller
             'concerns' => Service::section('hair-regain-concern')->get(),
             'services' => Service::section('hair-regain-service')->get(),
             'products' => Product::forTreatments(['sections' => ['hair-regain-concern', 'hair-regain-service']])->take(8)->get(),
-            'gallery' => GalleryItem::where('is_published', true)->where('category', 'hair-regain')->orderBy('sort_order')->get(),
+            'gallery' => $this->galleryWithProducts('hair-regain', ['keshya-tail-box', 'shikakai-shampoo']),
             'faqs' => Faq::for('hair-regain'),
         ]);
     }
@@ -161,6 +160,21 @@ class PageController extends Controller
                 : Product::forTreatments($onlySlugs ? ['slugs' => $onlySlugs] : ['sections' => $sections])->get(),
             'faqs' => Faq::for('hair-regain'),
         ]);
+    }
+
+    /**
+     * Published gallery photos of one speciality, followed by the named product photos.
+     *
+     * @param  list<string>  $productPhotos
+     * @return Collection<int, GalleryItem>
+     */
+    private function galleryWithProducts(string $category, array $productPhotos): Collection
+    {
+        $images = array_map(fn (string $photo): string => "images/optimized/{$photo}.webp", $productPhotos);
+
+        return GalleryItem::where('is_published', true)
+            ->where(fn ($query) => $query->where('category', $category)->orWhereIn('image', $images))
+            ->get()->sortBy(fn (GalleryItem $item): array => [$item->category === $category ? 0 : 1, $item->sort_order])->values();
     }
 
     public function gallery()

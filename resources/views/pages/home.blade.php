@@ -274,7 +274,7 @@
         </div>
         <div class="relative mb-8 lg:col-span-6" data-reveal>
             <div class="photo-edge ml-auto aspect-[5/4] w-[88%] overflow-hidden rounded-[1.5rem] shadow-lift lg:rounded-[2rem]" data-reveal="image">
-                <x-picture :src="$photo('home.skinergy.image', 'images/optimized/kumkumadi-cream.webp')" alt="Professional facial skincare" sizes="(min-width:1024px) 540px, 85vw" />
+                <x-picture :src="$photo('home.skinergy.image', 'images/optimized/kumkumadi-cream.webp')" alt="Skinergy Clinic treatment room" sizes="(min-width:1024px) 540px, 85vw" />
             </div>
             <div class="photo-edge !absolute -bottom-8 left-0 w-[42%] overflow-hidden rounded-[1.5rem] shadow-lift ring-4 ring-ivory">
                 <div class="aspect-square"><x-picture src="images/optimized/chandan-facepack.webp" alt="Chandan Facepack — Ayurvedic cream" sizes="220px" /></div>
@@ -292,7 +292,7 @@
             </div>
             <div class="col-span-2 flex flex-col gap-4 pt-12">
                 <div class="photo-edge aspect-[3/4] overflow-hidden rounded-[1.5rem] shadow-lift">
-                    <x-picture :src="$photo('home.hair_regain.image_2')" alt="Hair styling and fitting" sizes="(min-width:1024px) 220px, 36vw" />
+                    <x-picture :src="$photo('home.hair_regain.image_2')" alt="Hair Regain Clinic styling station" sizes="(min-width:1024px) 220px, 36vw" />
                 </div>
                 <div class="rounded-[1.5rem] border border-white/15 bg-white/5 p-4 text-center">
                     <p class="font-serif text-xl text-white">Natural look.</p>

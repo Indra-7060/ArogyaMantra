@@ -19,7 +19,7 @@ class Programs
             'badge' => '6-month program',
             'subtitle' => 'Six months of skin, hair, body and mind care for couples preparing for their wedding.',
             'intro' => "The Bride & Bridegroom Program brings the clinic's care together in one plan for the six months before your wedding — for the bride, the bridegroom or both.\n\nIt begins with a consultation. The doctor then decides which parts of the program suit you, and in what order.",
-            'image' => 'images/demo/skin-ubtan-turmeric.webp',
+            'image' => 'images/demo/program-bride-groom.webp',
             'items' => [
                 ['Skin care treatments', 'Skin analysis and treatments chosen for your skin type and concerns.', 'sparkles', 'skinergy.page', 'skin-treatments'],
                 ['Hair care & treatments', 'Assessment of your hair and scalp, with care and treatment as needed.', 'scissors', 'skinergy.page', 'hair-treatments'],

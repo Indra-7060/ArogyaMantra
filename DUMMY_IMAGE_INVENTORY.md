@@ -104,6 +104,9 @@ Dimensions are for the processed files (`<slug>.webp` / `<slug>-sm.webp`).
 | 57 | `hair-mens-hairpiece.webp` (+ `-sm`) | Men's brown hairpiece (toupee / hair system) with lace base, shown on a white surface | Male Pattern Baldness service; Men's Non-Surgical Hair Patch product (second photo) | Unsplash | https://unsplash.com/photos/a-brown-and-white-braided-braided-hair-0i30yvxZAsQ | Lordhair Toupees | Unsplash License | 1600x1067 / 640x427 | Yes |
 | 58 | `hair-wig-styling-mannequin.webp` (+ `-sm`) | Wig maker styling a dark curly wig on a head form at a wooden workbench | Women's Hair Wig — Long Natural Hair product (second photo) | Pexels | https://www.pexels.com/photo/artisan-crafting-wig-on-bust-in-workshop-40751968/ | Sami TÜRK | Pexels License | 1600x1067 / 640x427 | Yes |
 | 59 | `hair-extensions-wefts-closeup.webp` (+ `-sm`) | Pre-bonded hair extension strands, micro-rings and pliers on a white surface | Hair Extensions category | Pexels | https://www.pexels.com/photo/hair-and-pincers-on-white-background-14730864/ | Alina Skazka | Pexels License | 1600x1600 / 640x640 | Yes |
+| 60 | `program-bride-groom.webp` (+ `-sm`) | Hands of an Indian bride and groom with henna and bangles (no faces) | `program.bride-and-bridegroom.image` | Unsplash | https://unsplash.com/photos/hands-with-henna-holding-in-celebration-SUwPo4ErQCc | Love Arya | Unsplash License | 1600x1067 / 640x427 | Yes |
+
+Update 2026-12-28: `RealClinicPhotosSeeder` replaced the stock photos listed in that class with the client's own photos and unpublished the stock gallery items, so the "Where it is used" column above is partly historical.
 
 ## How the demo images are assigned
 

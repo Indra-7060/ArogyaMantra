@@ -9,6 +9,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\Testimonial;
 use Database\Seeders\DemoImageSeeder;
+use Database\Seeders\RealClinicPhotosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
@@ -74,6 +75,21 @@ class DemoImageTest extends TestCase
         $this->seed(DemoImageSeeder::class);
 
         $this->assertSame(['images/uploads/products/real.webp'], $product->images()->pluck('path')->all());
+    }
+
+    public function test_client_photos_replace_stock_photos_but_never_staff_uploads(): void
+    {
+        Service::where('slug', 'shirodhara')->firstOrFail()->forceFill(['image' => 'images/demo/panchakarma-shirodhara.webp', 'is_demo_image' => true])->save();
+        Service::where('slug', 'snehan')->firstOrFail()->forceFill(['image' => 'images/uploads/services/staff.webp', 'is_demo_image' => false])->save();
+        $stock = GalleryItem::create(['title' => 'Stock', 'category' => 'clinic', 'image' => 'images/demo/clinic-interior.webp', 'sort_order' => 1, 'is_published' => true, 'is_demo_image' => true]);
+
+        $this->seed(RealClinicPhotosSeeder::class);
+
+        $shirodhara = Service::where('slug', 'shirodhara')->firstOrFail();
+        $this->assertSame('images/optimized/clinic-shirodhara-room.webp', $shirodhara->image);
+        $this->assertFalse($shirodhara->is_demo_image);
+        $this->assertSame('images/uploads/services/staff.webp', Service::where('slug', 'snehan')->firstOrFail()->image);
+        $this->assertFalse($stock->fresh()->is_published);
     }
 
     public function test_demo_photographs_render_without_representative_badges(): void

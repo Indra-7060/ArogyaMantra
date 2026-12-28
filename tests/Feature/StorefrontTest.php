@@ -160,10 +160,10 @@ class StorefrontTest extends TestCase
             ->assertSeeInOrder(['Our front desk', 'Reception', 'Waiting area']);
     }
 
-    public function test_gallery_clinic_tab_shows_real_clinic_photos_before_stock_photos(): void
+    public function test_gallery_shows_the_clinics_own_photos_and_no_stock_photos(): void
     {
         $this->get(route('gallery'))->assertOk()
-            ->assertSeeInOrder(['clinic-entrance.webp', 'clinic-hair-regain-station.webp', 'images/demo/therapy-room.webp']);
+            ->assertSee('clinic-entrance.webp')->assertSee('clinic-hair-regain-station.webp')->assertDontSee('images/demo/', false);
     }
 
     public function test_treatment_pages_show_detailed_sections_with_quick_links(): void

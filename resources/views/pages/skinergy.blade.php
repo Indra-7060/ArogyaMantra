@@ -19,7 +19,7 @@
         @if (content('skinergy.image'))
             <div class="lg:col-span-5">
                 <div class="photo-edge aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-soft lg:aspect-[4/5]" data-reveal="image">
-                    <x-picture :src="content('skinergy.image')" alt="Skin care treatment" sizes="(min-width:1024px) 480px, 92vw" />
+                    <x-picture :src="content('skinergy.image')" alt="Skinergy Clinic treatment room" sizes="(min-width:1024px) 480px, 92vw" />
                 </div>
             </div>
         @endif
