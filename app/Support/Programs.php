@@ -63,12 +63,17 @@ class Programs
     /**
      * One program with staff edits applied.
      *
-     * @return array{slug: string, name: string, badge: string, subtitle: string, intro: string, image: string, items: list<array{title: string, text: string, icon: string, url: ?string}>}
+     * @return array{slug: string, name: string, badge: string, subtitle: string, intro: string, image: string, items: list<array{title: string, text: string, points: list<string>, icon: string, url: ?string}>, steps_title: string, steps_text: string, steps: list<array{title: string, text: string}>, suits: list<string>, habits_title: string, habits: list<string>, note: string}
      */
     public static function find(string $slug): array
     {
         $program = self::ALL[$slug];
-        $text = fn (string $field): string => (string) content("program.{$slug}.{$field}", $program[$field]);
+        $details = ProgramDetails::ALL[$slug];
+        $text = function (string $field, string|array|null $default = null) use ($slug, $program, $details): string {
+            $default ??= $program[$field] ?? $details[$field];
+
+            return (string) content("program.{$slug}.{$field}", is_array($default) ? implode("\n", $default) : $default);
+        };
 
         return [
             'slug' => $slug,
@@ -77,10 +82,25 @@ class Programs
             'items' => collect($program['items'])->map(fn (array $item, int $i): array => [
                 'title' => (string) content("program.{$slug}.item.".($i + 1).'.title', $item[0]),
                 'text' => (string) content("program.{$slug}.item.".($i + 1).'.text', $item[1]),
+                'points' => self::lines($text('item.'.($i + 1).'.points', $details['points'][$i])),
                 'icon' => $item[2],
                 'url' => $item[3] ? route($item[3], array_filter([$item[4]])) : null,
             ])->all(),
+            'steps_title' => $text('steps_title'), 'steps_text' => $text('steps_text'),
+            'steps' => collect($details['steps'])->map(fn (array $step, int $i): array => [
+                'title' => $text('step.'.($i + 1).'.title', $step[0]),
+                'text' => $text('step.'.($i + 1).'.text', $step[1]),
+            ])->all(),
+            'suits' => self::lines($text('suits')),
+            'habits_title' => $text('habits_title'), 'habits' => self::lines($text('habits')),
+            'note' => $text('note'),
         ];
+    }
+
+    /** @return list<string> */
+    private static function lines(string $text): array
+    {
+        return array_values(array_filter(array_map(trim(...), preg_split('/\R/', $text))));
     }
 
     /** @return list<array<string, mixed>> */

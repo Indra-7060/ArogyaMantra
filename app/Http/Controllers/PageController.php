@@ -86,6 +86,7 @@ class PageController extends Controller
         return view('pages.program', [
             'program' => $current->first(),
             'otherPrograms' => $others,
+            'faqs' => Faq::for("program-{$program}"),
             'programNames' => collect(Programs::all())->pluck('name', 'name')->all(),
         ]);
     }

@@ -12,6 +12,7 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\ProgramDetailsSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
 use Database\Seeders\TreatmentPageDetailsSeeder;
@@ -118,6 +119,18 @@ class StorefrontTest extends TestCase
             'patient_name' => 'Test Client', 'phone' => '9876543210', 'department' => 'programs', 'treatment' => 'Weight Loss Program', 'consent' => '1',
         ])->assertSessionHasNoErrors()->assertRedirect(route('enquiry.thanks', 'appointment'));
         $this->assertDatabaseHas('appointment_enquiries', ['department' => 'programs', 'treatment' => 'Weight Loss Program']);
+    }
+
+    public function test_program_details_are_shown_and_staff_edits_survive_reseeding(): void
+    {
+        ContentBlock::where('key', 'program.weight-loss.step.1.title')->firstOrFail()->update(['value' => 'Edited first step']);
+        ContentBlock::where('key', 'program.weight-loss.item.1.points')->firstOrFail()->update(['value' => "Edited point one\n\nEdited point two"]);
+        $this->seed(ProgramDetailsSeeder::class);
+
+        $this->get(route('programs.show', 'weight-loss'))->assertOk()
+            ->assertSeeInOrder(['Edited point one', 'Edited point two', 'Edited first step', 'Who this program is for', 'Please note:', 'How much weight will I lose?'])
+            ->assertDontSee('What is menopause called in Ayurveda?');
+        $this->assertSame(1, Faq::where('question', 'How much weight will I lose?')->count());
     }
 
     public function test_both_clinic_phone_numbers_are_shown_and_an_empty_second_number_is_skipped(): void

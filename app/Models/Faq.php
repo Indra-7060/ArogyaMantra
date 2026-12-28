@@ -14,7 +14,8 @@ class Faq extends Model
     }
 
     public const SECTIONS = ['general' => 'General', 'panchakarma' => 'Panchakarma', 'panchabhoutik' => 'Panchabhoutik Chikitsa', 'yoga' => 'Yoga Therapy',
-        'skinergy' => 'Skinergy', 'hair-regain' => 'Hair Regain', 'shop' => 'Shop & Orders'];
+        'skinergy' => 'Skinergy', 'hair-regain' => 'Hair Regain', 'shop' => 'Shop & Orders',
+        'program-bride-and-bridegroom' => 'Bride & Bridegroom Program', 'program-womens-health' => "Women's Health Program", 'program-weight-loss' => 'Weight Loss Program'];
 
     public static function for(string $section)
     {
