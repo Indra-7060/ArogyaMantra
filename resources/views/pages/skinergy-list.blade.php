@@ -6,7 +6,7 @@
 @php
     // Hero photo per page: the facilities page shows the clinic's own treatment room.
     $firstWithImage = $services->first(fn ($s) => $s->image);
-    $heroKey = ['skin-treatments' => 'skinergy.hero_image', 'facilities' => 'skinergy.image'][$page] ?? null;
+    $heroKey = ['skin-treatments' => 'skinergy.hero_image', 'hair-treatments' => 'hair_regain.hero_image', 'facilities' => 'skinergy.image'][$page] ?? null;
     $heroBg = $heroKey && content($heroKey) ? content($heroKey) : $firstWithImage?->image;
 @endphp
 <x-page-hero eyebrow="Skinergy" :title="$title" :subtitle="$intro" :bg="$heroBg" :breadcrumbs="['Skinergy' => route('skinergy.index'), $title => null]">

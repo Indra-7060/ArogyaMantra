@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
             MiscContentSeeder::class,
             DemoImageSeeder::class, // temporary stock photos — see DUMMY_IMAGE_INVENTORY.md
             RealClinicPhotosSeeder::class,
+            DistinctPagePhotosSeeder::class,
         ]);
     }
 }

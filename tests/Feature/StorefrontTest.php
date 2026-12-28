@@ -121,6 +121,17 @@ class StorefrontTest extends TestCase
         $this->assertDatabaseHas('appointment_enquiries', ['department' => 'programs', 'treatment' => 'Weight Loss Program']);
     }
 
+    public function test_skinergy_and_panchakarma_pages_do_not_repeat_a_photo(): void
+    {
+        foreach (['/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma'] as $path) {
+            $main = str($this->get($path)->assertOk()->getContent())->between('<main', '</main>');
+            $photos = $main->matchAll('#<img[^>]*?\ssrc="[^"]*/images/([^"]+?)(?:-sm)?\.webp#');
+
+            $this->assertNotEmpty($photos);
+            $this->assertSame([], $photos->duplicates()->values()->all(), "Repeated photos on {$path}");
+        }
+    }
+
     public function test_program_details_are_shown_and_staff_edits_survive_reseeding(): void
     {
         ContentBlock::where('key', 'program.weight-loss.step.1.title')->firstOrFail()->update(['value' => 'Edited first step']);

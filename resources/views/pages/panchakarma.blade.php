@@ -67,7 +67,7 @@
     <div class="container-site grid items-center gap-12 lg:grid-cols-12">
         @if (content('panchakarma.image'))
             <div class="photo-edge aspect-[4/3] overflow-hidden rounded-[1.5rem] shadow-lift lg:col-span-6 lg:rounded-[2rem]" data-reveal="image">
-                <x-picture :src="content('panchakarma.image')" alt="Therapy room at Arogya Mantra" sizes="(min-width:1024px) 560px, 92vw" />
+                <x-picture :src="content('panchakarma.image')" alt="Inside the Arogya Mantra clinic" sizes="(min-width:1024px) 560px, 92vw" />
             </div>
         @endif
         <div class="{{ content('panchakarma.image') ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3 text-center' }}" data-reveal>

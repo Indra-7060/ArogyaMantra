@@ -107,8 +107,9 @@ class PageController extends Controller
             'hair' => Service::section('skin-hair')->get(),
             'facilities' => Service::section('facility')->get(),
             'products' => Product::forTreatments(['sections' => ['skin', 'skin-hair']])->take(8)->get(),
-            // The clinic room comes first, followed by the clinic's own skin care products.
-            'gallery' => $this->galleryWithProducts('skinergy', ['kumkumadi-cream', 'chandan-facepack']),
+            // Skinergy photos first, then the shared clinic areas. The page's own photo and products are shown elsewhere on it.
+            'gallery' => $this->galleryWithPhotos('skinergy', ['clinic-entrance', 'clinic-reception', 'clinic-waiting-area', 'clinic-product-shelf'])
+                ->where('image', '!=', content('skinergy.image'))->values(),
             'faqs' => Faq::for('skinergy'),
         ]);
     }
@@ -135,7 +136,7 @@ class PageController extends Controller
             'concerns' => Service::section('hair-regain-concern')->get(),
             'services' => Service::section('hair-regain-service')->get(),
             'products' => Product::forTreatments(['sections' => ['hair-regain-concern', 'hair-regain-service']])->take(8)->get(),
-            'gallery' => $this->galleryWithProducts('hair-regain', ['keshya-tail-box', 'shikakai-shampoo']),
+            'gallery' => $this->galleryWithPhotos('hair-regain', ['keshya-tail-box', 'shikakai-shampoo']),
             'faqs' => Faq::for('hair-regain'),
         ]);
     }
@@ -164,14 +165,14 @@ class PageController extends Controller
     }
 
     /**
-     * Published gallery photos of one speciality, followed by the named product photos.
+     * Published gallery photos of one speciality, followed by the named photos.
      *
-     * @param  list<string>  $productPhotos
+     * @param  list<string>  $photos
      * @return Collection<int, GalleryItem>
      */
-    private function galleryWithProducts(string $category, array $productPhotos): Collection
+    private function galleryWithPhotos(string $category, array $photos): Collection
     {
-        $images = array_map(fn (string $photo): string => "images/optimized/{$photo}.webp", $productPhotos);
+        $images = array_map(fn (string $photo): string => "images/optimized/{$photo}.webp", $photos);
 
         return GalleryItem::where('is_published', true)
             ->where(fn ($query) => $query->where('category', $category)->orWhereIn('image', $images))
