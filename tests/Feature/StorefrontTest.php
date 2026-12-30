@@ -542,4 +542,28 @@ class StorefrontTest extends TestCase
         $this->assertSame('It keeps the health of the body. Hence, treating Agni comes first.', $oldWording->fresh()->value);
         $this->assertSame('Text written by the clinic staff.', $staffWording->fresh()->value);
     }
+
+    public function test_treatment_and_product_pages_highlight_the_menu_item_they_belong_to(): void
+    {
+        $expected = [
+            'panchabhoutik' => 'Panchabhoutik Chikitsa', 'panchakarma' => 'Panchakarma', 'yoga' => 'Treatments',
+            'skin' => 'Skinergy', 'skin-hair' => 'Skinergy', 'facility' => 'Skinergy',
+            'hair-regain-concern' => 'Hair Regain', 'hair-regain-service' => 'Hair Regain', 'hair-regain-product' => 'Hair Regain',
+        ];
+        foreach (Service::where('is_published', true)->get() as $service) {
+            $this->assertSame([$expected[$service->section]], $this->highlightedMenuItems(route('services.show', $service)), $service->slug);
+        }
+
+        $this->assertSame(['Shop'], $this->highlightedMenuItems(route('shop.product', Product::published()->firstOrFail())));
+        $this->assertSame(['Home'], $this->highlightedMenuItems(route('home')));
+        $this->assertSame([], $this->highlightedMenuItems(route('login')));
+    }
+
+    /** @return list<string> */
+    private function highlightedMenuItems(string $url): array
+    {
+        preg_match_all('/<a [^>]*class="nav-link hdr-nav-link is-active"[^>]*>(.*?)<\/a>/s', $this->get($url)->assertOk()->getContent(), $links);
+
+        return array_map(fn (string $link): string => trim(strip_tags($link)), $links[1]);
+    }
 }

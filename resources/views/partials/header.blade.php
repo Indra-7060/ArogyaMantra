@@ -34,7 +34,14 @@
         ['Blog', route('blog.index'), null],
         ['Contact', route('contact'), null],
     ];
-    $isActive = fn ($url) => rtrim(strtok($url, '#'), '/') === rtrim(url()->current(), '/') || (strtok($url, '#') !== route('home') && str_starts_with(url()->current(), rtrim(strtok($url, '#'), '/')));
+    // Single treatments and products are not in the menu, so they highlight the page they belong to.
+    $routeService = request()->route('service');
+    $menuUrl = rtrim(match (true) {
+        request()->routeIs('services.show') && $routeService instanceof \App\Models\Service => $routeService->parent_link[1],
+        request()->routeIs('shop.product') => route('shop.index'),
+        default => url()->current(),
+    }, '/');
+    $isActive = fn ($url) => rtrim(strtok($url, '#'), '/') === $menuUrl || (strtok($url, '#') !== route('home') && str_starts_with($menuUrl, rtrim(strtok($url, '#'), '/')));
     // Some pages sit under two menu items, so only one is highlighted: the item for the page itself, else the first whose dropdown holds it.
     $activeIndex = collect($nav)->search(fn (array $item): bool => $isActive($item[1]));
     if ($activeIndex === false) {
@@ -62,7 +69,7 @@
                         @php $active = $loop->index === $activeIndex; @endphp
                         <li class="relative" @if ($children) x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false" @endif>
                             <a href="{{ $url }}" @if ($children) @focus="open = true" aria-haspopup="true" :aria-expanded="open" @endif
-                               class="nav-link hdr-nav-link {{ $active ? 'is-active' : '' }}" @if ($active && ! $children) aria-current="page" @endif>
+                               class="nav-link hdr-nav-link {{ $active ? 'is-active' : '' }}" @if ($active && ! $children) aria-current="{{ $menuUrl === rtrim(url()->current(), '/') ? 'page' : 'true' }}" @endif>
                                 @if ($label === 'Panchabhoutik Chikitsa')<span>Panchabhoutik<span class="hdr-long-name"> Chikitsa</span></span>@else{{ $label }}@endif @if ($children)<i data-lucide="chevron-down" class="h-3 w-3 opacity-60 transition-transform duration-200" :class="open && 'rotate-180'"></i>@endif
                             </a>
                             @if ($children)
@@ -71,7 +78,7 @@
                                      class="absolute top-full left-0 z-50 pt-2" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
                                     <ul class="hdr-dropdown">
                                         @foreach ($children as [$cLabel, $cUrl])
-                                            <li><a href="{{ $cUrl }}" class="hdr-dropdown-link {{ rtrim($cUrl, '/') === rtrim(url()->current(), '/') ? 'is-active' : '' }}">{{ $cLabel }}</a></li>
+                                            <li><a href="{{ $cUrl }}" class="hdr-dropdown-link {{ rtrim($cUrl, '/') === $menuUrl ? 'is-active' : '' }}">{{ $cLabel }}</a></li>
                                         @endforeach
                                     </ul>
                                 </div>
