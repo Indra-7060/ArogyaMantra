@@ -73,7 +73,7 @@
         <div class="{{ content('panchakarma.image') ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3 text-center' }}" data-reveal>
             <p class="eyebrow mb-4">Supervised care</p>
             <h2 class="heading-lg">Planned by the doctor, for you</h2>
-            <p class="mt-5 text-lg text-ink-soft">Panchakarma procedures are planned and supervised by the doctor. Please book a consultation to know which therapies are suitable for you.</p>
+            <p class="mt-5 text-lg text-ink-soft">Panchakarma procedures are planned and supervised by the doctor. Please book a consultation to find out which therapies are suitable for you.</p>
             <a href="{{ route('appointment.create', ['department' => 'panchakarma']) }}" class="btn-primary mt-8"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
         </div>
     </div>

@@ -1,12 +1,15 @@
 @php
+    $programs = array_values(array_map(fn (array $program): array => [$program['name'], route('programs.show', $program['slug'])], \App\Support\Programs::all()));
     $nav = [
         ['Home', route('home'), null],
         ['About Us', route('about'), null],
-        ['Panchabhoutik Chikitsa', route('treatments.panchabhoutik'), null],
+        ['Panchabhoutik Chikitsa', route('treatments.panchabhoutik'), $programs],
+        ['Panchakarma', route('treatments.panchakarma'), null],
         ['Treatments', route('treatments.panchakarma'), [
+            ['Panchabhoutik Chikitsa', route('treatments.panchabhoutik')],
             ['Panchakarma', route('treatments.panchakarma')],
             ['Yoga Therapy', route('treatments.yoga')],
-            ...array_map(fn (array $program): array => [$program['name'], route('programs.show', $program['slug'])], \App\Support\Programs::all()),
+            ...$programs,
         ]],
         ['Skinergy', route('skinergy.index'), [
             ['Skin Treatments', route('skinergy.page', 'skin-treatments')],
@@ -32,33 +35,34 @@
         ['Contact', route('contact'), null],
     ];
     $isActive = fn ($url) => rtrim(strtok($url, '#'), '/') === rtrim(url()->current(), '/') || (strtok($url, '#') !== route('home') && str_starts_with(url()->current(), rtrim(strtok($url, '#'), '/')));
+    // Some pages sit under two menu items, so only one is highlighted: the item for the page itself, else the first whose dropdown holds it.
+    $activeIndex = collect($nav)->search(fn (array $item): bool => $isActive($item[1]));
+    if ($activeIndex === false) {
+        $activeIndex = collect($nav)->search(fn (array $item): bool => collect($item[2])->contains(fn (array $child): bool => $isActive($child[1])));
+    }
 @endphp
 {{--
-    Transparent header. It is fixed over the top of the page and has three looks, chosen in CSS (app.css → "Site header"):
-      • light  — page starts on a light surface: transparent, burgundy logo, dark text;
-      • dark   — page starts with a dark photo hero (main > .hero-photo:first-child): transparent, white logo, white text;
-      • scrolled — frosted ivory glass with blur, burgundy logo, dark text, utility row folded away.
+    One row: logo, menu, icons, booking button. Fixed over the top of the page with one look everywhere: white logo and text with
+    gold accents. It is see-through over a photo, and dark brown glass on light pages and while scrolling (app.css → "Site header").
 --}}
 <header x-data="{ mobile: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24"
         class="site-header" :class="scrolled && 'is-scrolled'">
     <div class="site-header-bg" aria-hidden="true"></div>
 
-
     <div class="site-header-main">
-        <div class="container-site flex h-full items-center justify-between gap-4 xl:grid xl:grid-cols-[auto_1fr_auto] xl:gap-6 2xl:gap-8">
-            <a href="{{ route('home') }}" class="flex shrink-0 items-center xl:justify-self-start" aria-label="{{ setting('site_name') }} — home">
+        <div class="container-site hdr-row flex h-full items-center justify-between gap-4">
+            <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="{{ setting('site_name') }} — home">
                 <x-logo variant="auto" class="site-header-logo" />
             </a>
 
-            <nav class="hidden xl:block xl:justify-self-center" aria-label="Main navigation">
-                <ul class="hdr-pill flex items-center gap-1 whitespace-nowrap min-[1440px]:gap-1.5">
+            <nav class="hidden min-w-0 flex-1 xl:block" aria-label="Main navigation">
+                <ul class="hdr-menu">
                     @foreach ($nav as [$label, $url, $children])
-                        @php $active = $isActive($url) || collect($children)->contains(fn (array $child): bool => $isActive($child[1])); @endphp
+                        @php $active = $loop->index === $activeIndex; @endphp
                         <li class="relative" @if ($children) x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false" @endif>
                             <a href="{{ $url }}" @if ($children) @focus="open = true" aria-haspopup="true" :aria-expanded="open" @endif
-                               class="nav-link flex items-center gap-1 rounded-full px-1 py-2 text-[0.9rem] font-medium min-[1360px]:text-[0.9375rem] 2xl:px-1.5 2xl:text-base {{ $active ? 'is-active' : '' }}" @if ($isActive($url) && ! $children) aria-current="page" @endif>
-                                {{-- The long name would push the logo out of the bar, so the desktop menu shows its first word. --}}
-                                @if ($label === 'Panchabhoutik Chikitsa')<span>Panchabhoutik<span class="sr-only"> Chikitsa</span></span>@else{{ $label }}@endif @if ($children)<i data-lucide="chevron-down" class="h-3.5 w-3.5 opacity-70 transition-transform duration-200" :class="open && 'rotate-180'"></i>@endif
+                               class="nav-link hdr-nav-link {{ $active ? 'is-active' : '' }}" @if ($active && ! $children) aria-current="page" @endif>
+                                @if ($label === 'Panchabhoutik Chikitsa')<span>Panchabhoutik<span class="hdr-long-name"> Chikitsa</span></span>@else{{ $label }}@endif @if ($children)<i data-lucide="chevron-down" class="h-3 w-3 opacity-60 transition-transform duration-200" :class="open && 'rotate-180'"></i>@endif
                             </a>
                             @if ($children)
                                 <div x-cloak x-show="open" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0"
@@ -76,12 +80,11 @@
                 </ul>
             </nav>
 
-            <div class="flex items-center gap-1 whitespace-nowrap sm:gap-1.5 xl:justify-self-end">
-                {{-- Search, account and cart share one rounded group (desktop), set apart from the menu and the appointment button. --}}
-                <div class="hdr-pill flex items-center gap-1 sm:gap-1.5 xl:gap-0.5">
+            <div class="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
+                <div class="hdr-actions flex items-center gap-1 sm:gap-1.5 xl:gap-0">
                 <a href="{{ route('shop.index') }}?focus=search" class="hdr-icon hidden sm:inline-flex" aria-label="Search products"><i data-lucide="search" class="h-5 w-5"></i></a>
                 @auth
-                    <a href="{{ route('account.wishlist') }}" class="hdr-icon hidden sm:inline-flex" aria-label="Wishlist"><i data-lucide="heart" class="h-5 w-5"></i></a>
+                    <a href="{{ route('account.wishlist') }}" class="hdr-icon hidden sm:inline-flex xl:max-[1439px]:hidden" aria-label="Wishlist"><i data-lucide="heart" class="h-5 w-5"></i></a>
                 @endauth
                 @auth
                     <a href="{{ auth()->user()->isStaff() ? route('admin.dashboard') : route('account.index') }}" class="hdr-icon hidden sm:inline-flex" aria-label="My account"><i data-lucide="user" class="h-5 w-5"></i></a>
@@ -90,11 +93,11 @@
                 @endauth
                 <button type="button" @click="$store.cart.show()" class="hdr-icon relative" aria-label="Open cart">
                     <i data-lucide="shopping-bag" class="h-5 w-5"></i>
-                    <span x-cloak x-show="$store.cart.count > 0" x-text="$store.cart.count" :class="$store.cart.pulse && 'animate-pop'"
-                          class="hdr-badge absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-base font-semibold"></span>
+                    <span x-cloak x-text="$store.cart.count" :class="$store.cart.pulse && 'animate-pop'"
+                          class="hdr-badge absolute top-0 right-0 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full px-1 text-[0.6875rem] leading-none font-bold"></span>
                 </button>
                 </div>
-                <a href="{{ route('appointment.create').'#appointment-form' }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-2"><i data-lucide="calendar" class="h-4 w-4"></i> <span>Book<span class="xl:max-[1439px]:sr-only"> Appointment</span></span></a>
+                <a href="{{ route('appointment.create').'#appointment-form' }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-0 xl:px-4! xl:text-[0.875rem]!"><i data-lucide="calendar" class="h-4 w-4 xl:max-[1439px]:hidden"></i> Book Appointment <i data-lucide="arrow-right" class="hidden h-4 w-4 min-[1536px]:block"></i></a>
                 <button type="button" class="hdr-icon xl:hidden" @click="mobile = true" aria-label="Open menu"><i data-lucide="menu" class="h-6 w-6"></i></button>
             </div>
         </div>
@@ -119,6 +122,10 @@
                                     {{ $label }} <i data-lucide="chevron-down" class="h-4 w-4 transition-transform duration-200" :class="open && 'rotate-180'"></i>
                                 </button>
                                 <ul x-show="open" x-collapse class="ml-4 border-l border-beige pl-2">
+                                    {{-- Tapping the heading only opens the list, so its own page needs a link here. --}}
+                                    @unless (collect($children)->contains(fn (array $child): bool => $child[1] === $url))
+                                        <li><a href="{{ $url }}" @click="mobile = false" class="block rounded-lg px-4 py-2.5 text-ink-soft hover:bg-cream hover:text-burgundy-700">About {{ $label }}</a></li>
+                                    @endunless
                                     @foreach ($children as [$cLabel, $cUrl])
                                         <li><a href="{{ $cUrl }}" @click="mobile = false" class="block rounded-lg px-4 py-2.5 text-ink-soft hover:bg-cream hover:text-burgundy-700">{{ $cLabel }}</a></li>
                                     @endforeach

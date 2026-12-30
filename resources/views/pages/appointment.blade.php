@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Book an Appointment')
-@section('meta_description', 'Request an appointment at Arogya Mantra, Hadapsar, Pune — Ayurveda, Panchakarma, Yoga therapy, Skinergy, Hair Regain and wig consultation.')
+@section('meta_description', 'Request an appointment at Arogya Mantra, Hadapsar, Pune — Ayurveda, Panchakarma, yoga therapy, Skinergy, Hair Regain and wig consultation.')
 @section('content')
 <x-page-hero eyebrow="Appointments" title="Book an Appointment" subtitle="Send a request and our team will call you to confirm a suitable date and time."  bg-key="contact.image" :breadcrumbs="['Book Appointment' => null]" />
 <section class="section">

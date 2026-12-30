@@ -21,7 +21,7 @@ class ProgramDetails
                 ['Care for hair fall, dandruff and early greying', 'Oiling and washing routine for your scalp', 'Patch and wig options at Hair Regain, if you need them'],
                 ['A steady approach instead of a crash diet', 'Meals planned around your work and family routine', 'Regular follow-up of your weight and energy'],
                 ['Snehan and Swedan as preparation', 'Main therapies only where the doctor finds them suitable', 'Rest and a light diet planned after the therapy'],
-                ['Which products suit your skin and which to avoid', 'Trying products well before the wedding day', 'Removing make-up and caring for skin after functions'],
+                ['Which products suit your skin and which to avoid', 'Trying products well before the wedding day', 'Removing make-up and caring for your skin after functions'],
                 ['Asanas and Pranayama for everyday practice', 'Relaxation for better rest during a busy time', 'Space to talk about stress and new beginnings'],
             ],
             'steps_title' => 'How your six months can be planned',
@@ -38,7 +38,7 @@ class ProgramDetails
             'note' => 'Tell the doctor about any allergies, medicines, skin conditions or pregnancy before you begin. Results differ from person to person.',
             'faqs' => [
                 ['When should we start the Bride & Bridegroom Program?', 'The program is planned over six months, so it is best to meet the doctor about six months before the wedding. If your date is closer, the doctor will tell you what can be done comfortably in the time you have.'],
-                ['Can only the bride or only the bridegroom join?', 'Yes. The program is for the bride, the bridegroom or both. Each person gets an individual plan.'],
+                ['Can the bride or the bridegroom join alone?', 'Yes. The program is for the bride, the bridegroom or both. Each person gets an individual plan.'],
                 ['Is Panchakarma necessary for everyone in the program?', 'No. The doctor decides after a consultation whether Panchakarma suits you, which therapy to choose and when to do it.'],
                 ['Can treatments be done in the last week before the wedding?', 'New treatments and products are best avoided just before the wedding, because skin needs time to settle. The doctor plans the last weeks with gentle care only.'],
                 ['Can the program be planned around our work and shopping schedule?', 'Tell us about your timings when you enquire. Our team will discuss suitable appointment dates with you.'],

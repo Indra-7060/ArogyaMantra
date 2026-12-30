@@ -51,6 +51,16 @@
             'chips' => [['Hair Wigs', route('hair-regain.page', 'hair-wigs')], ['Hair Patches', route('hair-regain.page', 'hair-patches')], ['Hair Bonding', route('hair-regain.page', 'hair-bonding')], ['Hair Extensions', route('hair-regain.page', 'hair-extensions')]],
         ],
         [
+            'eyebrow' => 'Our core approach',
+            'title' => [content('home.slide_panchabhoutik.title_1', 'Panchabhoutik'), content('home.slide_panchabhoutik.title_2', 'Chikitsa.')],
+            'text' => content('home.slide_panchabhoutik.text', 'Treatment based on the five elements — with the minimum dosage of medicine and attention to the root cause.'),
+            'image' => $photo('panchabhoutik.hero_image', 'images/demo/herbal-preparation.webp'),
+            'primary' => ['Explore Panchabhoutik', route('treatments.panchabhoutik'), 'sprout'],
+            'secondary' => ['Book an Appointment', route('appointment.create').'#appointment-form'],
+            'link' => route('treatments.panchabhoutik'),
+            'chips' => [['Panchakarma', route('treatments.panchakarma')], ['Yoga Therapy', route('treatments.yoga')]],
+        ],
+        [
             'eyebrow' => 'Shop',
             'title' => [content('home.slide5.title_1', 'Ayurvedic Products.'), content('home.slide5.title_2', 'Prepared by Arogya Mantra.')],
             'text' => content('home.slide5.text', 'Ayurvedic oils, preparations, skin care and hair care — prepared by Arogya Mantra.'),
@@ -80,7 +90,7 @@
                 </div>
                 <div class="hero-scrim" aria-hidden="true"></div>
 
-                <div class="container-site relative flex items-center pt-12 pb-16 sm:pt-16 sm:pb-20 lg:min-h-[min(660px,calc(100svh-var(--header-h)))] lg:pt-14 lg:pb-14">
+                <div class="container-site relative flex items-center pt-12 pb-16 sm:pt-16 sm:pb-20 lg:min-h-[min(660px,calc(100svh-var(--header-h)))] lg:pt-14 lg:pb-14 xl:pt-9 xl:pb-12">
                     <div class="lg:w-7/12">
                         <p class="eyebrow text-gold-300 before:bg-gold-300 {{ $i === 0 ? 'animate-fade-in' : '' }}">{{ $slide['eyebrow'] }}</p>
                         <{{ $i === 0 ? 'h1' : 'h2' }} class="heading-2xl mt-6 {{ $i === 0 ? 'animate-fade-up' : '' }}" @if ($i === 0) style="animation-delay:120ms" @endif>
@@ -102,6 +112,14 @@
         @endforeach
     </div>
 
+    @if (count($heroSlides) > 1)
+        <div class="hero-carousel-nav">
+            <div class="container-site flex justify-end gap-3">
+                <button type="button" @click="previous()" aria-label="Previous slide"><i data-lucide="arrow-left" class="h-5 w-5"></i></button>
+                <button type="button" @click="next()" aria-label="Next slide"><i data-lucide="arrow-right" class="h-5 w-5"></i></button>
+            </div>
+        </div>
+    @endif
 </section>
 
 {{-- ================= 3. SPECIALITIES ================= --}}
@@ -206,7 +224,7 @@
             <p class="mt-2 text-lg text-gold-600">{{ content('doctor.title') }}</p>
             <p class="mt-6 text-lg text-ink-soft">{{ content('home.doctor.summary') }}</p>
             <ul class="mt-8 grid gap-3 sm:grid-cols-2">
-                @foreach ([['graduation-cap', 'BAMS — Ayurvedic Medicine & Surgery'], ['book-open', 'Trained under Late A. V. Datar Shastri'], ['stethoscope', 'KEM Hospital Pune — skin department'], ['award', 'Lectures at national & international forums']] as [$i, $t])
+                @foreach ([['graduation-cap', 'BAMS — Ayurvedic Medicine & Surgery'], ['book-open', 'Trained under the late A. V. Datar Shastri'], ['stethoscope', 'KEM Hospital, Pune — skin department'], ['award', 'Lectures at national & international forums']] as [$i, $t])
                     <li class="flex items-start gap-3 rounded-2xl border border-beige/80 bg-white/70 p-4"><span class="rounded-full bg-burgundy-50 p-2 text-burgundy-600"><i data-lucide="{{ $i }}" class="h-4 w-4"></i></span><span class="pt-1 text-base">{{ $t }}</span></li>
                 @endforeach
             </ul>
@@ -221,7 +239,7 @@
 {{-- ================= 7. PANCHAKARMA & YOGA HIGHLIGHTS ================= --}}
 <section class="section">
     <div class="container-site">
-        <x-section-heading eyebrow="Therapies & Programmes" title="Panchakarma and Yoga Therapy" subtitle="Classical Ayurvedic therapies and therapeutic yoga, planned for you after a consultation with the doctor." />
+        <x-section-heading eyebrow="Therapies & Programs" title="Panchakarma and Yoga Therapy" subtitle="Classical Ayurvedic therapies and therapeutic yoga, planned for you after a consultation with the doctor." />
         <div class="grid gap-6 lg:grid-cols-2" data-reveal-stagger>
             @foreach ([
                 ['Panchakarma', $counts['panchakarma'].' classical therapies', 'home.panchakarma.image', $featuredTreatments, route('treatments.panchakarma'), 'All Panchakarma therapies'],

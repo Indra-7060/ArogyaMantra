@@ -57,6 +57,11 @@ class PageController extends Controller
     {
         return view('pages.panchabhoutik', [
             'conditions' => Service::section('panchabhoutik')->get(),
+            'programs' => [
+                [Programs::find('weight-loss'), 'scale'],
+                [Programs::find('womens-health'), 'flower-2'],
+                [Programs::find('bride-and-bridegroom'), 'heart'],
+            ],
             'products' => Product::forTreatments(['sections' => ['panchabhoutik']])->get(),
             'faqs' => Faq::for('panchabhoutik'),
         ]);
@@ -103,7 +108,7 @@ class PageController extends Controller
             ->reject(fn (Service $other): bool => $photos->contains($other->image))->take(3)->values();
         $headerPhoto = $service->image ? $this->serviceHeaderPhoto($service, $photos->concat($related->pluck('image'))) : null;
 
-        return view('pages.service', compact('service', 'related', 'products', 'headerPhoto'));
+        return view('pages.service', compact('service', 'related', 'products', 'headerPhoto') + ['faqs' => Faq::for($service->faqSection())]);
     }
 
     /**
@@ -171,7 +176,7 @@ class PageController extends Controller
         // [title, intro, product category slugs, service sections, only these service slugs (null = whole section)]
         $pages = [
             'hair-loss-treatments' => ['Hair Loss Treatments', 'Hair Regain Clinic deals with hair loss, balding in men and women, alopecia areata and dandruff.', [], ['hair-regain-concern'], null],
-            'hair-wigs' => ['Hair Wigs', "Ladies' and gents' wigs — natural or synthetic hair, including wigs for chemotherapy and alopecia.", ['mens-hair-wigs', 'womens-hair-wigs', 'chemotherapy-wigs', 'alopecia-wigs'], ['hair-regain-service'], ['wigs-for-cancer-patients']],
+            'hair-wigs' => ['Hair Wigs', "Men's and women's wigs — natural or synthetic hair, including wigs for chemotherapy and alopecia.", ['mens-hair-wigs', 'womens-hair-wigs', 'chemotherapy-wigs', 'alopecia-wigs'], ['hair-regain-service'], ['wigs-for-cancer-patients']],
             'hair-patches' => ['Hair Patches', 'Non-surgical hair patches and toppers for men and women.', ['mens-hair-patches', 'womens-hair-patches', 'hair-toppers'], ['hair-regain-service'], ['patches-toppers-for-women']],
             'hair-bonding' => ['Hair Bonding & Clipping', 'Non-surgical methods of attaching a hair system — bonding and clipping.', [], ['hair-regain-service'], ['hair-bonding', 'hair-clipping']],
             'hair-extensions' => ['Hair Extensions', 'Extensions for added length and volume.', ['hair-extensions'], ['hair-regain-service'], ['hair-extensions']],
@@ -185,7 +190,9 @@ class PageController extends Controller
             'products' => $categories ? Product::published()->whereHas('category', fn ($q) => $q->whereIn('slug', $categories))
                 ->with(['images', 'category', 'activeVariants'])->orderBy('sort_order')->get()
                 : Product::forTreatments($onlySlugs ? ['slugs' => $onlySlugs] : ['sections' => $sections])->get(),
-            'faqs' => Faq::for('hair-regain'),
+            // The wig questions belong on the wigs page; the other pages have their own.
+            'faqs' => Faq::for(['hair-patches' => 'hair-regain-patches', 'hair-bonding' => 'hair-regain-bonding',
+                'hair-extensions' => 'hair-regain-extensions', 'hair-loss-treatments' => 'hair-regain-loss'][$page] ?? 'hair-regain'),
         ]);
     }
 

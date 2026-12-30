@@ -133,8 +133,8 @@ class CatalogSeeder extends Seeder
         foreach ($wigs as $w) {
             $products[] = $w + [
                 'stock' => 5,
-                'short' => 'Sample listing — '.Str::lower($cat[$w['cat']]->name).' from Hair Regain Clinic. Wigs can be natural or synthetic hair on a cotton or synthetic base.',
-                'desc' => 'Wigs and patches are made of natural or synthetic hair, and the base can be cotton or a synthetic material. Hair colour and texture come in varying forms — soft silky, wavy and different shades. Our hair experts examine, counsel and suggest the best option to give you a natural look.'.$wigNote,
+                'short' => 'Sample listing — '.Str::lower($cat[$w['cat']]->name).' from Hair Regain Clinic. Available in natural or synthetic hair on a cotton or synthetic base.',
+                'desc' => 'Wigs and patches are made of natural or synthetic hair, and the base can be cotton or a synthetic material. The hair comes in different shades and textures, such as soft, silky or wavy. Our hair experts examine your hair, counsel you and suggest the best option for a natural look.'.$wigNote,
                 'images' => [],
             ];
         }

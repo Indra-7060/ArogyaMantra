@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', $service->meta_title ?: $service->name.' — '.$service->parent_link[0])
-@section('meta_description', $service->meta_description ?: $service->short_description)
+@section('meta_description', $service->meta_description ?: $service->short_description ?: $service->name)
 
 @php
     [$parentLabel, $parentUrl] = $service->parent_link;
@@ -65,7 +65,11 @@
     </div>
 </section>
 
-<x-treatment-products :products="$products" eyebrow="From our shop" :title="'Products for '.$service->name" subtitle="Products from our shop that go with this treatment. The doctor will advise what suits you." />
+<x-visit-steps :prefix="$service->visitStepsPrefix()" />
+
+<x-treatment-products :products="$products" eyebrow="From our shop" :title="'Products for '.$service->name" background="bg-texture" subtitle="Products from our shop that go with this treatment. The doctor will advise what suits you." />
+
+<x-faq-list :faqs="$faqs" :title="'Questions about '.$service->name" />
 
 @if ($related->isNotEmpty())
 <section class="section bg-texture">

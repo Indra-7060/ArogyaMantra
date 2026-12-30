@@ -47,9 +47,6 @@
                 <li><a class="footer-link" href="{{ route('treatments.yoga') }}">Yoga Therapy</a></li>
                 <li><a class="footer-link" href="{{ route('skinergy.index') }}">Skinergy</a></li>
                 <li><a class="footer-link" href="{{ route('hair-regain.index') }}">Hair Regain</a></li>
-                @foreach (\App\Support\Programs::all() as $program)
-                    <li><a class="footer-link" href="{{ route('programs.show', $program['slug']) }}">{{ $program['name'] }}</a></li>
-                @endforeach
             </ul>
         </div>
         <div class="col-span-1 lg:col-span-2">
@@ -79,7 +76,7 @@
             <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span>© {{ date('Y') }} {{ setting('site_name') }}. All rights reserved.</span>
                 <span class="text-burgundy-100/30" aria-hidden="true">|</span>
-                <span>Develop by Nivtech</span>
+                <span>Developed by Nivtech</span>
             </p>
             <nav class="flex flex-wrap gap-x-5 gap-y-2" aria-label="Legal">
                 <a class="hover:text-white" href="{{ route('legal', 'privacy-policy') }}">Privacy Policy</a>

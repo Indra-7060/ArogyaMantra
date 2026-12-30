@@ -17,12 +17,12 @@ class FaqController extends AdminController
             ->orderBy('section')->orderBy('sort_order')
             ->paginate(30)->withQueryString();
 
-        return view('admin.faqs.index', compact('faqs'));
+        return view('admin.faqs.index', compact('faqs') + ['sections' => Faq::sections()]);
     }
 
     public function create(Request $request)
     {
-        return view('admin.faqs.form', ['faq' => new Faq(['section' => $request->query('section', 'general'), 'is_published' => true, 'sort_order' => 0])]);
+        return view('admin.faqs.form', ['faq' => new Faq(['section' => $request->query('section', 'general'), 'is_published' => true, 'sort_order' => 0]), 'sections' => Faq::sections()]);
     }
 
     public function store(Request $request)
@@ -34,7 +34,7 @@ class FaqController extends AdminController
 
     public function edit(Faq $faq)
     {
-        return view('admin.faqs.form', compact('faq'));
+        return view('admin.faqs.form', compact('faq') + ['sections' => Faq::sections()]);
     }
 
     public function update(Request $request, Faq $faq)
@@ -54,7 +54,7 @@ class FaqController extends AdminController
     protected function validated(Request $request): array
     {
         $data = $request->validate([
-            'section' => ['required', Rule::in(array_keys(Faq::SECTIONS))],
+            'section' => ['required', Rule::in(array_keys(Faq::sections()))],
             'question' => ['required', 'string', 'max:255'],
             'answer' => ['required', 'string', 'max:5000'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:100000'],

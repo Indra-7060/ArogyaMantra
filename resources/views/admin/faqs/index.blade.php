@@ -9,7 +9,7 @@
 @section('content')
     <form method="GET" class="card mb-5 flex flex-wrap items-end gap-3 p-4">
         @include('admin.partials.field', ['name' => 'q', 'label' => 'Search', 'value' => request('q'), 'placeholder' => 'Question', 'class' => 'min-w-[12rem] flex-1'])
-        @include('admin.partials.field', ['name' => 'section', 'label' => 'Section', 'type' => 'select', 'value' => request('section'), 'placeholder' => 'All sections', 'options' => \App\Models\Faq::SECTIONS, 'class' => 'w-52'])
+        @include('admin.partials.field', ['name' => 'section', 'label' => 'Section', 'type' => 'select', 'value' => request('section'), 'placeholder' => 'All sections', 'options' => $sections, 'class' => 'w-52'])
         @include('admin.partials.field', ['name' => 'sample', 'label' => 'Data', 'type' => 'select', 'value' => request('sample'), 'placeholder' => 'All', 'options' => ['1' => 'Sample only'], 'class' => 'w-40'])
         @include('admin.partials.filter-bar', ['reset' => route('admin.faqs.index')])
     </form>
@@ -23,7 +23,7 @@
                         <tr>
                             <td class="min-w-[18rem]"><a href="{{ route('admin.faqs.edit', $faq) }}" class="font-medium hover:text-burgundy-700">{{ $faq->question }}</a>
                                 <span class="block text-xs text-ink-muted">{{ \Illuminate\Support\Str::limit($faq->answer, 110) }}</span></td>
-                            <td class="whitespace-nowrap text-ink-soft">{{ \App\Models\Faq::SECTIONS[$faq->section] ?? $faq->section }}</td>
+                            <td class="whitespace-nowrap text-ink-soft">{{ $sections[$faq->section] ?? $faq->section }}</td>
                             <td class="text-ink-muted">{{ $faq->sort_order }}</td>
                             <td><div class="flex flex-wrap gap-1">
                                 @include('admin.partials.badge', ['status' => $faq->is_published ? 'published' : 'draft', 'label' => $faq->is_published ? 'Published' : 'Hidden'])

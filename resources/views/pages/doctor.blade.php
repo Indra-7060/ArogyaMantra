@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Dr. Vrushali Maisekar — Ayurvedic Doctor in Hadapsar, Pune')
-@section('meta_description', 'Dr. Vrushali Kailash Maisekar — Ayurvedic consultant and Yoga therapist at Arogya Mantra, Hadapsar, Pune. Education, mentors, experience, teaching and awards.')
+@section('meta_description', 'Dr. Vrushali Kailash Maisekar — Ayurvedic consultant and yoga therapist at Arogya Mantra, Hadapsar, Pune. Education, mentors, experience, teaching and awards.')
 
 @section('content')
 <section class="page-hero bg-texture border-b border-beige/70">

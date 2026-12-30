@@ -3,7 +3,7 @@
 @section('meta_description', 'Panchabhoutik Chikitsa at Arogya Mantra, Hadapsar — Ayurvedic treatment based on the five elements, Agni (digestion), Prakriti Parikshan, Naadi Pariksha and root-cause care.')
 
 @section('content')
-<x-page-hero eyebrow="Our core approach" title="Panchabhoutik Chikitsa" subtitle="Treatment based on the five elements — with a minimum dosage of medicines and attention to the root cause." image="images/optimized/chyawanprash.webp" bg-key="panchabhoutik.hero_image" :breadcrumbs="['Panchabhoutik Chikitsa' => null]">
+<x-page-hero eyebrow="Our core approach" title="Panchabhoutik Chikitsa" subtitle="Treatment based on the five elements — with the minimum dosage of medicine and attention to the root cause." image="images/optimized/chyawanprash.webp" bg-key="panchabhoutik.hero_image" :breadcrumbs="['Panchabhoutik Chikitsa' => null]">
     <a href="{{ route('appointment.create', ['department' => 'ayurveda']) }}" class="btn-primary">Book a consultation</a>
 </x-page-hero>
 
@@ -79,10 +79,14 @@
 
 <section class="section bg-white">
     <div class="container-site">
-        <x-section-heading eyebrow="Conditions" title="Conditions treated at Arogya Mantra" subtitle="These and many such conditions are treated after a detailed consultation." />
+        <x-section-heading eyebrow="Conditions" title="Conditions treated at Arogya Mantra" subtitle="These and many other conditions are treated after a detailed consultation." />
         <div class="grid gap-6 md:grid-cols-3" data-reveal-stagger>
             @foreach ($conditions as $service)
                 <x-service-card :service="$service" :link="false" />
+            @endforeach
+            @foreach ($programs as [$program, $icon])
+                {{-- A condition card may already show the program's photo; the menopause yoga photo stands in then. --}}
+                <x-program-points-card :program="$program" :icon="$icon" :image="$conditions->contains('image', $program['image']) ? 'images/demo/yoga-menopause.webp' : null" />
             @endforeach
         </div>
     </div>

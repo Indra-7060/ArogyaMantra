@@ -36,7 +36,7 @@ class Programs
             'intro' => "Menopause brings changes to both body and mind. This program supports women through it on the physical as well as the emotional level.\n\nA one-month yoga program is combined with attention to beauty, gut health and bone health. The doctor plans your care after a consultation.",
             'image' => 'images/demo/ayurveda-womens-wellness.webp',
             'items' => [
-                ['Menopause support', 'Care on the physical and emotional level for women going through menopause.', 'heart', 'services.show', 'yoga-for-menopause'],
+                ['Menopause support', 'Physical and emotional care for women going through menopause.', 'heart', 'services.show', 'yoga-for-menopause'],
                 ['One-month yoga program', 'Guided yoga over one month, adapted to your age and condition.', 'flower-2', 'treatments.yoga', null],
                 ['Beauty', 'Skin and hair care for the changes that come with this stage of life.', 'sparkles', 'skinergy.index', null],
                 ['Gut health', 'Attention to Agni — digestion — with advice on diet and daily routine.', 'flame', 'treatments.panchabhoutik', null],
@@ -54,7 +54,7 @@ class Programs
                 ['Dietary management', 'A practical eating plan based on your constitution and daily routine.', 'salad', null, null],
                 ['Plan for exercise', 'Exercise and yoga suited to your age, fitness and health.', 'dumbbell', 'services.show', 'yoga-for-weight-loss'],
                 ['Body cleansing', 'Panchakarma cleansing therapies, where the doctor finds them suitable.', 'droplets', 'treatments.panchakarma', null],
-                ['Detoxification of mind', 'Pranayama, meditation and relaxation to quieten the mind.', 'wind', 'treatments.yoga', null],
+                ['Detoxification of the mind', 'Pranayama, meditation and relaxation to quieten the mind.', 'wind', 'treatments.yoga', null],
                 ['Stress management', 'Simple habits to handle everyday stress during the program.', 'smile', null, null],
             ],
         ],

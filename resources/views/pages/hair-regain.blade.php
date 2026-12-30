@@ -105,11 +105,11 @@
         <x-section-heading eyebrow="How it works" title="From counselling to aftercare" />
         <ol class="relative grid gap-6 md:grid-cols-3" data-reveal-stagger>
             <span class="absolute top-10 right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-gold-400/0 via-gold-400 to-gold-400/0 md:block" aria-hidden="true"></span>
-            @foreach ([['users', 'Counselling', 'Our hair experts examine your hair and scalp and counsel you on the options.'], ['scissors', 'Trial & fitting', 'Try the options, and get a wig, patch or topper fitted for a natural look.'], ['shield-check', 'Aftercare', 'Guidance on maintenance so your hair system lasts longer.']] as $n => [$i, $t, $d])
+            @foreach (['users', 'scissors', 'shield-check'] as $n => $i)
                 <li class="relative text-center" data-reveal>
                     <span class="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-gold-400/60 bg-ivory text-burgundy-600 shadow-soft"><i data-lucide="{{ $i }}" class="h-8 w-8"></i><span class="absolute -top-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-burgundy-600 text-xs font-semibold text-white">{{ $n + 1 }}</span></span>
-                    <h3 class="mt-6 font-serif text-2xl">{{ $t }}</h3>
-                    <p class="mx-auto mt-2 max-w-xs text-ink-soft">{{ $d }}</p>
+                    <h3 class="mt-6 font-serif text-2xl">{{ content('hair_regain.step.'.($n + 1).'.title') }}</h3>
+                    <p class="mx-auto mt-2 max-w-xs text-ink-soft">{{ content('hair_regain.step.'.($n + 1).'.text') }}</p>
                 </li>
             @endforeach
         </ol>
@@ -177,7 +177,7 @@
         <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
             <p class="eyebrow mb-4">Consultation</p>
             <h2 class="heading-lg">Wig enquiry</h2>
-            <p class="mt-4 text-ink-soft">For booking your consultation, send us your details or call the clinic. Our team will contact you to arrange counselling and a trial.</p>
+            <p class="mt-4 text-ink-soft">To book your consultation, send us your details or call the clinic. Our team will contact you to arrange counselling and a trial.</p>
             <ul class="mt-8 space-y-3 text-ink-soft">
                 <li class="flex items-center gap-3"><i data-lucide="lock" class="h-5 w-5 text-leaf-600"></i> Private, one-to-one counselling</li>
                 <li class="flex items-center gap-3"><i data-lucide="users" class="h-5 w-5 text-leaf-600"></i> For men, women and children</li>

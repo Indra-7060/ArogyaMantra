@@ -27,11 +27,14 @@ class DatabaseSeeder extends Seeder
             ProgramsAndSecondPhoneSeeder::class,
             ProgramDetailsSeeder::class,
             FaqSeeder::class,
+            TreatmentFaqsSeeder::class,
+            PageGuidesSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,
             DemoImageSeeder::class, // temporary stock photos — see DUMMY_IMAGE_INVENTORY.md
             RealClinicPhotosSeeder::class,
             DistinctPagePhotosSeeder::class,
+            GrammarFixesSeeder::class,
         ]);
     }
 }

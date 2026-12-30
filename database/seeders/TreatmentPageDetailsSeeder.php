@@ -14,7 +14,7 @@ class TreatmentPageDetailsSeeder extends Seeder
 {
     /** @var list<array{0: string, 1: string, 2: string, 3: string}> key, label, type, value */
     public const BLOCKS = [
-        ['panchabhoutik.glance', 'Panchabhoutik — "At a glance" points (one per line starting with "- ")', 'textarea', "- Based on the five elements — Prithvi, Jal, Agni, Vayu and Akash\n- Attention to Agni (digestion) and the root cause of the illness\n- Assessment through Prakriti Parikshan and Naadi Pariksha\n- A minimum dosage of medicines, with guidance on diet and daily routine"],
+        ['panchabhoutik.glance', 'Panchabhoutik — "At a glance" points (one per line starting with "- ")', 'textarea', "- Based on the five elements — Prithvi, Jal, Agni, Vayu and Akash\n- Attention to Agni (digestion) and the root cause of the illness\n- Assessment through Prakriti Parikshan and Naadi Pariksha\n- The minimum dosage of medicine, with guidance on diet and daily routine"],
         ['panchabhoutik.element.prithvi', 'Panchabhoutik — Prithvi (Earth) meaning', 'text', 'Structure and stability — bones, muscles and tissues.'],
         ['panchabhoutik.element.jal', 'Panchabhoutik — Jal (Water) meaning', 'text', 'Fluidity and cohesion — blood, lymph and body fluids.'],
         ['panchabhoutik.element.agni', 'Panchabhoutik — Agni (Fire) meaning', 'text', 'Transformation — digestion, metabolism and body heat.'],
@@ -25,14 +25,14 @@ class TreatmentPageDetailsSeeder extends Seeder
         ['panchabhoutik.step.2.title', 'Panchabhoutik — consultation step 2 title', 'text', 'Prakriti & Naadi assessment'],
         ['panchabhoutik.step.2.text', 'Panchabhoutik — consultation step 2 text', 'textarea', 'Your body constitution is assessed and the pulse is examined (Naadi Pariksha).'],
         ['panchabhoutik.step.3.title', 'Panchabhoutik — consultation step 3 title', 'text', 'Root-cause treatment plan'],
-        ['panchabhoutik.step.3.text', 'Panchabhoutik — consultation step 3 text', 'textarea', 'Medicines are given in a minimum dosage, along with advice on diet and lifestyle.'],
+        ['panchabhoutik.step.3.text', 'Panchabhoutik — consultation step 3 text', 'textarea', 'Medicines are given in the minimum dosage, along with advice on diet and lifestyle.'],
         ['panchabhoutik.step.4.title', 'Panchabhoutik — consultation step 4 title', 'text', 'Follow-up'],
         ['panchabhoutik.step.4.text', 'Panchabhoutik — consultation step 4 text', 'textarea', 'Progress is reviewed at follow-up visits and the treatment is adjusted when needed.'],
-        ['panchakarma.meaning', 'Panchakarma — "What is Panchakarma" text', 'textarea', "Panchakarma means “five actions” — the five classical Ayurvedic procedures (Vamana, Virechana, Basti, Nasya and Raktamokshana) that help the body eliminate accumulated doshas.\n\nIt is carried out in three stages: preparation, the main procedure and recovery. Which procedures you need, and for how long, is decided by the doctor after a consultation."],
+        ['panchakarma.meaning', 'Panchakarma — "What is Panchakarma" text', 'textarea', "Panchakarma means “five actions” — the five classical Ayurvedic procedures (Vaman, Virechan, Basti, Nasya and Rakta Mokshan) that help the body eliminate accumulated doshas.\n\nIt is carried out in three stages: preparation, the main procedure and recovery. Which procedures you need, and for how long, is decided by the doctor after a consultation."],
         ['panchakarma.stage.1.title', 'Panchakarma — stage 1 title', 'text', 'Purvakarma — preparation'],
-        ['panchakarma.stage.1.text', 'Panchakarma — stage 1 text', 'textarea', 'Snehana (oleation, such as Abhyanga massage) and Swedana (herbal steam) loosen the doshas and prepare the body for cleansing.'],
+        ['panchakarma.stage.1.text', 'Panchakarma — stage 1 text', 'textarea', 'Snehan (oleation, such as Abhyanga massage) and Swedan (herbal steam) loosen the doshas and prepare the body for cleansing.'],
         ['panchakarma.stage.2.title', 'Panchakarma — stage 2 title', 'text', 'Pradhanakarma — main procedure'],
-        ['panchakarma.stage.2.text', 'Panchakarma — stage 2 text', 'textarea', 'The main cleansing therapy — Vamana, Virechana, Basti, Nasya or Raktamokshana — chosen by the doctor for your condition.'],
+        ['panchakarma.stage.2.text', 'Panchakarma — stage 2 text', 'textarea', 'The main cleansing therapy — Vaman, Virechan, Basti, Nasya or Rakta Mokshan — chosen by the doctor for your condition.'],
         ['panchakarma.stage.3.title', 'Panchakarma — stage 3 title', 'text', 'Paschatkarma — recovery'],
         ['panchakarma.stage.3.text', 'Panchakarma — stage 3 text', 'textarea', 'A gradual return to normal food (Samsarjana Krama) and rest help digestion recover and the body regain strength.'],
         ['yoga.part.1.title', 'Yoga — session part 1 title', 'text', 'Asanas'],

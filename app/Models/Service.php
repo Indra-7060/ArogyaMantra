@@ -35,6 +35,22 @@ class Service extends Model
         return $this->belongsToMany(Product::class)->published()->orderBy('sort_order');
     }
 
+    /** Where this treatment's own questions are kept (faqs.section). Uses the id, so renaming the treatment keeps them. */
+    public function faqSection(): string
+    {
+        return "service-{$this->id}";
+    }
+
+    /** Which department's visit steps (content blocks "{prefix}.step.N") describe a visit for this treatment. */
+    public function visitStepsPrefix(): string
+    {
+        return match (true) {
+            in_array($this->section, ['panchakarma', 'panchabhoutik', 'yoga']) => $this->section,
+            $this->section === 'hair-regain-service', $this->slug === 'hair-concerns-during-chemotherapy' => 'hair_regain',
+            default => 'skinergy',
+        };
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

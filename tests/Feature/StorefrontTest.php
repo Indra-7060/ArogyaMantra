@@ -12,11 +12,16 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\ClinicAddressAndHoursSeeder;
+use Database\Seeders\GrammarFixesSeeder;
+use Database\Seeders\PageGuidesSeeder;
 use Database\Seeders\ProgramDetailsSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
+use Database\Seeders\TreatmentFaqsSeeder;
 use Database\Seeders\TreatmentPageDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Testing\Constraints\SeeInOrder;
 use Tests\TestCase;
 
 class StorefrontTest extends TestCase
@@ -80,11 +85,59 @@ class StorefrontTest extends TestCase
     {
         $this->get('/')->assertOk()
             ->assertSee('aria-roledescription="carousel"', false)
-            ->assertSeeInOrder(['Ancient Wisdom.', 'Panchakarma.', 'The Soundarya Mantra.', 'Carefree life.', 'Prepared by Arogya Mantra.'])
+            ->assertSeeInOrder(['Ancient Wisdom.', 'Panchakarma.', 'The Soundarya Mantra.', 'Carefree life.', 'Chikitsa.', 'Prepared by Arogya Mantra.'])
+            ->assertSee('aria-label="Previous slide"', false)
+            ->assertSee('aria-label="Next slide"', false)
+            ->assertSee(route('treatments.panchabhoutik'))
             ->assertSee(route('treatments.panchakarma'))
             ->assertSee(route('skinergy.index'))
             ->assertSee(route('hair-regain.index'))
             ->assertSee(route('shop.index'));
+    }
+
+    public function test_clinic_address_and_hours_are_filled_in_without_overwriting_staff_edits(): void
+    {
+        $address = Setting::updateOrCreate(['key' => 'address_line'], ['group' => 'contact', 'label' => 'Clinic address', 'type' => 'textarea', 'value' => ClinicAddressAndHoursSeeder::OLD_ADDRESS]);
+        $hours = Setting::updateOrCreate(['key' => 'opening_hours'], ['group' => 'contact', 'label' => 'Opening hours', 'type' => 'textarea', 'value' => '']);
+        $this->seed(ClinicAddressAndHoursSeeder::class);
+        $this->get(route('contact'))->assertOk()
+            ->assertSee('Arogya Mantra Clinic, City Center, 501')
+            ->assertSee('Hair-Related Services: 11 AM – 7 PM')
+            ->assertSee('Sunday: Closed');
+
+        $address->refresh()->update(['value' => 'Edited address']);
+        $hours->refresh()->update(['value' => 'Edited hours']);
+        $this->seed(ClinicAddressAndHoursSeeder::class);
+        $this->get(route('contact'))->assertSee('Edited address')->assertSee('Edited hours');
+    }
+
+    public function test_panchabhoutik_page_lists_every_part_of_the_programs(): void
+    {
+        $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSeeInOrder([
+            'Conditions treated at Arogya Mantra',
+            'Weight Loss Program', 'Gut resetting', 'Dietary management', 'Plan for exercise', 'Body cleansing', 'Detoxification of the mind', 'Stress management',
+            "Women's Health Program", 'Menopause support', 'yoga program', 'Beauty', 'Gut health', 'Bone health',
+            'Bride & Bridegroom Program', 'Skin care treatments', 'Hair care & treatments', 'Weight gain or loss', 'Panchakarma detoxification', 'Cosmetic counselling', 'Yoga & spiritual counselling',
+        ]);
+    }
+
+    public function test_main_menu_lists_treatments_and_programs_and_highlights_one_item(): void
+    {
+        $programs = ['Bride & Bridegroom Program', "Women's Health Program", 'Weight Loss Program'];
+        $pages = [
+            route('treatments.panchabhoutik') => 'Panchabhoutik',
+            route('treatments.panchakarma') => 'Panchakarma',
+            route('treatments.yoga') => 'Treatments',
+            route('programs.show', 'weight-loss') => 'Panchabhoutik',
+        ];
+
+        foreach ($pages as $url => $highlighted) {
+            $html = $this->get($url)->assertOk()->getContent();
+            preg_match('/aria-label="Main navigation">(.*?)<\/nav>/s', $html, $menu);
+            $this->assertThat(['Panchabhoutik', ...$programs, 'Panchakarma', 'Treatments', 'Panchabhoutik Chikitsa', 'Panchakarma', 'Yoga Therapy', ...$programs, 'Skinergy'], new SeeInOrder(html_entity_decode($menu[1], ENT_QUOTES)));
+            preg_match_all('/hdr-nav-link is-active"[^>]*>\s*(?:<span>)?(\w+)/', $menu[1], $active);
+            $this->assertSame([$highlighted], $active[1], $url);
+        }
     }
 
     public function test_treatment_page_details_are_editable_and_seeding_keeps_staff_edits(): void
@@ -124,7 +177,7 @@ class StorefrontTest extends TestCase
     public function test_pages_do_not_repeat_a_photo(): void
     {
         $paths = [
-            '/', '/about', '/gallery', '/shop', '/treatments/yoga-therapy', '/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma',
+            '/', '/about', '/gallery', '/shop', '/treatments/yoga-therapy', '/skinergy', '/skinergy/skin-treatments', '/skinergy/hair-treatments', '/skinergy/facilities', '/treatments/panchakarma', '/panchabhoutik-chikitsa',
             '/hair-regain', '/hair-regain/hair-loss-treatments', '/hair-regain/hair-wigs', '/hair-regain/hair-patches', '/hair-regain/hair-bonding', '/hair-regain/hair-extensions',
         ];
 
@@ -182,6 +235,38 @@ class StorefrontTest extends TestCase
         $this->get(route('skinergy.page', 'hair-treatments'))->assertOk()
             ->assertSee('How Skinergy treatment works')
             ->assertSee('Precise diagnosis');
+    }
+
+    public function test_every_treatment_page_has_its_own_questions_and_visit_steps(): void
+    {
+        foreach (Service::where('is_published', true)->get() as $service) {
+            $this->assertGreaterThanOrEqual(3, Faq::for($service->faqSection())->count(), "Questions missing for {$service->slug}");
+        }
+
+        $this->get(route('services.show', 'basti'))->assertOk()
+            ->assertSeeInOrder(['What to expect, step by step', 'Rest &amp; follow-up', 'Is Basti the same as an enema?'], false)
+            ->assertDontSee('Is Vaman safe?');
+        $this->get(route('services.show', 'hair-bonding'))->assertOk()->assertSee('Trial &amp; fitting', false);
+        $this->get(route('services.show', 'prp'))->assertOk()->assertSee('Precise diagnosis');
+    }
+
+    public function test_page_guides_and_questions_keep_staff_edits_when_seeded_again(): void
+    {
+        ContentBlock::where('key', 'hair_regain.bonding.guide.1.points')->firstOrFail()->update(['value' => "Edited reason\n\nSecond reason"]);
+        ContentBlock::where('key', 'panchakarma.stage.2.text')->firstOrFail()->update(['value' => 'Edited stage text']);
+        $faq = Faq::where('question', 'Which is better, bonding or clipping?')->firstOrFail();
+        $faq->update(['answer' => 'Edited answer']);
+
+        $this->seed(PageGuidesSeeder::class);
+        $this->seed(TreatmentFaqsSeeder::class);
+
+        $this->assertSame('Edited stage text', ContentBlock::where('key', 'panchakarma.stage.2.text')->value('value'));
+        $this->assertSame(1, Faq::where('question', $faq->question)->count());
+        $this->get(route('hair-regain.page', 'hair-bonding'))->assertOk()
+            ->assertSeeInOrder(['Edited reason', 'Second reason', 'Counselling', 'Edited answer'])
+            ->assertDontSee('What are the types of wigs?');
+        $this->get(route('hair-regain.page', 'hair-wigs'))->assertOk()->assertSee('What are the types of wigs?');
+        $this->get(route('treatments.yoga'))->assertOk()->assertSee('What is yoga therapy?');
     }
 
     public function test_hero_slides_and_clinic_photos_follow_admin_website_content(): void
@@ -442,5 +527,19 @@ class StorefrontTest extends TestCase
         $this->get('/admin')->assertRedirect(route('admin.login'));
 
         $this->actingAs(User::factory()->create())->get('/admin')->assertForbidden();
+    }
+
+    public function test_grammar_fixes_change_only_the_known_old_wording(): void
+    {
+        $oldWording = ContentBlock::where('key', 'panchabhoutik.agni')->firstOrFail();
+        $oldWording->update(['value' => 'It keeps the health of our body. Hence treating Agni comes first.']);
+        $staffWording = ContentBlock::where('key', 'home.intro.body')->firstOrFail();
+        $staffWording->update(['value' => 'Text written by the clinic staff.']);
+
+        $this->seed(GrammarFixesSeeder::class);
+        $this->seed(GrammarFixesSeeder::class);
+
+        $this->assertSame('It keeps the health of the body. Hence, treating Agni comes first.', $oldWording->fresh()->value);
+        $this->assertSame('Text written by the clinic staff.', $staffWording->fresh()->value);
     }
 }

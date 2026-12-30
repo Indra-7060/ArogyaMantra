@@ -32,11 +32,13 @@
         @endif
     </div>
 </section>
+<x-page-guide :prefix="'hair_regain.'.(['hair-loss-treatments' => 'hair_loss', 'hair-patches' => 'patches', 'hair-bonding' => 'bonding', 'hair-extensions' => 'extensions'][$page] ?? 'wigs').'.guide'" />
+<x-visit-steps :prefix="$page === 'hair-loss-treatments' ? 'skinergy' : 'hair_regain'" background="" />
 <section id="wig-enquiry" class="section scroll-mt-28 bg-texture">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Talk to our hair experts</h2><p class="mt-4 text-ink-soft">Tell us what you're looking for and we'll call you back.</p><x-consultation-info :steps="false" class="mt-8" /></div>
         <div class="card p-6 sm:p-8 lg:col-span-7" data-reveal>@include('pages.partials.wig-form', ['interest' => ['hair-wigs' => 'hair-wig', 'hair-patches' => 'hair-patch', 'hair-bonding' => 'hair-bonding', 'hair-extensions' => 'hair-extension'][$page] ?? null])</div>
     </div>
 </section>
-<x-faq-list :faqs="$faqs" title="Wig FAQs" />
+<x-faq-list :faqs="$faqs" :title="$page === 'hair-wigs' ? 'Wig FAQs' : 'Questions about '.strtolower($title)" />
 @endsection

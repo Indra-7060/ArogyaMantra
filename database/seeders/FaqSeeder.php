@@ -11,11 +11,11 @@ class FaqSeeder extends Seeder
     {
         // [section, question, answer, is_sample]  — hair-regain FAQs are the client's own text.
         $rows = [
-            ['hair-regain', 'What are the types of wigs?', 'Wigs are made of natural or synthetic hair. The base of the wig can be cotton or a synthetic material. The colour and texture of hair come in varying forms — soft silky hair, wavy hair and different colours.', false],
+            ['hair-regain', 'What are the types of wigs?', 'Wigs are made of natural or synthetic hair. The base of the wig can be cotton or a synthetic material. The hair comes in different colours and textures, such as soft, silky or wavy.', false],
             ['hair-regain', 'How long does a wig last?', 'The life of a wig depends on the quality of the material used, and on how it is handled and maintained. Well-maintained wigs last longer.', false],
-            ['hair-regain', 'Is it safe to wear a wig?', 'Yes, it is safe to wear a wig provided you do not have any skin problem or allergy. Our experts can guide you about it.', false],
+            ['hair-regain', 'Is it safe to wear a wig?', 'Yes, it is safe to wear a wig, provided you do not have a skin problem or allergy. Our experts can advise you.', false],
             ['hair-regain', 'Can I wear a wig on my own?', 'Women can usually wear a wig on their own. Men may require help with certain methods of application.', false],
-            ['hair-regain', 'Is a consultation needed before buying a wig or patch?', 'We recommend a consultation so our hair experts can examine, counsel and suggest the option that gives you the most natural look.', true],
+            ['hair-regain', 'Is a consultation needed before buying a wig or patch?', 'We recommend a consultation so that our hair experts can examine your hair, counsel you and suggest the option that gives you the most natural look.', true],
 
             ['general', 'Do I need an appointment?', 'Yes. Please send an appointment request online or call the clinic. Our team will call you to confirm a suitable date and time.', true],
             ['general', 'Is my appointment confirmed when I submit the form?', 'No. Submitting the form sends us an enquiry. Your appointment is confirmed only when our team calls or messages you to confirm the date and time.', false],
@@ -23,9 +23,9 @@ class FaqSeeder extends Seeder
 
             ['panchakarma', 'Is Panchakarma suitable for everyone?', 'Panchakarma procedures are planned only after a consultation with the doctor, who decides which therapies are suitable for you.', true],
             ['panchakarma', 'How many sessions are needed?', 'The number and type of sessions depend on your condition and the doctor\'s assessment.', true],
-            ['panchabhoutik', 'What is Panchabhoutik Chikitsa?', 'It is a branch of Ayurveda that takes the five basic elements — Earth, Water, Fire, Air and Space — as the basis of treatment, with minimum dosage of medicines. It was pioneered by Late Vaidya A. V. Datar Shastri.', false],
+            ['panchabhoutik', 'What is Panchabhoutik Chikitsa?', 'It is a branch of Ayurveda that takes the five basic elements — Earth, Water, Fire, Air and Space — as the basis of treatment, with the minimum dosage of medicine. It was pioneered by the late Vaidya A. V. Datar Shastri.', false],
             ['yoga', 'How do I join a special yoga batch?', 'Send an enquiry selecting "Yoga Therapy" and mention the batch you are interested in. Our team will share the timings.', true],
-            ['skinergy', 'What happens at the first Skinergy visit?', 'A detailed history, skin analysis and diagnosis of the problem and its cause are done first. The treatment is then planned and explained to you.', false],
+            ['skinergy', 'What happens at the first Skinergy visit?', 'A detailed history, a skin analysis and a diagnosis of the problem and its cause come first. The treatment is then planned and explained to you.', false],
             ['skinergy', 'Will I need lifestyle changes?', 'Relevant changes in lifestyle bring a holistic, positive and long-term improvement in health and beauty, so the doctor may suggest some.', false],
 
             ['shop', 'Do you offer Cash on Delivery?', 'Cash on Delivery is available. Online payment will be enabled soon.', true],

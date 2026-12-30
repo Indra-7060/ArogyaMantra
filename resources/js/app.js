@@ -176,8 +176,8 @@ function initCounters() {
 /**
  * Home hero slideshow: whole slides (photo + copy) move sideways by themselves every 6 s, always forwards.
  * A copy of the first slide sits after the last one: the show slides onto that copy, then jumps (without
- * animation) back to the real first slide, so it never rewinds through every slide. No on-screen controls.
- * It waits while keyboard focus is inside and while the tab is hidden. Off for reduced motion.
+ * animation) back to the real first slide, so it never rewinds through every slide. Previous / next buttons
+ * appear on hover; using one restarts the 6 s wait. It waits while keyboard focus is inside and while the tab is hidden. Off for reduced motion.
  */
 Alpine.data('heroCarousel', (count) => ({
     index: 0,
@@ -212,14 +212,26 @@ Alpine.data('heroCarousel', (count) => ({
         }, 6000);
     },
     stop() { clearInterval(this.timer); this.timer = null; },
+    next() { this.move(1); },
+    previous() { this.move(-1); },
+    move(step) {
+        if (this.jumping || this.index >= this.count) return; // still wrapping round
+        this.stop();
+        this.start();
+        if (this.stopped) { this.index = (this.index + step + this.count) % this.count; return; } // reduced motion: no slide, so no copy
+        if (this.index + step < 0) { this.jumpTo(this.count, () => { this.index = this.count - 1; }); return; }
+        this.index += step;
+    },
     // After sliding onto the copy of the first slide, jump to the real one without animation.
     loopBack() {
-        if (this.index < this.count) return;
+        if (this.index >= this.count) this.jumpTo(0);
+    },
+    jumpTo(index, afterwards = () => {}) {
         this.jumping = true;
-        this.index = 0;
+        this.index = index;
         this.$nextTick(() => {
             this.$refs.track.getBoundingClientRect();
-            requestAnimationFrame(() => { this.jumping = false; });
+            requestAnimationFrame(() => { this.jumping = false; afterwards(); });
         });
     },
 }));

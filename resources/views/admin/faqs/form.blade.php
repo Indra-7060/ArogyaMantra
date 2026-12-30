@@ -11,7 +11,7 @@
         @csrf
         @if ($editing) @method('PUT') @endif
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            @include('admin.partials.field', ['name' => 'section', 'label' => 'Section', 'type' => 'select', 'value' => $faq->section, 'required' => true, 'options' => \App\Models\Faq::SECTIONS])
+            @include('admin.partials.field', ['name' => 'section', 'label' => 'Section', 'type' => 'select', 'value' => $faq->section, 'required' => true, 'options' => $sections])
             @include('admin.partials.field', ['name' => 'sort_order', 'label' => 'Sort order', 'type' => 'number', 'value' => $faq->sort_order ?? 0, 'attrs' => ['min' => 0]])
             @include('admin.partials.field', ['name' => 'question', 'label' => 'Question', 'value' => $faq->question, 'required' => true, 'class' => 'sm:col-span-2', 'attrs' => ['maxlength' => 255]])
             @include('admin.partials.field', ['name' => 'answer', 'label' => 'Answer', 'type' => 'textarea', 'rows' => 6, 'value' => $faq->answer, 'required' => true, 'class' => 'sm:col-span-2'])

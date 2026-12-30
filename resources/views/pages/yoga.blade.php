@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Yoga Therapy in Pune — PCOD, Menopause, Face Yoga, Weight Loss')
-@section('meta_description', 'Yoga therapy at Arogya Mantra, Hadapsar, Pune with Dr. Vrushali Maisekar — special batches for PCOD, menopause, face yoga and weight loss.')
+@section('meta_description', 'Yoga therapy at Arogya Mantra, Hadapsar, Pune, with Dr. Vrushali Maisekar — special batches for PCOD, menopause, face yoga and weight loss.')
 
 @section('content')
 <x-page-hero eyebrow="Treatments" title="Yoga Therapy" subtitle="Treating body, mind and soul as a whole — Yoga teaches the balance of every aspect of life." bg-key="yoga.hero_image" :breadcrumbs="['Treatments' => null, 'Yoga Therapy' => null]">
@@ -17,6 +17,8 @@
         </figure>
     </div>
 </section>
+
+<x-page-guide prefix="yoga.guide" eyebrow="About yoga therapy" :icons="['flower', 'users', 'clipboard-list']" class="bg-texture" background="" />
 
 @if (content('yoga.part.1.title'))
 <section class="section bg-white">
@@ -58,6 +60,8 @@
         </div>
     </div>
 </section>
+
+<x-visit-steps prefix="yoga" eyebrow="How it works" title="From enquiry to home practice" />
 
 <section class="section">
     <div class="container-site grid gap-10 lg:grid-cols-12">

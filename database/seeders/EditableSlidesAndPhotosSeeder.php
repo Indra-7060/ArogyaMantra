@@ -7,7 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /**
- * Makes the home hero slides 2–5 and the About page "Inside the clinic" photos editable under
+ * Makes the home hero slides 2–6 and the About page "Inside the clinic" photos editable under
  * Admin → Website content. Only adds blocks that do not exist yet, so it never overwrites staff edits
  * and is safe to run on the live site.
  */
@@ -45,6 +45,14 @@ class EditableSlidesAndPhotosSeeder extends Seeder
             $this->add("home.slide{$n}.text", 'home', "{$prefix} — text".($photoNote ? ". Photo: {$photoNote}" : ''), 'textarea', $text, $order++);
         }
         $this->add('home.slide5.image', 'home', 'Hero slide 5 (Shop) — background photograph', 'image', 'images/optimized/gift-kit-products.webp', $order++);
+
+        // Added later as the 5th slide, which moved the Shop slide (keys home.slide5.*) to 6th place.
+        $prefix = 'Hero slide 5 (Panchabhoutik Chikitsa)';
+        $this->add('home.slide_panchabhoutik.title_1', 'home', "{$prefix} — headline, first line", 'text', 'Panchabhoutik', 108);
+        $this->add('home.slide_panchabhoutik.title_2', 'home', "{$prefix} — headline, second line (gold italic)", 'text', 'Chikitsa.', 108);
+        $this->add('home.slide_panchabhoutik.text', 'home', "{$prefix} — text. Photo: Panchabhoutik Chikitsa page header photograph", 'textarea', 'Treatment based on the five elements — with the minimum dosage of medicine and attention to the root cause.', 108);
+        ContentBlock::where('key', 'like', 'home.slide5.%')->where('label', 'like', 'Hero slide 5 (Shop)%')->get()
+            ->each(fn (ContentBlock $block) => $block->update(['label' => str_replace('Hero slide 5 (Shop)', 'Hero slide 6 (Shop)', $block->label)]));
 
         $order = 100;
         foreach (self::CLINIC_PHOTOS as $i => [$file, $caption]) {

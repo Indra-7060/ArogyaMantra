@@ -69,7 +69,7 @@ class AccessTest extends AdminTestCase
         $this->actingAs($editor)->get(route('admin.users.index'))->assertForbidden();
         $this->seed(EditableSlidesAndPhotosSeeder::class);
         $this->actingAs($editor)->get(route('admin.content.index'))->assertOk()
-            ->assertSee('Hero slide 5 (Shop) — background photograph')
+            ->assertSee('Hero slide 6 (Shop) — background photograph')
             ->assertSee('Inside the clinic — photo 8 caption');
         $this->actingAs($editor)->get(route('admin.dashboard'))->assertOk()->assertDontSee('Recent orders')->assertDontSee('>Products<', false);
     }
@@ -140,5 +140,17 @@ class AccessTest extends AdminTestCase
             $this->actingAs($admin)->get($url)->assertOk();
         }
         $this->assertNotNull($blogCategory);
+    }
+
+    public function test_staff_can_add_a_question_to_a_treatment_page(): void
+    {
+        $service = Service::create(['section' => 'panchakarma', 'name' => 'Vaman', 'slug' => 'vaman', 'is_published' => true]);
+        $data = ['question' => 'How do I prepare?', 'answer' => 'The doctor will tell you.', 'is_published' => '1'];
+
+        $this->actingAs($this->staff())->get(route('admin.faqs.create'))->assertOk()->assertSee('Treatment: Vaman');
+        $this->post(route('admin.faqs.store'), $data + ['section' => $service->faqSection()])->assertRedirect(route('admin.faqs.index'));
+        $this->post(route('admin.faqs.store'), $data + ['section' => 'service-999999'])->assertSessionHasErrors('section');
+
+        $this->get(route('services.show', $service))->assertOk()->assertSee('How do I prepare?');
     }
 }
