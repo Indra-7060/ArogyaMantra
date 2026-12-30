@@ -52,10 +52,12 @@
         <div class="col-span-1 lg:col-span-2">
             <h2 class="mb-5 font-sans text-sm font-semibold tracking-[0.18em] text-gold-300 uppercase">Shop</h2>
             <ul class="space-y-2.5 text-base">
-                @foreach (\App\Models\ProductCategory::COLLECTIONS as $slug => $label)
+                @foreach (\App\Models\ProductCategory::collectionsInShop() as $slug => $label)
                     <li><a class="footer-link" href="{{ route('shop.collection', $slug) }}">{{ $label }}</a></li>
                 @endforeach
-                <li><a class="footer-link" href="{{ route('blog.index') }}">Blog</a></li>
+                @if (\App\Models\BlogPost::published()->exists())
+                    <li><a class="footer-link" href="{{ route('blog.index') }}">Blog</a></li>
+                @endif
                 <li><a class="footer-link" href="{{ route('gallery') }}">Gallery</a></li>
                 <li><a class="footer-link" href="{{ route('contact') }}">Contact</a></li>
             </ul>

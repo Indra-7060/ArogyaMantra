@@ -115,6 +115,7 @@ class DemoImageTest extends TestCase
     public function test_product_photos_render_without_demo_labels(): void
     {
         $product = Product::where('slug', 'mens-hair-wig-natural-look')->firstOrFail();
+        $product->update(['status' => 'published']); // the sample wigs are seeded as drafts
         $product->images()->delete();
         $product->images()->create(['path' => 'images/demo/hair-mens-styling.webp', 'alt' => 'Demo', 'sort_order' => 0, 'is_demo_image' => true]);
 

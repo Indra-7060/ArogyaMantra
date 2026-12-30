@@ -66,12 +66,15 @@ class ShopController extends Controller
 
         $categories = ProductCategory::active()
             ->when($collection, fn ($q) => $q->where('collection', $collection))
-            ->withCount(['products as published_count' => fn ($q) => $q->where('status', 'published')])->get();
+            ->withCount(['products as published_count' => fn ($q) => $q->where('status', 'published')])->get()
+            // Categories without products are left out, except the one being viewed.
+            ->filter(fn (ProductCategory $c): bool => $c->published_count > 0 || $c->id === $category?->id);
 
         return view('shop.index', [
             'products' => $query->paginate(12)->withQueryString(),
             'categories' => $categories,
             'collection' => $collection,
+            'collections' => ProductCategory::collectionsInShop(),
             'category' => $category,
             'banner' => (! $collection && ! $category) ? Banner::where('placement', 'shop-top')->where('is_active', true)->first() : null,
             'title' => $category?->name ?? ($collection ? ProductCategory::COLLECTIONS[$collection] : 'Shop All Products'),

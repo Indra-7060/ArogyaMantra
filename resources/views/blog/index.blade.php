@@ -1,6 +1,7 @@
 @extends('layouts.app')
 @section('title', ($category ? $category->name.' Articles' : 'Blog').' — Ayurveda, Skin & Hair Care')
 @section('meta_description', 'Articles on Ayurveda, Panchakarma, Yoga, skin care, hair care and wellness from Arogya Mantra, Hadapsar, Pune.')
+@if ($posts->isEmpty())@section('noindex', '1')@endif
 @section('content')
 <x-page-hero eyebrow="Blog" :title="$category?->name ?? 'Wellness Journal'" subtitle="Reading on Ayurveda, Panchakarma, Yoga, skin and hair care." bg-key="panchabhoutik.image" :breadcrumbs="array_filter(['Blog' => $category ? route('blog.index') : null] + ($category ? [$category->name => null] : []), fn ($v) => true)" />
 <section class="section">

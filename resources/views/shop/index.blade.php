@@ -1,7 +1,9 @@
 @extends('layouts.app')
 @section('title', $category?->meta_title ?: $title.' — Ayurvedic Products Online')
-@section('meta_description', $category?->meta_description ?: ($category?->description ?: "Shop Arogya Mantra Ayurvedic products online — oils, preparations, skin care, hair care, wigs and patches from Dr. Maisekar's clinic in Pune."))
+@section('meta_description', $category?->meta_description ?: ($category?->description ?: "Shop Arogya Mantra Ayurvedic products online — oils, preparations, skin care and hair care from Dr. Maisekar's clinic in Pune."))
 @if (request()->hasAny(['q', 'sort', 'min', 'max', 'page']))@section('canonical', url()->current())@endif
+
+@if ($products->isEmpty())@section('noindex', '1')@endif
 
 @section('content')
 <x-page-hero eyebrow="Shop" :title="$title" :subtitle="$category?->description ?? 'Ayurvedic oils, preparations, skin care and hair care — prepared by Arogya Mantra.'"
@@ -20,9 +22,9 @@
                     ['wigs-patches', $wigCat?->image],
                 ];
             @endphp
-            <div class="mb-12 grid grid-cols-2 gap-4 lg:grid-cols-4" data-reveal-stagger>
-                @foreach ($tiles as [$slug, $img])
-                    <a href="{{ route('shop.collection', $slug) }}" class="image-card aspect-[4/3] flex-col justify-end p-4 sm:p-5" data-reveal>
+            <div class="mb-12 grid grid-cols-2 gap-4 {{ count($collections) === 3 ? 'sm:grid-cols-3' : 'lg:grid-cols-4' }}" data-reveal-stagger>
+                @foreach (array_filter($tiles, fn (array $tile): bool => isset($collections[$tile[0]])) as [$slug, $img])
+                    <a href="{{ route('shop.collection', $slug) }}" class="image-card aspect-[4/3] flex-col justify-end p-4 sm:p-5 {{ $loop->last && $loop->odd ? 'max-sm:col-span-2 max-sm:aspect-[8/3]' : '' }}" data-reveal>
                         @if ($img)<x-picture :src="$img" :alt="\App\Models\ProductCategory::COLLECTIONS[$slug]" sizes="(min-width:1024px) 300px, 46vw" />@else<div class="image-card-media bg-gradient-to-br from-burgundy-700 to-burgundy-900"></div>@endif
                         <h2 class="font-serif text-xl text-white sm:text-2xl">{{ \App\Models\ProductCategory::COLLECTIONS[$slug] }}</h2>
                         <span class="mt-1 inline-flex items-center gap-1 text-xs font-medium tracking-wide text-gold-300 uppercase">Shop now <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i></span>
@@ -34,7 +36,7 @@
         {{-- Collections --}}
         <div class="mb-8 flex gap-2 overflow-x-auto pb-2">
             <a href="{{ route('shop.index') }}" class="shrink-0 rounded-full px-5 py-2 text-sm transition {{ ! $collection ? 'bg-burgundy-600 text-white' : 'border border-sand bg-white hover:border-burgundy-400' }}">All Products</a>
-            @foreach (\App\Models\ProductCategory::COLLECTIONS as $slug => $label)
+            @foreach ($collections as $slug => $label)
                 <a href="{{ route('shop.collection', $slug) }}" class="shrink-0 rounded-full px-5 py-2 text-sm transition {{ $collection === $slug ? 'bg-burgundy-600 text-white' : 'border border-sand bg-white hover:border-burgundy-400' }}">{{ $label }}</a>
             @endforeach
         </div>

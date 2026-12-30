@@ -24,9 +24,10 @@
             <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>@foreach ($services as $s)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$s" /></div>@endforeach</div>
         @endif
         @if ($products->isNotEmpty())
+            @php $hasHairSystems = $products->contains(fn ($product) => $product->category->collection === 'wigs-patches'); @endphp
             <div class="{{ $services->isNotEmpty() ? 'mt-12 lg:mt-14' : '' }} mb-8 flex flex-wrap items-end justify-between gap-4" data-reveal>
-                <div><p class="eyebrow mb-2">Catalogue</p><h2 class="heading-md">Styles we can show you</h2></div>
-                <p class="max-w-md text-sm text-ink-muted">Photos are representative. Every wig, patch or extension is chosen and fitted after a consultation; prices are samples until confirmed.</p>
+                <div><p class="eyebrow mb-2">{{ $hasHairSystems ? 'Catalogue' : 'From our shop' }}</p><h2 class="heading-md">{{ $hasHairSystems ? 'Styles we can show you' : 'Hair care products' }}</h2></div>
+                @if ($hasHairSystems)<p class="max-w-md text-sm text-ink-muted">Photos are representative. Every wig, patch or extension is chosen and fitted after a consultation; prices are samples until confirmed.</p>@endif
             </div>
             <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>@foreach ($products as $product)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4.5rem)/4)]"><x-product-card :product="$product" /></div>@endforeach</div>
         @endif

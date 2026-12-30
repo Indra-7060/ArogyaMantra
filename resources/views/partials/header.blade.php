@@ -1,4 +1,7 @@
 @php
+    // Collections without products, and the blog without articles, stay out of the menu until something is published.
+    $shopCollections = \App\Models\ProductCategory::collectionsInShop();
+    $hasPosts = \App\Models\BlogPost::published()->exists();
     $programs = array_values(array_map(fn (array $program): array => [$program['name'], route('programs.show', $program['slug'])], \App\Support\Programs::all()));
     $nav = [
         ['Home', route('home'), null],
@@ -25,13 +28,10 @@
         ]],
         ['Shop', route('shop.index'), [
             ['All Products', route('shop.index')],
-            ['Ayurvedic Products', route('shop.collection', 'ayurvedic')],
-            ['Hair Care', route('shop.collection', 'hair-care')],
-            ['Skin Care', route('shop.collection', 'skin-care')],
-            ['Hair Wigs & Patches', route('shop.collection', 'wigs-patches')],
+            ...array_map(fn (string $slug, string $label): array => [$label, route('shop.collection', $slug)], array_keys($shopCollections), $shopCollections),
         ]],
         ['Gallery', route('gallery'), null],
-        ['Blog', route('blog.index'), null],
+        ...($hasPosts ? [['Blog', route('blog.index'), null]] : []),
         ['Contact', route('contact'), null],
     ];
     // Single treatments and products are not in the menu, so they highlight the page they belong to.

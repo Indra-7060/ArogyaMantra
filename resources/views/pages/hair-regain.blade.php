@@ -118,11 +118,12 @@
 
 {{-- Catalogue --}}
 @if ($products->isNotEmpty())
+@php $hasHairSystems = $products->contains(fn ($product) => $product->category->collection === 'wigs-patches'); @endphp
 <section class="section bg-white">
     <div class="container-site">
         <div class="mb-8 flex flex-wrap items-end justify-between gap-6 lg:mb-10">
-            <x-section-heading eyebrow="From our shop" title="Hair systems & hair care" :center="false" class="!mb-0" />
-            <a href="{{ route('shop.collection', 'wigs-patches') }}" class="btn-secondary" data-reveal>Full catalogue <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+            <x-section-heading eyebrow="From our shop" :title="$hasHairSystems ? 'Hair systems & hair care' : 'Hair care products'" :center="false" class="!mb-0" />
+            <a href="{{ route('shop.collection', $hasHairSystems ? 'wigs-patches' : 'hair-care') }}" class="btn-secondary" data-reveal>{{ $hasHairSystems ? 'Full catalogue' : 'All hair care' }} <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
         </div>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
             @foreach ($products as $product)<x-product-card :product="$product" />@endforeach

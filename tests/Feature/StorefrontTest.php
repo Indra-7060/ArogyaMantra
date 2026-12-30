@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\AppointmentEnquiry;
+use App\Models\BlogPost;
 use App\Models\ContentBlock;
 use App\Models\Coupon;
 use App\Models\Faq;
@@ -556,5 +557,25 @@ class StorefrontTest extends TestCase
 
         $this->assertSame('It keeps the health of the body. Hence, treating Agni comes first.', $oldWording->fresh()->value);
         $this->assertSame('Text written by the clinic staff.', $staffWording->fresh()->value);
+    }
+
+    public function test_hidden_sample_wigs_and_blog_posts_leave_no_trace_and_return_when_published(): void
+    {
+        $wig = Product::where('slug', 'mens-hair-wig-natural-look')->firstOrFail();
+        $post = BlogPost::firstOrFail();
+        $wigShop = route('shop.collection', 'wigs-patches');
+
+        $this->get(route('shop.product', $wig))->assertNotFound();
+        $this->get(route('blog.show', $post))->assertNotFound();
+        foreach (['/', '/shop', '/hair-regain', '/hair-regain/hair-loss-treatments', '/sitemap.xml'] as $path) {
+            $this->get($path)->assertOk()->assertDontSee($wigShop, false)->assertDontSee($wig->name)
+                ->assertDontSee(route('blog.index'), false)->assertDontSee('Styles we can show you');
+        }
+        $this->get('/hair-regain/hair-loss-treatments')->assertSee('Hair care products');
+        $this->get('/hair-regain/hair-wigs')->assertOk()->assertSee('Wigs for Cancer Patients');
+
+        $wig->update(['status' => 'published']);
+        $post->update(['status' => 'published']);
+        $this->get('/shop')->assertSee($wigShop, false)->assertSee(route('blog.index'), false);
     }
 }

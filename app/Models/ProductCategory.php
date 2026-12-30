@@ -17,6 +17,19 @@ class ProductCategory extends Model
         'wigs-patches' => 'Hair Wigs & Patches',
     ];
 
+    /**
+     * The shop collections that have something to sell. Empty ones stay out of the menus until a product is published.
+     *
+     * @return array<string, string> slug => label
+     */
+    public static function collectionsInShop(): array
+    {
+        $inUse = static::query()->where('is_active', true)->whereHas('products', fn ($q) => $q->where('status', 'published'))
+            ->distinct()->pluck('collection')->all();
+
+        return array_intersect_key(self::COLLECTIONS, array_flip($inUse));
+    }
+
     protected $fillable = ['name', 'slug', 'collection', 'description', 'image', 'is_demo_image', 'sort_order', 'is_active', 'meta_title', 'meta_description'];
 
     protected function casts(): array

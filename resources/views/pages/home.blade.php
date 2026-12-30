@@ -3,6 +3,7 @@
 @section('meta_description', setting('meta_description'))
 
 @php
+    $shopCollections = \App\Models\ProductCategory::collectionsInShop();
     // Section photographs are editable under Admin → Website content.
     $photo = fn (string $key, string $fallback = '') => content($key) ?: $fallback;
     [$titleA, $titleB] = array_pad(explode('.', content('home.hero.title', 'Ancient Wisdom. Modern Wellness.'), 2), 2, '');
@@ -68,7 +69,7 @@
             'primary' => ['Shop all products', route('shop.index'), 'shopping-bag'],
             'secondary' => ['Book an Appointment', route('appointment.create').'#appointment-form'],
             'link' => route('shop.index'),
-            'chips' => [['Ayurvedic Products', route('shop.collection', 'ayurvedic')], ['Hair Care', route('shop.collection', 'hair-care')], ['Skin Care', route('shop.collection', 'skin-care')], ['Hair Wigs & Patches', route('shop.collection', 'wigs-patches')]],
+            'chips' => array_map(fn (string $slug, string $label): array => [$label, route('shop.collection', $slug)], array_keys($shopCollections), $shopCollections),
         ],
     ];
     $heroSlides = array_values(array_filter($heroSlides, fn (array $slide): bool => filled($slide['image'])));

@@ -33,5 +33,6 @@ class DatabaseSeeder extends Seeder
             GrammarFixesSeeder::class,
         ]);
         $this->call(ClientTextOnlySeeder::class, false, ['changedBefore' => now()->addDay()->toDateTimeString()]);
+        $this->call(HideSampleListingsSeeder::class);
     }
 }
