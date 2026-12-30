@@ -42,8 +42,9 @@
     }
 @endphp
 {{--
-    One row: logo, menu, icons, booking button. Fixed over the top of the page with one look everywhere: white logo and text with
-    gold accents. It is see-through over a photo, and dark brown glass on light pages and while scrolling (app.css → "Site header").
+    One row: logo, menu, icons, booking button. Fixed over the top of the page. Over a photo it is see-through with a white
+    logo, white text and gold accents; on light pages and while scrolling it is light, with the burgundy logo and dark text
+    (app.css → "Site header").
 --}}
 <header x-data="{ mobile: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24"
         class="site-header" :class="scrolled && 'is-scrolled'">
