@@ -291,14 +291,14 @@
 
     .site-header {
         --hdr-fg: var(--color-ink); --hdr-muted: var(--color-ink-soft); --hdr-accent: var(--color-burgundy-600);
-        --hdr-hover: rgb(46 36 33 / 0.06); --hdr-line: rgb(234 220 198 / 0.75); --hdr-divider: rgb(46 36 33 / 0.18);
+        --hdr-hover: rgb(46 36 33 / 0.06); --hdr-line: rgb(234 220 198 / 0.75);
         --hdr-cta-bg: var(--color-burgundy-600); --hdr-cta-fg: #fff; --hdr-cta-hover: var(--color-burgundy-700);
         --hdr-badge-bg: var(--color-burgundy-600); --hdr-badge-fg: #fff;
         position: fixed; inset-inline: 0; top: 0; z-index: 40; color: var(--hdr-fg);
     }
     body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) {
         --hdr-fg: #fff; --hdr-muted: rgb(252 244 242 / 0.82); --hdr-accent: var(--color-gold-300);
-        --hdr-hover: rgb(255 255 255 / 0.1); --hdr-line: rgb(255 255 255 / 0.14); --hdr-divider: rgb(255 255 255 / 0.28);
+        --hdr-hover: rgb(255 255 255 / 0.1); --hdr-line: rgb(255 255 255 / 0.14);
         --hdr-cta-bg: var(--color-gold-400); --hdr-cta-fg: var(--color-burgundy-900); --hdr-cta-hover: var(--color-gold-300);
         --hdr-badge-bg: rgb(196 30 36); --hdr-badge-fg: #fff;
     }
@@ -309,7 +309,7 @@
         transition: background-color 350ms var(--ease-soft), box-shadow 350ms var(--ease-soft), backdrop-filter 350ms var(--ease-soft);
     }
     .site-header.is-scrolled .site-header-bg {
-        background-color: rgb(251 247 240 / 0.86); -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+        background-color: rgb(251 247 240 / 0.86); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
         box-shadow: 0 10px 30px -22px rgb(46 36 33 / 0.35);
     }
     /* Over a photo the bar is see-through: a dark shade fades out below it and keeps the white logo, links and icons readable. */
@@ -341,7 +341,7 @@
     }
     /* On small laptops the long menu name shows its first word, so everything stays on one line. */
     @media (min-width: 1280px) and (max-width: 1439px) { .hdr-long-name { @apply sr-only; } }
-    .hdr-nav-link { @apply flex items-center gap-1 px-1.5 py-2 text-[0.8125rem] font-semibold min-[1360px]:text-[0.875rem] min-[1536px]:px-2 min-[1700px]:px-3 min-[1700px]:text-[0.9375rem]; }
+    .hdr-nav-link { @apply flex items-center gap-1 px-1 py-2 text-[0.8125rem] font-semibold min-[1360px]:px-1.5 min-[1360px]:text-[0.875rem] min-[1536px]:px-2 min-[1700px]:px-3 min-[1700px]:text-[0.9375rem]; }
     /* Logo cross-fade: both files share one box, only the matching one is visible. */
     .logo-auto .logo-white { opacity: 0; }
     body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) .logo-auto .logo-white { opacity: 1; }
@@ -351,18 +351,27 @@
     .site-header .nav-link:hover, .site-header .nav-link.is-active { color: var(--hdr-accent); }
     .site-header .hdr-link { transition: color 200ms ease-out; }
     .site-header .hdr-link:hover { color: var(--hdr-fg); }
-    /* Desktop: a fine line runs under the see-through bar, and thin dividers set the icons apart from the menu and the button. */
+    /* Desktop: the menu and the icons each sit in a rounded frosted-glass bar, both at the top of the page and while scrolling:
+       light glass on the light bar, dark glass over a photo. */
+    .site-header {
+        --hdr-pill-bg: rgb(255 255 255 / 0.5); --hdr-pill-line: rgb(214 192 158 / 0.6);
+        --hdr-pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), 0 8px 22px -14px rgb(60 20 15 / 0.35);
+    }
+    body:has(main > .hero-photo:first-child) .site-header:not(.is-scrolled) {
+        --hdr-pill-bg: rgb(12 4 3 / 0.38); --hdr-pill-line: rgb(255 255 255 / 0.16);
+        --hdr-pill-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 8px 24px -12px rgb(0 0 0 / 0.5);
+    }
     @media (min-width: 1280px) {
-        .hdr-row { position: relative; }
-        .site-header:not(.is-scrolled) .hdr-row::after {
-            content: ''; @apply absolute bottom-0 h-px; inset-inline: clamp(1.25rem, 3.5vw, 3rem); background-color: var(--hdr-line);
+        .hdr-pill {
+            @apply rounded-full p-1;
+            border: 1px solid var(--hdr-pill-line); background-color: var(--hdr-pill-bg); box-shadow: var(--hdr-pill-shadow);
+            -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
+            transition: background-color 350ms var(--ease-soft), border-color 350ms var(--ease-soft);
         }
-        .hdr-menu { @apply flex items-center justify-center whitespace-nowrap; }
-        .hdr-actions::before, .hdr-actions::after { content: ''; @apply mx-2 h-7 w-px shrink-0; background-color: var(--hdr-divider); }
-        .site-header .hdr-nav-link::after { @apply bottom-0 h-0.5 rounded-full; background-color: var(--hdr-accent); }
+        .hdr-menu { @apply mx-auto flex w-fit items-center justify-center px-1.5 whitespace-nowrap min-[1536px]:px-3; }
+        .site-header .hdr-nav-link::after { @apply bottom-0.5 h-0.5 rounded-full; background-color: var(--hdr-accent); }
         .site-header .hdr-icon { @apply p-2; }
     }
-    @media (min-width: 1280px) and (max-width: 1535px) { .hdr-actions::before { display: none; } }
 
     /* Menu dropdowns match the bar: a solid cream panel on the light bar, near-solid dark brown over a photo. */
     .site-header {

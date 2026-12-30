@@ -43,8 +43,8 @@
 @endphp
 {{--
     One row: logo, menu, icons, booking button. Fixed over the top of the page. Over a photo it is see-through with a white
-    logo, white text and gold accents; on light pages and while scrolling it is light, with the burgundy logo and dark text
-    (app.css → "Site header").
+    logo, white text and gold accents; on light pages and while scrolling it is light, with the burgundy logo and dark text.
+    The menu and the icons each sit in a frosted-glass bar (app.css → "Site header").
 --}}
 <header x-data="{ mobile: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24"
         class="site-header" :class="scrolled && 'is-scrolled'">
@@ -57,7 +57,7 @@
             </a>
 
             <nav class="hidden min-w-0 flex-1 xl:block" aria-label="Main navigation">
-                <ul class="hdr-menu">
+                <ul class="hdr-menu hdr-pill">
                     @foreach ($nav as [$label, $url, $children])
                         @php $active = $loop->index === $activeIndex; @endphp
                         <li class="relative" @if ($children) x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false" @keydown.escape="open = false" @endif>
@@ -82,7 +82,7 @@
             </nav>
 
             <div class="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
-                <div class="hdr-actions flex items-center gap-1 sm:gap-1.5 xl:gap-0">
+                <div class="hdr-pill flex items-center gap-1 sm:gap-1.5 xl:gap-0">
                 <a href="{{ route('shop.index') }}?focus=search" class="hdr-icon hidden sm:inline-flex" aria-label="Search products"><i data-lucide="search" class="h-5 w-5"></i></a>
                 @auth
                     <a href="{{ route('account.wishlist') }}" class="hdr-icon hidden sm:inline-flex xl:max-[1439px]:hidden" aria-label="Wishlist"><i data-lucide="heart" class="h-5 w-5"></i></a>
