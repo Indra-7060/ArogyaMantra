@@ -44,7 +44,7 @@
 {{--
     One row: logo, menu, icons, booking button. Fixed over the top of the page. Over a photo it is see-through with a white
     logo, white text and gold accents; on light pages and while scrolling it is light, with the burgundy logo and dark text.
-    The menu and the icons each sit in a frosted-glass bar (app.css → "Site header").
+    The menu and the icons (with the menu button on phones) each sit in a frosted-glass bar (app.css → "Site header").
 --}}
 <header x-data="{ mobile: false, scrolled: false }" x-init="scrolled = window.scrollY > 24" @scroll.window.passive="scrolled = window.scrollY > 24"
         class="site-header" :class="scrolled && 'is-scrolled'">
@@ -82,7 +82,7 @@
             </nav>
 
             <div class="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
-                <div class="hdr-pill flex items-center gap-1 sm:gap-1.5 xl:gap-0">
+                <div class="hdr-pill flex items-center gap-0.5 xl:gap-0">
                 <a href="{{ route('shop.index') }}?focus=search" class="hdr-icon hidden sm:inline-flex" aria-label="Search products"><i data-lucide="search" class="h-5 w-5"></i></a>
                 @auth
                     <a href="{{ route('account.wishlist') }}" class="hdr-icon hidden sm:inline-flex xl:max-[1439px]:hidden" aria-label="Wishlist"><i data-lucide="heart" class="h-5 w-5"></i></a>
@@ -97,9 +97,9 @@
                     <span x-cloak x-text="$store.cart.count" :class="$store.cart.pulse && 'animate-pop'"
                           class="hdr-badge absolute top-0 right-0 flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full px-1 text-[0.6875rem] leading-none font-bold"></span>
                 </button>
+                <button type="button" class="hdr-icon xl:hidden" @click="mobile = true" aria-label="Open menu"><i data-lucide="menu" class="h-6 w-6"></i></button>
                 </div>
                 <a href="{{ route('appointment.create').'#appointment-form' }}" class="hdr-cta btn btn-sm ml-1 hidden lg:inline-flex xl:ml-0 xl:px-4! xl:text-[0.875rem]!"><i data-lucide="calendar" class="h-4 w-4 xl:max-[1439px]:hidden"></i> Book Appointment <i data-lucide="arrow-right" class="hidden h-4 w-4 min-[1536px]:block"></i></a>
-                <button type="button" class="hdr-icon xl:hidden" @click="mobile = true" aria-label="Open menu"><i data-lucide="menu" class="h-6 w-6"></i></button>
             </div>
         </div>
     </div>
