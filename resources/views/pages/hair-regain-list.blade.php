@@ -19,7 +19,7 @@
         </div>
         @if ($services->isNotEmpty())
             <div class="mb-8 flex items-end justify-between gap-4" data-reveal>
-                <div><p class="eyebrow mb-2">{{ $page === 'hair-loss-treatments' ? 'Concerns we help with' : 'Our service' }}</p><h2 class="heading-md">{{ $page === 'hair-loss-treatments' ? 'Every concern is assessed first' : $title.' at Hair Regain' }}</h2></div>
+                <div><p class="eyebrow mb-2">{{ $page === 'hair-loss-treatments' ? 'Concerns' : 'Our service' }}</p><h2 class="heading-md">{{ $page === 'hair-loss-treatments' ? 'Hair concerns we help with' : $title.' at Hair Regain' }}</h2></div>
             </div>
             <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>@foreach ($services as $s)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$s" /></div>@endforeach</div>
         @endif
@@ -33,7 +33,7 @@
     </div>
 </section>
 <x-page-guide :prefix="'hair_regain.'.(['hair-loss-treatments' => 'hair_loss', 'hair-patches' => 'patches', 'hair-bonding' => 'bonding', 'hair-extensions' => 'extensions'][$page] ?? 'wigs').'.guide'" />
-<x-visit-steps :prefix="$page === 'hair-loss-treatments' ? 'skinergy' : 'hair_regain'" background="" />
+<x-visit-steps prefix="hair_regain" background="" />
 <section id="wig-enquiry" class="section scroll-mt-28 bg-texture">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal><p class="eyebrow mb-4">Consultation</p><h2 class="heading-lg">Talk to our hair experts</h2><p class="mt-4 text-ink-soft">Tell us what you're looking for and we'll call you back.</p><x-consultation-info :steps="false" class="mt-8" /></div>

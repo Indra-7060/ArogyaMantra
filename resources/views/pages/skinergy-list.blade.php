@@ -21,14 +21,14 @@
             @endforeach
         </div>
         @if ($page === 'facilities')
-            <p class="mb-8 max-w-3xl text-ink-soft" data-reveal>These are the procedures offered at Skinergy. Whether a procedure suits you is decided only after a consultation and a skin or hair assessment.</p>
+            <p class="mb-8 max-w-3xl text-ink-soft" data-reveal>These are the facilities available at Skinergy. A detailed history, skin analysis and diagnosis are done first. The treatment is then planned and explained to you.</p>
         @endif
         <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
             @foreach ($services as $service)<div class="grid w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><x-service-card :service="$service" /></div>@endforeach
         </div>
     </div>
 </section>
-<x-visit-steps prefix="skinergy" eyebrow="Our process" title="How Skinergy treatment works" subtitle="Every treatment starts with understanding your skin or hair — never with a procedure." />
+<x-visit-steps prefix="skinergy" eyebrow="Our process" title="How Skinergy treatment works" />
 
 <x-page-guide :prefix="'skinergy.'.str_replace('-', '_', $page).'.guide'" background="" />
 

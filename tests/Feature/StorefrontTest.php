@@ -12,14 +12,11 @@ use App\Models\Service;
 use App\Models\Setting;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
-use Database\Seeders\PageGuidesSeeder;
-use Database\Seeders\ProgramDetailsSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
-use Database\Seeders\TreatmentFaqsSeeder;
-use Database\Seeders\TreatmentPageDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Constraints\SeeInOrder;
 use Tests\TestCase;
@@ -140,17 +137,18 @@ class StorefrontTest extends TestCase
         }
     }
 
-    public function test_treatment_page_details_are_editable_and_seeding_keeps_staff_edits(): void
+    public function test_treatment_page_sections_appear_only_when_staff_fill_them_in(): void
     {
-        $this->seed(TreatmentPageDetailsSeeder::class);
-        ContentBlock::where('key', 'panchakarma.stage.1.title')->update(['value' => 'Edited stage title']);
-        $this->seed(TreatmentPageDetailsSeeder::class);
+        $this->get(route('treatments.panchakarma'))->assertOk()->assertDontSee('What is Panchakarma?')->assertSee('Virechan');
+        $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')->assertDontSee('How treatment begins');
+        $this->get(route('treatments.yoga'))->assertOk()->assertDontSee('What a yoga therapy session includes')->assertDontSee('What is yoga therapy?');
+
+        foreach (['panchakarma.meaning' => 'Text from the doctor', 'panchakarma.stage.1.title' => 'Stage from the doctor'] as $key => $value) {
+            ContentBlock::create(['key' => $key, 'group' => 'treatments', 'label' => $key, 'type' => 'textarea', 'value' => $value]);
+        }
 
         $this->get(route('treatments.panchakarma'))->assertOk()
-            ->assertSee('What is Panchakarma?')
-            ->assertSee('Edited stage title');
-        $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')->assertSee('How treatment begins');
-        $this->get(route('treatments.yoga'))->assertOk()->assertSee('What a yoga therapy session includes');
+            ->assertSeeInOrder(['What is Panchakarma?', 'Text from the doctor', 'Stage from the doctor']);
     }
 
     public function test_panchabhoutik_chikitsa_has_its_own_address_and_the_old_one_redirects(): void
@@ -196,16 +194,19 @@ class StorefrontTest extends TestCase
         }
     }
 
-    public function test_program_details_are_shown_and_staff_edits_survive_reseeding(): void
+    public function test_program_pages_list_the_clients_points_and_show_extra_details_only_when_filled_in(): void
     {
-        ContentBlock::where('key', 'program.weight-loss.step.1.title')->firstOrFail()->update(['value' => 'Edited first step']);
-        ContentBlock::where('key', 'program.weight-loss.item.1.points')->firstOrFail()->update(['value' => "Edited point one\n\nEdited point two"]);
-        $this->seed(ProgramDetailsSeeder::class);
+        $this->get(route('programs.show', 'weight-loss'))->assertOk()
+            ->assertSeeInOrder(['Gut resetting', 'Dietary management', 'Plan for exercise', 'Body cleansing', 'Detoxification of the mind', 'Stress management'])
+            ->assertDontSee('How the program works')->assertDontSee('Who this program is for')->assertDontSee('Please note:');
+
+        foreach (['step.1.title' => 'First step', 'item.1.points' => "Point one\n\nPoint two", 'suits' => 'Adults'] as $field => $value) {
+            ContentBlock::create(['key' => "program.weight-loss.{$field}", 'group' => 'programs', 'label' => $field, 'type' => 'textarea', 'value' => $value]);
+        }
 
         $this->get(route('programs.show', 'weight-loss'))->assertOk()
-            ->assertSeeInOrder(['Edited point one', 'Edited point two', 'Edited first step', 'Who this program is for', 'Please note:', 'How much weight will I lose?'])
-            ->assertDontSee('What is menopause called in Ayurveda?');
-        $this->assertSame(1, Faq::where('question', 'How much weight will I lose?')->count());
+            ->assertSeeInOrder(['Point one', 'Point two', 'How the program works', 'First step', 'Who this program is for', 'Adults'])
+            ->assertDontSee('Please note:');
     }
 
     public function test_both_clinic_phone_numbers_are_shown_and_an_empty_second_number_is_skipped(): void
@@ -226,47 +227,39 @@ class StorefrontTest extends TestCase
         $this->get(route('about.doctor'))->assertOk()->assertDontSee('to be provided')->assertSee('She has received various awards.');
     }
 
-    public function test_skinergy_pages_show_treatment_steps_and_added_faqs_without_duplicates(): void
+    public function test_skinergy_pages_show_the_clinics_own_treatment_steps(): void
     {
         $this->seed(SkinergyHairRegainDetailsSeeder::class);
-        $this->seed(SkinergyHairRegainDetailsSeeder::class);
 
-        $this->assertSame(1, Faq::where('question', 'How many sessions will I need?')->count());
+        $this->assertSame(1, Faq::where('question', 'How do I book a Skinergy appointment?')->count());
         $this->get(route('skinergy.page', 'hair-treatments'))->assertOk()
-            ->assertSee('How Skinergy treatment works')
-            ->assertSee('Precise diagnosis');
-    }
-
-    public function test_every_treatment_page_has_its_own_questions_and_visit_steps(): void
-    {
-        foreach (Service::where('is_published', true)->get() as $service) {
-            $this->assertGreaterThanOrEqual(3, Faq::for($service->faqSection())->count(), "Questions missing for {$service->slug}");
-        }
-
-        $this->get(route('services.show', 'basti'))->assertOk()
-            ->assertSeeInOrder(['What to expect, step by step', 'Rest &amp; follow-up', 'Is Basti the same as an enema?'], false)
-            ->assertDontSee('Is Vaman safe?');
-        $this->get(route('services.show', 'hair-bonding'))->assertOk()->assertSee('Trial &amp; fitting', false);
+            ->assertSeeInOrder(['How Skinergy treatment works', 'Detailed history', 'Skin analysis', 'Precise diagnosis', 'Treatment plan']);
         $this->get(route('services.show', 'prp'))->assertOk()->assertSee('Precise diagnosis');
+        $this->get(route('services.show', 'hair-bonding'))->assertOk()->assertSeeInOrder(['Counselling', 'Trial', 'Treatment with advanced technology']);
     }
 
-    public function test_page_guides_and_questions_keep_staff_edits_when_seeded_again(): void
+    public function test_client_text_clean_up_removes_researched_content_and_keeps_client_text_and_later_staff_edits(): void
     {
-        ContentBlock::where('key', 'hair_regain.bonding.guide.1.points')->firstOrFail()->update(['value' => "Edited reason\n\nSecond reason"]);
-        ContentBlock::where('key', 'panchakarma.stage.2.text')->firstOrFail()->update(['value' => 'Edited stage text']);
-        $faq = Faq::where('question', 'Which is better, bonding or clipping?')->firstOrFail();
-        $faq->update(['answer' => 'Edited answer']);
+        $before = now()->parse(ClientTextOnlySeeder::CUTOFF)->subDay();
+        $after = now()->parse(ClientTextOnlySeeder::CUTOFF)->addDay();
 
-        $this->seed(PageGuidesSeeder::class);
-        $this->seed(TreatmentFaqsSeeder::class);
+        $this->travelTo($before);
+        Service::where('slug', 'prp')->firstOrFail()->update(['description' => 'Researched text', 'helpful_for' => 'Researched point']);
+        ContentBlock::create(['key' => 'yoga.guide.heading', 'group' => 'treatments', 'label' => 'Guide', 'type' => 'text', 'value' => 'Researched heading']);
+        $researched = Faq::create(['section' => Service::where('slug', 'prp')->firstOrFail()->faqSection(), 'question' => 'Researched question?', 'answer' => 'Researched answer']);
 
-        $this->assertSame('Edited stage text', ContentBlock::where('key', 'panchakarma.stage.2.text')->value('value'));
-        $this->assertSame(1, Faq::where('question', $faq->question)->count());
-        $this->get(route('hair-regain.page', 'hair-bonding'))->assertOk()
-            ->assertSeeInOrder(['Edited reason', 'Second reason', 'Counselling', 'Edited answer'])
-            ->assertDontSee('What are the types of wigs?');
-        $this->get(route('hair-regain.page', 'hair-wigs'))->assertOk()->assertSee('What are the types of wigs?');
-        $this->get(route('treatments.yoga'))->assertOk()->assertSee('What is yoga therapy?');
+        $this->travelTo($after);
+        Service::where('slug', 'gfc')->firstOrFail()->update(['description' => 'Written by the doctor']);
+        $added = Faq::create(['section' => Service::where('slug', 'gfc')->firstOrFail()->faqSection(), 'question' => 'Question from the doctor?', 'answer' => 'Answer from the doctor']);
+
+        $this->seed(ClientTextOnlySeeder::class);
+
+        $this->get(route('services.show', 'prp'))->assertOk()->assertDontSee('Researched')->assertSee('Skinergy Clinic');
+        $this->get(route('treatments.yoga'))->assertOk()->assertDontSee('Researched heading');
+        $this->assertFalse($researched->fresh()->is_published);
+        $this->assertTrue($added->fresh()->is_published);
+        $this->get(route('services.show', 'gfc'))->assertOk()->assertSee('Written by the doctor')->assertSee('Answer from the doctor');
+        $this->get(route('hair-regain.index'))->assertOk()->assertSee('How long does a wig last?');
     }
 
     public function test_hero_slides_and_clinic_photos_follow_admin_website_content(): void
@@ -286,21 +279,19 @@ class StorefrontTest extends TestCase
             ->assertSee('clinic-entrance.webp')->assertSee('clinic-hair-regain-station.webp')->assertDontSee('images/demo/', false);
     }
 
-    public function test_treatment_pages_show_detailed_sections_with_quick_links(): void
+    public function test_treatment_pages_show_client_text_and_quick_links_only_for_long_descriptions(): void
     {
-        $html = $this->get(route('services.show', 'vaman'))->assertOk()
-            // The client's own opening text is kept, followed by the researched sections.
-            ->assertSeeInOrder(['Vaman is a cleansing process.', 'What is Vaman?', 'How it is done', 'Precautions'])
-            ->assertSee('On this page')
-            ->getContent();
+        $this->get(route('services.show', 'vaman'))->assertOk()
+            ->assertSeeInOrder(['Vaman is a cleansing process', 'Helpful in', 'Asthma'])->assertDontSee('On this page');
+        $this->get(route('services.show', 'hifu'))->assertOk()->assertDontSee('Helpful in');
 
-        $this->assertStringContainsString('href="#how-it-is-done"', $html);
-        $this->assertStringContainsString('<h3 id="how-it-is-done">', $html);
+        Service::where('slug', 'vaman')->firstOrFail()->update(['description' => "Intro\n\n## What it is\nText\n\n## How it is done\nText\n\n## Aftercare\nText"]);
 
-        // Every treatment page renders, and every treatment now has "Helpful in" points.
+        $this->get(route('services.show', 'vaman'))->assertOk()->assertSee('On this page')
+            ->assertSee('href="#how-it-is-done"', false)->assertSee('<h3 id="how-it-is-done">', false);
+
         foreach (Service::where('is_published', true)->get() as $service) {
-            $this->get(route('services.show', $service))->assertOk()->assertSee('On this page');
-            $this->assertNotEmpty($service->helpful_for, $service->slug);
+            $this->get(route('services.show', $service))->assertOk();
         }
     }
 
@@ -321,6 +312,30 @@ class StorefrontTest extends TestCase
         foreach (['skin-treatments', 'hair-treatments', 'facilities'] as $page) {
             $this->get('/skinergy/'.$page)->assertOk();
         }
+    }
+
+    public function test_treatment_and_product_pages_highlight_the_menu_item_they_belong_to(): void
+    {
+        $expected = [
+            'panchabhoutik' => 'Panchabhoutik Chikitsa', 'panchakarma' => 'Panchakarma', 'yoga' => 'Treatments',
+            'skin' => 'Skinergy', 'skin-hair' => 'Skinergy', 'facility' => 'Skinergy',
+            'hair-regain-concern' => 'Hair Regain', 'hair-regain-service' => 'Hair Regain', 'hair-regain-product' => 'Hair Regain',
+        ];
+        foreach (Service::where('is_published', true)->get() as $service) {
+            $this->assertSame([$expected[$service->section]], $this->highlightedMenuItems(route('services.show', $service)), $service->slug);
+        }
+
+        $this->assertSame(['Shop'], $this->highlightedMenuItems(route('shop.product', Product::published()->firstOrFail())));
+        $this->assertSame(['Home'], $this->highlightedMenuItems(route('home')));
+        $this->assertSame([], $this->highlightedMenuItems(route('login')));
+    }
+
+    /** @return list<string> */
+    private function highlightedMenuItems(string $url): array
+    {
+        preg_match_all('/<a [^>]*class="nav-link hdr-nav-link is-active"[^>]*>(.*?)<\/a>/s', $this->get($url)->assertOk()->getContent(), $links);
+
+        return array_map(fn (string $link): string => trim(strip_tags($link)), $links[1]);
     }
 
     public function test_logo_variants_follow_the_background(): void
@@ -541,29 +556,5 @@ class StorefrontTest extends TestCase
 
         $this->assertSame('It keeps the health of the body. Hence, treating Agni comes first.', $oldWording->fresh()->value);
         $this->assertSame('Text written by the clinic staff.', $staffWording->fresh()->value);
-    }
-
-    public function test_treatment_and_product_pages_highlight_the_menu_item_they_belong_to(): void
-    {
-        $expected = [
-            'panchabhoutik' => 'Panchabhoutik Chikitsa', 'panchakarma' => 'Panchakarma', 'yoga' => 'Treatments',
-            'skin' => 'Skinergy', 'skin-hair' => 'Skinergy', 'facility' => 'Skinergy',
-            'hair-regain-concern' => 'Hair Regain', 'hair-regain-service' => 'Hair Regain', 'hair-regain-product' => 'Hair Regain',
-        ];
-        foreach (Service::where('is_published', true)->get() as $service) {
-            $this->assertSame([$expected[$service->section]], $this->highlightedMenuItems(route('services.show', $service)), $service->slug);
-        }
-
-        $this->assertSame(['Shop'], $this->highlightedMenuItems(route('shop.product', Product::published()->firstOrFail())));
-        $this->assertSame(['Home'], $this->highlightedMenuItems(route('home')));
-        $this->assertSame([], $this->highlightedMenuItems(route('login')));
-    }
-
-    /** @return list<string> */
-    private function highlightedMenuItems(string $url): array
-    {
-        preg_match_all('/<a [^>]*class="nav-link hdr-nav-link is-active"[^>]*>(.*?)<\/a>/s', $this->get($url)->assertOk()->getContent(), $links);
-
-        return array_map(fn (string $link): string => trim(strip_tags($link)), $links[1]);
     }
 }

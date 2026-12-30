@@ -18,17 +18,13 @@ class DatabaseSeeder extends Seeder
             ContentBlockSeeder::class,
             CatalogSeeder::class,
             ServiceSeeder::class,
-            TreatmentContentSeeder::class,
             ProductServiceSeeder::class,
             EditableSlidesAndPhotosSeeder::class,
             ClinicGalleryPhotosSeeder::class,
             TreatmentPageDetailsSeeder::class,
             SkinergyHairRegainDetailsSeeder::class,
             ProgramsAndSecondPhoneSeeder::class,
-            ProgramDetailsSeeder::class,
             FaqSeeder::class,
-            TreatmentFaqsSeeder::class,
-            PageGuidesSeeder::class,
             BlogSeeder::class,
             MiscContentSeeder::class,
             DemoImageSeeder::class, // temporary stock photos — see DUMMY_IMAGE_INVENTORY.md
@@ -36,5 +32,6 @@ class DatabaseSeeder extends Seeder
             DistinctPagePhotosSeeder::class,
             GrammarFixesSeeder::class,
         ]);
+        $this->call(ClientTextOnlySeeder::class, false, ['changedBefore' => now()->addDay()->toDateTimeString()]);
     }
 }

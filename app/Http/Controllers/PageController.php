@@ -147,8 +147,8 @@ class PageController extends Controller
     public function skinergyPage(string $page)
     {
         [$title, $section, $intro] = match ($page) {
-            'skin-treatments' => ['Skin Treatments', 'skin', 'Care for pimples, pigmentation, scars, skin ageing and more — planned after a detailed history and skin analysis.'],
-            'hair-treatments' => ['Hair Treatments', 'skin-hair', 'Assessment and treatment for hair fall, greying, alopecia areata and baldness.'],
+            'skin-treatments' => ['Skin Treatments', 'skin', 'Skin rejuvenation, skin brightening, acne, scars, skin ageing, and mole, skin tag and wart removal.'],
+            'hair-treatments' => ['Hair Treatments', 'skin-hair', 'Treatment for hair fall, greying, alopecia areata and baldness.'],
             'facilities' => ['Advanced Facilities', 'facility', 'Classical Ayurvedic procedures alongside modern skin and hair care equipment.'],
         };
 
@@ -178,8 +178,8 @@ class PageController extends Controller
             'hair-loss-treatments' => ['Hair Loss Treatments', 'Hair Regain Clinic deals with hair loss, balding in men and women, alopecia areata and dandruff.', [], ['hair-regain-concern'], null],
             'hair-wigs' => ['Hair Wigs', "Men's and women's wigs — natural or synthetic hair, including wigs for chemotherapy and alopecia.", ['mens-hair-wigs', 'womens-hair-wigs', 'chemotherapy-wigs', 'alopecia-wigs'], ['hair-regain-service'], ['wigs-for-cancer-patients']],
             'hair-patches' => ['Hair Patches', 'Non-surgical hair patches and toppers for men and women.', ['mens-hair-patches', 'womens-hair-patches', 'hair-toppers'], ['hair-regain-service'], ['patches-toppers-for-women']],
-            'hair-bonding' => ['Hair Bonding & Clipping', 'Non-surgical methods of attaching a hair system — bonding and clipping.', [], ['hair-regain-service'], ['hair-bonding', 'hair-clipping']],
-            'hair-extensions' => ['Hair Extensions', 'Extensions for added length and volume.', ['hair-extensions'], ['hair-regain-service'], ['hair-extensions']],
+            'hair-bonding' => ['Hair Bonding & Clipping', 'Hair bonding and hair clipping services at Hair Regain Clinic.', [], ['hair-regain-service'], ['hair-bonding', 'hair-clipping']],
+            'hair-extensions' => ['Hair Extensions', 'Hair extensions at Hair Regain Clinic.', ['hair-extensions'], ['hair-regain-service'], ['hair-extensions']],
         ];
         [$title, $intro, $categories, $sections, $onlySlugs] = $pages[$page];
 

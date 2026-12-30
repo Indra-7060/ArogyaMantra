@@ -19,7 +19,7 @@
         <h3 class="font-serif text-2xl leading-snug">
             @if ($link)<a href="{{ route('services.show', $service) }}" class="after:absolute after:inset-0 hover:text-burgundy-700">{{ $service->name }}</a>@else{{ $service->name }}@endif
         </h3>
-        <p class="mt-2 text-base text-ink-soft">{{ $service->short_description }}</p>
+        @if ($service->short_description)<p class="mt-2 text-base text-ink-soft">{{ $service->short_description }}</p>@endif
         @if ($service->helpful_for && ! $link)
             <ul class="mt-4 flex flex-wrap gap-2">
                 @foreach (preg_split('/\R/', $service->helpful_for) as $h)

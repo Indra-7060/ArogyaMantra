@@ -58,7 +58,7 @@
             @endif
             <div class="card bg-cream p-6 lg:p-7">
                 <h2 class="font-serif text-2xl">Consultation</h2>
-                <p class="mt-2 text-ink-soft">A detailed history and assessment are done before any treatment is planned. Our team will call you to confirm your appointment.</p>
+                <p class="mt-2 text-ink-soft">Send us your request. Our team will call you to confirm your appointment.</p>
                 <a href="{{ route('appointment.create', ['department' => $dept, 'treatment' => $service->name]) }}" class="btn-primary mt-5 w-full">Request an appointment</a>
             </div>
         </aside>
@@ -67,7 +67,7 @@
 
 <x-visit-steps :prefix="$service->visitStepsPrefix()" />
 
-<x-treatment-products :products="$products" eyebrow="From our shop" :title="'Products for '.$service->name" background="bg-texture" subtitle="Products from our shop that go with this treatment. The doctor will advise what suits you." />
+<x-treatment-products :products="$products" eyebrow="From our shop" :title="'Products for '.$service->name" background="bg-texture" subtitle="Products from our shop that go with this treatment." />
 
 <x-faq-list :faqs="$faqs" :title="'Questions about '.$service->name" />
 

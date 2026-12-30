@@ -29,10 +29,9 @@ class ProgramsAndSecondPhoneSeeder extends Seeder
                 ['intro', 'introduction', 'textarea', $program['intro']],
                 ['image', 'photo', 'image', $program['image']],
             ];
-            foreach ($program['items'] as $i => [$title, $text]) {
+            foreach ($program['items'] as $i => [$title]) {
                 $n = $i + 1;
                 $fields[] = ["item.{$n}.title", "part {$n} title", 'text', $title];
-                $fields[] = ["item.{$n}.text", "part {$n} text", 'textarea', $text];
             }
 
             foreach ($fields as [$field, $label, $type, $value]) {

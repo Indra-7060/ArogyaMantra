@@ -5,17 +5,17 @@
 @php
     // Solution card photographs are editable under Admin → Website content → Hair Regain.
     $solutions = [
-        ['natural_wigs', 'Natural hair wigs', 'Wigs made from natural hair, in a range of textures and colours.', 'hair-wigs'],
-        ['synthetic_wigs', 'Synthetic hair wigs', 'Lightweight wigs made from synthetic hair on a cotton or synthetic base.', 'hair-wigs'],
-        ['mens_patches', "Men's hair patches", 'Non-surgical hair patches for thinning or balding areas.', 'hair-patches'],
-        ['womens_toppers', "Women's hair toppers", 'Toppers that add volume where hair has thinned.', 'hair-patches'],
-        ['extensions', 'Hair extensions', 'Extensions that add length and volume to your own hair.', 'hair-extensions'],
-        ['replacement', 'Hair replacement systems', 'Non-surgical hair systems, fitted and styled to suit you.', 'hair-patches'],
-        ['bonding', 'Hair bonding', 'A hair system fixed in place by bonding, for everyday wear.', 'hair-bonding'],
-        ['clipping', 'Hair clipping systems', 'Clip-on hair systems that you can put on and take off yourself.', 'hair-bonding'],
-        ['restoration', 'Hair restoration services', 'Assessment of hair and scalp, with treatment for hair loss.', 'hair-loss-treatments'],
-        ['cancer_wigs', 'Wigs for cancer patients', 'Comfortable wigs for hair loss during or after chemotherapy.', 'hair-wigs'],
-        ['alopecia', 'Alopecia solutions', 'Wigs and patches for alopecia areata and patchy hair loss.', 'hair-wigs'],
+        ['natural_wigs', 'Natural hair wigs', 'Wigs made of natural hair, in varying textures and colours.', 'hair-wigs'],
+        ['synthetic_wigs', 'Synthetic hair wigs', 'Wigs made of synthetic hair, in varying textures and colours.', 'hair-wigs'],
+        ['mens_patches', "Men's hair patches", null, 'hair-patches'],
+        ['womens_toppers', "Women's hair toppers", null, 'hair-patches'],
+        ['extensions', 'Hair extensions', null, 'hair-extensions'],
+        ['replacement', 'Hair replacement systems', null, 'hair-patches'],
+        ['bonding', 'Hair bonding', null, 'hair-bonding'],
+        ['clipping', 'Hair clipping systems', null, 'hair-bonding'],
+        ['restoration', 'Hair restoration services', null, 'hair-loss-treatments'],
+        ['cancer_wigs', 'Wigs for cancer patients', null, 'hair-wigs'],
+        ['alopecia', 'Alopecia solutions', null, 'hair-wigs'],
     ];
 @endphp
 
@@ -51,7 +51,7 @@
 {{-- Solutions — image cards --}}
 <section id="solutions" class="section scroll-mt-28">
     <div class="container-site">
-        <x-section-heading eyebrow="Our Solutions" title="Wigs, patches and hair systems" subtitle="Wigs are made of natural or synthetic hair on a cotton or synthetic base, in a range of textures and colours. Every option starts with counselling and a trial." />
+        <x-section-heading eyebrow="Our Solutions" title="Wigs, patches and hair systems" subtitle="Wigs are made of natural or synthetic hair on a cotton or synthetic base, in a range of textures and colours." />
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
             @foreach ($solutions as $i => [$key, $title, $desc, $page])
                 @php $img = content("hair_regain.solution.$key"); @endphp
@@ -62,7 +62,7 @@
                         <div class="image-card-media bg-gradient-to-br from-burgundy-700 to-burgundy-900"></div>
                     @endif
                     <h3 class="font-serif text-[1.65rem] leading-tight">{{ $title }}</h3>
-                    <div class="image-card-more"><p class="overflow-hidden pt-2 text-base text-burgundy-50/85">{{ $desc }}</p></div>
+                    @if ($desc)<div class="image-card-more"><p class="overflow-hidden pt-2 text-base text-burgundy-50/85">{{ $desc }}</p></div>@endif
                     <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-gold-300">Learn more <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
                 </a>
             @endforeach
@@ -70,7 +70,7 @@
                 <span class="rounded-2xl bg-burgundy-600 p-3.5 text-white"><i data-lucide="message-circle" class="h-7 w-7"></i></span>
                 <div class="flex-1">
                     <h3 class="font-serif text-[1.65rem] leading-tight">Not sure what suits you?</h3>
-                    <p class="mt-1 text-base text-ink-soft">Our hair experts will examine your hair and scalp and explain the options in a private consultation.</p>
+                    <p class="mt-1 text-base text-ink-soft">Our hair experts will examine your hair, counsel you and suggest the best possible options.</p>
                 </div>
                 <span class="btn-primary btn-sm shrink-0">Send an enquiry <i data-lucide="arrow-right" class="h-4 w-4"></i></span>
             </a>
@@ -85,13 +85,13 @@
         <div class="lg:col-span-4" data-reveal>
             <p class="eyebrow mb-4">Concerns</p>
             <h2 class="heading-lg">Hair concerns we help with</h2>
-            <p class="mt-4 text-ink-soft">Every concern is assessed first. Where hair can be treated, treatment is discussed; where it cannot, we explain non-surgical options.</p>
+            <p class="mt-4 text-ink-soft">Our hair experts examine your hair, counsel you and suggest the best possible options for a natural look.</p>
         </div>
         <div class="grid gap-4 sm:grid-cols-2 lg:col-span-8" data-reveal-stagger>
             @foreach ($concerns as $s)
-                <a href="{{ route('services.show', $s) }}" class="card card-hover group flex items-start gap-4 p-5" data-reveal>
+                <a href="{{ route('services.show', $s) }}" class="card card-hover group flex items-center gap-4 p-5" data-reveal>
                     <span class="rounded-2xl bg-burgundy-50 p-3 text-burgundy-600 transition-colors duration-300 group-hover:bg-burgundy-600 group-hover:text-white"><i data-lucide="{{ $s->icon ?: 'circle-dot' }}" class="h-5 w-5"></i></span>
-                    <span><span class="block font-serif text-xl leading-snug">{{ $s->name }}</span><span class="mt-1 block text-sm text-ink-soft">{{ $s->short_description }}</span></span>
+                    <span><span class="block font-serif text-xl leading-snug">{{ $s->name }}</span>@if ($s->short_description)<span class="mt-1 block text-sm text-ink-soft">{{ $s->short_description }}</span>@endif</span>
                 </a>
             @endforeach
         </div>
@@ -102,7 +102,7 @@
 {{-- Process --}}
 <section class="section">
     <div class="container-site">
-        <x-section-heading eyebrow="How it works" title="From counselling to aftercare" />
+        <x-section-heading eyebrow="How it works" title="Counselling, trial and treatment" />
         <ol class="relative grid gap-6 md:grid-cols-3" data-reveal-stagger>
             <span class="absolute top-10 right-[16%] left-[16%] hidden h-px bg-gradient-to-r from-gold-400/0 via-gold-400 to-gold-400/0 md:block" aria-hidden="true"></span>
             @foreach (['users', 'scissors', 'shield-check'] as $n => $i)
@@ -179,8 +179,8 @@
             <h2 class="heading-lg">Wig enquiry</h2>
             <p class="mt-4 text-ink-soft">To book your consultation, send us your details or call the clinic. Our team will contact you to arrange counselling and a trial.</p>
             <ul class="mt-8 space-y-3 text-ink-soft">
-                <li class="flex items-center gap-3"><i data-lucide="lock" class="h-5 w-5 text-leaf-600"></i> Private, one-to-one counselling</li>
-                <li class="flex items-center gap-3"><i data-lucide="users" class="h-5 w-5 text-leaf-600"></i> For men, women and children</li>
+                <li class="flex items-center gap-3"><i data-lucide="lock" class="h-5 w-5 text-leaf-600"></i> Counselling and trial</li>
+                <li class="flex items-center gap-3"><i data-lucide="users" class="h-5 w-5 text-leaf-600"></i> For men and women</li>
                 <li class="flex items-center gap-3"><i data-lucide="calendar" class="h-5 w-5 text-leaf-600"></i> We call you to arrange a time</li>
             </ul>
             @if (setting('phone'))<a href="tel:{{ preg_replace('/[^\d+]/', '', setting('phone')) }}" class="btn-secondary mt-8"><i data-lucide="phone" class="h-4 w-4"></i> {{ setting('phone') }}</a>@endif

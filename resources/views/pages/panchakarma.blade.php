@@ -34,7 +34,7 @@
 
 <section class="section bg-texture">
     <div class="container-site">
-        <x-section-heading eyebrow="Therapies" title="Panchakarma therapies" subtitle="Each therapy is chosen by the doctor according to your condition." />
+        <x-section-heading eyebrow="Therapies" title="Panchakarma therapies" />
         <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
             @foreach ($therapies as $service)
                 <article id="{{ $service->slug }}" class="card card-hover group relative flex w-full scroll-mt-28 flex-col overflow-hidden sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]" data-reveal>
@@ -48,7 +48,7 @@
                         <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-burgundy-50 text-burgundy-600 transition-colors duration-300 group-hover:bg-burgundy-600 group-hover:text-white"><i data-lucide="{{ $service->icon ?: 'leaf' }}" class="h-6 w-6"></i></span>
                         <h3 class="font-serif text-2xl"><a href="{{ route('services.show', $service) }}" class="after:absolute after:inset-0 hover:text-burgundy-700">{{ $service->name }}</a></h3>
                     </div>
-                    <p class="mt-4 text-ink-soft">{{ $service->short_description }}</p>
+                    @if ($service->short_description)<p class="mt-4 text-ink-soft">{{ $service->short_description }}</p>@endif
                     @if ($service->helpful_for)
                         <p class="mt-5 text-xs font-medium tracking-[0.14em] text-gold-600 uppercase">Helpful in</p>
                         <ul class="mt-2 flex flex-wrap gap-2">
@@ -71,9 +71,9 @@
             </div>
         @endif
         <div class="{{ content('panchakarma.image') ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3 text-center' }}" data-reveal>
-            <p class="eyebrow mb-4">Supervised care</p>
-            <h2 class="heading-lg">Planned by the doctor, for you</h2>
-            <p class="mt-5 text-lg text-ink-soft">Panchakarma procedures are planned and supervised by the doctor. Please book a consultation to find out which therapies are suitable for you.</p>
+            <p class="eyebrow mb-4">Consultation</p>
+            <h2 class="heading-lg">Find out what suits you</h2>
+            <p class="mt-5 text-lg text-ink-soft">Please book a consultation to find out which therapies are suitable for you.</p>
             <a href="{{ route('appointment.create', ['department' => 'panchakarma']) }}" class="btn-primary mt-8"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
         </div>
     </div>
