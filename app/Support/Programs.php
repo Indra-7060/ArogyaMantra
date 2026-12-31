@@ -34,7 +34,7 @@ class Programs
             'badge' => '',
             'subtitle' => 'Physical and emotional support for menopausal women.',
             'intro' => 'Support for menopausal women at the physical and emotional level, with care for beauty, gut health and bone health.',
-            'image' => 'images/demo/ayurveda-womens-wellness.webp',
+            'image' => 'images/demo/program-menopause-support.webp',
             'items' => [
                 // Key 1 is unused since the client dropped the one-month yoga program; the other keys match the saved text.
                 0 => ['Menopause support', 'heart', 'services.show', 'yoga-for-menopause'],
@@ -48,7 +48,7 @@ class Programs
             'badge' => 'Systematic plan',
             'subtitle' => 'A systematic plan for weight loss.',
             'intro' => 'A systematic plan that covers digestion, diet, exercise, body cleansing, the mind and stress.',
-            'image' => 'images/demo/yoga-practice.webp',
+            'image' => 'images/demo/program-weight-loss-diet.webp',
             'items' => [
                 ['Gut resetting', 'flame', 'treatments.panchabhoutik', null],
                 ['Dietary management', 'salad', null, null],

@@ -19,6 +19,7 @@ use Database\Seeders\GrammarFixesSeeder;
 use Database\Seeders\MenopausalSupportChangesSeeder;
 use Database\Seeders\PanchabhoutikFounderSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
+use Database\Seeders\RelevantPhotosSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
 use Database\Seeders\TherapyPhotosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -624,6 +625,21 @@ class StorefrontTest extends TestCase
             $this->seed(TherapyPhotosSeeder::class);
             $this->assertSame('images/uploads/staff-photo.webp', $service->fresh()->image);
         }
+    }
+
+    public function test_treatments_and_programs_show_photos_that_match_their_topic_and_keep_staff_uploads(): void
+    {
+        foreach (RelevantPhotosSeeder::SERVICES as $slug => [, $photo]) {
+            $this->assertSame("images/{$photo}.webp", Service::where('slug', $slug)->sole()->image, $slug);
+        }
+        foreach (RelevantPhotosSeeder::CONTENT as $key => [, $photo]) {
+            $this->assertSame("images/{$photo}.webp", content($key), $key);
+        }
+
+        $service = Service::where('slug', 'skin-rejuvenation')->sole();
+        $service->update(['image' => 'images/uploads/staff-photo.webp']);
+        $this->seed(RelevantPhotosSeeder::class);
+        $this->assertSame('images/uploads/staff-photo.webp', $service->fresh()->image);
     }
 
     public function test_skinergy_page_shows_before_and_after_photos_and_hides_an_incomplete_pair(): void

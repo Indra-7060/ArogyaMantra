@@ -25,6 +25,7 @@ Notes:
 - `hair-mens-hairpiece` (#57) was published on Unsplash by "Lordhair Toupees", also a hair-product company. No brand name or logo is visible in the photo.
 - Rows 38–59 were added on 2026-12-14 so that unrelated services stop sharing one photo, and are assigned in the local database. After that change no two services share a demo photo. `ayurveda-consultation.webp` is no longer assigned; it is kept for reuse.
 - The "Where it is used" column was regenerated from the local database on 2026-12-14. Treatment cards and product cards crop to 16:10 and 4:5; on the Skin Brightening card the bowl of face pack in `skin-ubtan-turmeric` falls outside that crop.
+- On 2026-12-31 several photos moved to a better matching topic; `database/seeders/RelevantPhotosSeeder.php` lists each old and new photo. The client supplied the photos for Skin Rejuvenation, Skin Brightening, Acne Treatment and Mole, Skin Tag & Wart Removal, so they are not listed here.
 - Because some images show identifiable people, do not use them in a way that suggests those people are patients or that they endorse the clinic.
 
 ## Folder layout
@@ -107,6 +108,11 @@ Dimensions are for the processed files (`<slug>.webp` / `<slug>-sm.webp`).
 | 60 | `program-bride-groom.webp` (+ `-sm`) | Hands of an Indian bride and groom with henna and bangles (no faces) | `program.bride-and-bridegroom.image` | Unsplash | https://unsplash.com/photos/hands-with-henna-holding-in-celebration-SUwPo4ErQCc | Love Arya | Unsplash License | 1600x1067 / 640x427 | Yes |
 | 61 | `yoga-pcod.webp` (+ `-sm`) | Young Indian woman meditating outdoors on yellow flowers | Yoga for PCOD service | Unsplash | https://unsplash.com/photos/a-woman-sitting-in-a-yoga-position-on-the-ground-zD5QUPToIhA | Anil Sharma | Unsplash License | 1600x1067 / 640x427 | Yes |
 | 62 | `yoga-menopause.webp` (+ `-sm`) | Mature Indian woman sitting on a yoga mat | Yoga for Menopause service | Unsplash | https://unsplash.com/photos/a-woman-sitting-on-a-mat-in-a-yoga-pose-IFC3fD0ZaoA | Aparna Johri | Unsplash License | 1600x1067 / 640x427 | Yes |
+| 63 | `hair-loss-man-strands.webp` (+ `-sm`) | Man holding loose hair strands in front of his thinning hair | Male pattern baldness service | Unsplash | https://unsplash.com/photos/a-man-is-combing-his-hair-with-his-hands-FGqEuM0wuKk | Towfiqu barbhuiya | Unsplash License | 1600x1000 / 640x400 | Yes |
+| 64 | `hair-baldness-hairline.webp` (+ `-sm`) | Gloved hand at a receding hairline, face not shown | Baldness service | Unsplash | https://unsplash.com/photos/a-close-up-of-a-person-cutting-another-persons-hair-eKfXmZijaTU | Amr Taha™ | Unsplash License | 1600x1000 / 640x400 | Yes |
+| 65 | `hair-greying-man.webp` (+ `-sm`) | Man with greying hair and beard | Hair greying service | Unsplash | https://unsplash.com/photos/man-wearing-glasses-looking-down-at-laptop-9LwA7kToz9g | litoon dev | Unsplash License | 1600x1000 / 640x400 | Yes |
+| 66 | `program-menopause-support.webp` (+ `-sm`) | Mature woman smiling at home | Menopausal Woman Support program | Unsplash | https://unsplash.com/photos/elderly-woman-smiling-in-a-living-room-IihDS3WZGlY | Vitaly Gariev | Unsplash License | 1600x780 / 640x312 | Yes |
+| 67 | `program-weight-loss-diet.webp` (+ `-sm`) | Woman in exercise clothes with a bowl of healthy food | Weight Loss Program | Unsplash | https://unsplash.com/photos/a-woman-is-holding-a-bowl-of-food-VepJDAuitQ4 | Clark Douglas | Unsplash License | 1600x1000 / 640x400 | Yes |
 
 Update 2026-12-28: `RealClinicPhotosSeeder` replaced the stock photos listed in that class with the client's own photos and unpublished the stock gallery items, so the "Where it is used" column above is partly historical.
 
