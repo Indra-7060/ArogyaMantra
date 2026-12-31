@@ -87,11 +87,12 @@
 <section class="section">
     <div class="container-site">
         <x-section-heading eyebrow="Your consultation" title="How treatment begins" />
-        <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
-            @foreach (range(1, 4) as $n)
-                @continue(! content("panchabhoutik.step.{$n}.title"))
-                <li class="card p-7" data-reveal>
-                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-burgundy-600 font-serif text-lg text-white">{{ $n }}</span>
+        @php $steps = array_filter(range(1, 5), fn (int $n): bool => (bool) content("panchabhoutik.step.{$n}.title")); @endphp
+        {{-- Flex-wrap so a short last row is centred; five steps share one row on wide screens. --}}
+        <ol class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
+            @foreach ($steps as $n)
+                <li class="card w-full p-7 sm:w-[calc((100%-1.5rem)/2)] {{ count($steps) === 5 ? 'lg:w-[calc((100%-3rem)/3)] xl:w-[calc((100%-6rem)/5)] xl:p-6' : 'lg:w-[calc((100%-4.5rem)/4)]' }}" data-reveal>
+                    <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-burgundy-600 font-serif text-lg text-white">{{ $loop->iteration }}</span>
                     <h3 class="mt-5 font-serif text-2xl">{{ content("panchabhoutik.step.{$n}.title") }}</h3>
                     <p class="mt-2 text-ink-soft">{{ content("panchabhoutik.step.{$n}.text") }}</p>
                 </li>

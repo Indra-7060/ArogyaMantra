@@ -24,7 +24,7 @@ class ClientTextOnlySeeder extends Seeder
 
     /** Content blocks that held only researched text (SQL LIKE patterns). */
     public const EMPTIED_BLOCKS = [
-        '%.guide.%', 'panchabhoutik.element.%', 'panchabhoutik.step.%', 'panchakarma.meaning', 'panchakarma.stage.%', 'panchakarma.step.%',
+        '%.guide.%', 'panchabhoutik.element.%', 'panchakarma.meaning', 'panchakarma.stage.%', 'panchakarma.step.%',
         'yoga.part.%', 'yoga.step.%', 'program.%.habits', 'program.%.habits_title', 'program.%.note', 'program.%.steps_title', 'program.%.steps_text',
         'program.%.step.%', 'program.%.suits', 'program.%.item.%.text', 'program.%.item.%.points',
     ];

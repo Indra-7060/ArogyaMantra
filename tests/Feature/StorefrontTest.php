@@ -156,7 +156,9 @@ class StorefrontTest extends TestCase
     public function test_treatment_page_sections_appear_only_when_staff_fill_them_in(): void
     {
         $this->get(route('treatments.panchakarma'))->assertOk()->assertDontSee('What is Panchakarma?')->assertSee('Virechan');
-        $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')->assertDontSee('How treatment begins');
+        $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSee('At a glance')
+            ->assertSeeInOrder(['How treatment begins', 'Detailed history', 'Prakriti & Naadi assessment', 'Root-cause treatment plan', 'Follow-up', 'Examination of Agni Sanstha', 'the digestive fire'])
+            ->assertDontSee('the digestive system');
         $this->get(route('treatments.yoga'))->assertOk()->assertDontSee('What a yoga therapy session includes')->assertDontSee('What is yoga therapy?');
 
         foreach (['panchakarma.meaning' => 'Text from the doctor', 'panchakarma.stage.1.title' => 'Stage from the doctor'] as $key => $value) {
