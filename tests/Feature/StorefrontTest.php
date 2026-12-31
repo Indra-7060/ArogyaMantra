@@ -625,4 +625,28 @@ class StorefrontTest extends TestCase
             $this->assertSame('images/uploads/staff-photo.webp', $service->fresh()->image);
         }
     }
+
+    public function test_skinergy_page_shows_before_and_after_photos_and_hides_an_incomplete_pair(): void
+    {
+        $page = route('skinergy.index');
+        $photos = fn (string $view): array => ["skin-care-{$view}-before.webp", "skin-care-{$view}-after.webp"];
+        $this->get($page)->assertOk()->assertSeeInOrder(['Skin Treatments', 'Before and after', ...$photos('side'), ...$photos('front'), 'Hair Treatments']);
+
+        ContentBlock::where('key', 'skinergy.before_after.side.after')->sole()->update(['value' => '']);
+        $this->get($page)->assertSee('Before and after')->assertDontSee('skin-care-side-before.webp')->assertSee('skin-care-front-after.webp');
+
+        ContentBlock::where('key', 'skinergy.before_after.front.before')->sole()->update(['value' => '']);
+        $this->get($page)->assertOk()->assertDontSee('Before and after')->assertDontSee('skin-care-front-after.webp');
+    }
+
+    public function test_weight_loss_page_labels_before_and_after_only_when_both_photos_exist(): void
+    {
+        $page = route('programs.show', 'weight-loss');
+        $this->get($page)->assertOk()->assertSee('Our patient')->assertSee('weight-loss-patient.webp')->assertDontSee('Before and after');
+
+        ContentBlock::where('key', 'program.weight-loss.before_after.full.before')->sole()->update(['value' => 'images/uploads/older-photo.webp']);
+        $this->get($page)->assertSeeInOrder(['Before and after', 'older-photo.webp', 'weight-loss-patient.webp'])->assertDontSee('Our patient');
+
+        $this->get(route('programs.show', 'womens-health'))->assertOk()->assertDontSee('Our patient')->assertDontSee('Before and after');
+    }
 }

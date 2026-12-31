@@ -38,6 +38,7 @@
         </div>
     </div>
 </section>
+@if ($page === 'skin-treatments')<x-before-after prefix="skinergy.before_after" eyebrow="Skin treatment" />@endif
 @endforeach
 
 <section id="facilities" class="section scroll-mt-28">

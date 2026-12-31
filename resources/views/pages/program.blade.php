@@ -63,6 +63,8 @@
 </section>
 @endif
 
+<x-before-after :prefix="'program.'.$program['slug'].'.before_after'" :eyebrow="$program['name']" :views="['full' => 'Full view']" single="Our patient" background="bg-white" />
+
 <section id="program-enquiry" class="section scroll-mt-28 bg-texture">
     <div class="container-site grid gap-10 lg:grid-cols-12">
         <div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" data-reveal>
