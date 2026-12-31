@@ -17,7 +17,7 @@ class SeoController extends Controller
             $urls = collect([
                 route('home'), route('about'), route('about.doctor'), route('treatments.panchabhoutik'), route('treatments.panchakarma'),
                 route('treatments.yoga'), route('skinergy.index'), route('hair-regain.index'), route('shop.index'),
-                route('contact'), route('appointment.create'), route('gallery'),
+                route('contact'), route('appointment.create'), route('gallery'), route('reviews'),
             ])->map(fn ($u) => ['loc' => $u, 'lastmod' => null]);
             foreach (['skin-treatments', 'hair-treatments', 'facilities'] as $p) {
                 $urls->push(['loc' => route('skinergy.page', $p), 'lastmod' => null]);

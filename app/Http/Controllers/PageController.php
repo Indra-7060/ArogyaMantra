@@ -17,7 +17,7 @@ class PageController extends Controller
 {
     public function home()
     {
-        $testimonials = Testimonial::where('is_approved', true)->where('is_sample', false)->orderBy('sort_order')->take(6)->get();
+        $testimonials = Testimonial::published()->take(6)->get();
         // Clearly labelled sample testimonials may be shown for the client demo only while no genuine ones exist.
         $sampleTestimonials = $testimonials->isEmpty() && setting('show_sample_testimonials') === '1'
             ? Testimonial::where('is_sample', true)->orderBy('sort_order')->take(3)->get()
@@ -217,6 +217,11 @@ class PageController extends Controller
         $items = GalleryItem::where('is_published', true)->orderBy('sort_order')->orderBy('is_demo_image')->orderBy('id')->get();
 
         return view('pages.gallery', ['items' => $items, 'categories' => collect(GalleryItem::CATEGORIES)->only($items->pluck('category')->unique())]);
+    }
+
+    public function reviews()
+    {
+        return view('pages.reviews', ['reviews' => Testimonial::published()->get()]);
     }
 
     public function legal(string $page)

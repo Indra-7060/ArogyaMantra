@@ -33,6 +33,7 @@ Route::get('/hair-regain/{page}', [PageController::class, 'hairRegainPage'])
     ->whereIn('page', ['hair-loss-treatments', 'hair-wigs', 'hair-patches', 'hair-bonding', 'hair-extensions'])->name('hair-regain.page');
 
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
+Route::get('/reviews', [PageController::class, 'reviews'])->name('reviews');
 Route::get('/policies/{page}', [PageController::class, 'legal'])
     ->whereIn('page', ['privacy-policy', 'terms-and-conditions', 'shipping-policy', 'refund-policy'])->name('legal');
 

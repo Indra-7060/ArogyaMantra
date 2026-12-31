@@ -17,7 +17,7 @@ class RelevantPhotosSeeder extends Seeder
     public const SERVICES = [
         'skin-rejuvenation' => ['demo/skin-natural-care', 'optimized/skin-rejuvenation'],
         'skin-brightening' => ['demo/skin-ubtan-turmeric', 'optimized/skin-brightening'],
-        'acne-treatment' => ['demo/skin-acne-care', 'optimized/acne-close-up'],
+        'acne-treatment' => ['demo/skin-acne-care', 'optimized/acne-treatment'],
         'mole-skin-tag-wart-removal' => ['demo/skin-dermatoscope', 'optimized/mole-skin-tag-wart-removal'],
         'hair-greying' => ['optimized/hair-oil-classic', 'demo/hair-greying-man'],
         'baldness' => ['demo/hair-mens-thinning', 'demo/hair-baldness-hairline'],

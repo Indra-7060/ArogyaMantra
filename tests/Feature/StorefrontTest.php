@@ -11,6 +11,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\Service;
 use App\Models\Setting;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\WigEnquiry;
 use Database\Seeders\ClientTextOnlySeeder;
@@ -21,6 +22,7 @@ use Database\Seeders\PanchabhoutikFounderSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\RelevantPhotosSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
+use Database\Seeders\SkinTreatmentDetailsSeeder;
 use Database\Seeders\TherapyPhotosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Constraints\SeeInOrder;
@@ -67,7 +69,7 @@ class StorefrontTest extends TestCase
         $paths = [
             '/', '/about', '/about/dr-vrushali-maisekar', '/panchabhoutik-chikitsa', '/programs/bride-and-bridegroom', '/programs/womens-health', '/programs/weight-loss', '/contact', '/treatments/panchakarma',
             '/treatments/yoga-therapy', '/skinergy', '/hair-regain', '/hair-regain/hair-wigs', '/shop', '/blog',
-            '/gallery', '/contact', '/book-appointment', '/cart', '/login', '/register', '/sitemap.xml', '/robots.txt',
+            '/gallery', '/reviews', '/contact', '/book-appointment', '/cart', '/login', '/register', '/sitemap.xml', '/robots.txt',
             '/policies/privacy-policy', '/policies/terms-and-conditions', '/policies/shipping-policy', '/policies/refund-policy',
         ];
 
@@ -640,6 +642,61 @@ class StorefrontTest extends TestCase
         $service->update(['image' => 'images/uploads/staff-photo.webp']);
         $this->seed(RelevantPhotosSeeder::class);
         $this->assertSame('images/uploads/staff-photo.webp', $service->fresh()->image);
+    }
+
+    public function test_skin_treatment_pages_list_the_clinics_treatments_and_keep_staff_edits(): void
+    {
+        foreach (Service::where('section', 'skin')->get() as $service) {
+            $this->get(route('services.show', $service))->assertOk()->assertSeeInOrder(['<h3 id="reasons-for-', '<h3 id="prevention"'], false);
+        }
+        $this->get(route('services.show', 'acne-treatment'))->assertOk()->assertSeeInOrder([
+            'Ayurvedic treatments', 'Bloodletting', 'Leech therapy', 'Oral medicine', 'Lepa therapy',
+            'Modern treatments', 'Chemical peels', 'Lasers', 'Subcision for scars', 'TCA CROSS', 'MNRF for scars',
+        ]);
+        $this->get(route('services.show', 'scar-treatment'))->assertOk()->assertSeeInOrder([
+            'Lepa treatment', 'Chemical peels', 'Subcision', 'CO2 laser', 'MNRF', 'TCA CROSS', 'PRP', 'Vampire facial', 'GFC', 'Exosomes', 'A treatment plan is prepared at the consultation with realistic expectations.',
+        ]);
+        $this->get(route('services.show', 'skin-ageing'))->assertOk()->assertSeeInOrder([
+            'Reasons for skin ageing', 'Prevention', 'Treatments offered', 'Anti-ageing facials', 'Peels', 'Vampire facials', 'HIFU', 'Natural fillers', 'Face yoga', 'Lifestyle modifications', 'Dietary changes',
+        ]);
+
+        $service = Service::where('slug', 'acne-treatment')->sole();
+        $service->update(['description' => 'Edited by staff.']);
+        $this->seed(SkinTreatmentDetailsSeeder::class);
+        $this->assertSame('Edited by staff.', $service->fresh()->description);
+    }
+
+    public function test_mole_removal_page_keeps_its_photo_and_shows_the_clinics_own_patient(): void
+    {
+        $this->get(route('services.show', 'mole-skin-tag-wart-removal'))->assertOk()
+            ->assertSeeInOrder(['optimized/mole-skin-tag-wart-removal', 'Before and after', 'skin-care-side-before.webp', 'skin-care-side-after.webp', 'skin-care-front-before.webp', 'skin-care-front-after.webp']);
+        $this->get(route('services.show', 'acne-treatment'))->assertDontSee('skin-care-side-before.webp');
+    }
+
+    public function test_reviews_page_shows_only_approved_genuine_reviews_in_full(): void
+    {
+        Testimonial::query()->delete();
+        $this->get(route('reviews'))->assertOk()->assertSee('Patient and client stories will be shared here');
+
+        $longReview = str_repeat('Clear and careful explanation. ', 40).'Last words.';
+        Testimonial::create(['name' => 'Genuine Patient', 'content' => $longReview, 'is_approved' => true, 'is_sample' => false, 'sort_order' => 1]);
+        Testimonial::create(['name' => 'Waiting Patient', 'content' => 'Not approved yet.', 'is_approved' => false, 'is_sample' => false, 'sort_order' => 2]);
+        Testimonial::create(['name' => 'Sample Person', 'content' => 'Sample text.', 'is_approved' => true, 'is_sample' => true, 'sort_order' => 3]);
+
+        $this->get(route('reviews'))->assertOk()->assertSee('Genuine Patient')->assertSee('Last words.')
+            ->assertDontSee('Read more')->assertDontSee('Waiting Patient')->assertDontSee('Sample Person');
+        $this->get('/')->assertSee('Genuine Patient')->assertSee(route('reviews'));
+        $this->get(route('sitemap'))->assertSee(route('reviews'));
+    }
+
+    public function test_acne_page_shows_the_other_clinics_photo_only_with_its_caption(): void
+    {
+        $page = route('services.show', 'acne-treatment');
+        $this->get($page)->assertOk()->assertSeeInOrder(['acne-before-after-phi-clinic.webp', 'Photo: Phi Clinic. The person shown is not a patient of Arogya Mantra.']);
+        $this->get(route('skinergy.index'))->assertDontSee('acne-before-after-phi-clinic');
+
+        ContentBlock::where('key', 'service.acne-treatment.photo_caption')->sole()->update(['value' => '']);
+        $this->get($page)->assertOk()->assertDontSee('acne-before-after-phi-clinic')->assertSee('images/optimized/acne-treatment');
     }
 
     public function test_skinergy_page_shows_before_and_after_photos_and_hides_an_incomplete_pair(): void

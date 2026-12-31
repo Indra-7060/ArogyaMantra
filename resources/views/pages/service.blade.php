@@ -22,7 +22,21 @@
     {{-- Photo and description on the left; "Helpful in" and the consultation card on the right (sticky), so the two columns stay balanced, so neither column leaves a large empty area. --}}
     <div class="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-8" data-reveal>
-            @if ($service->image)
+            @php
+                // An optional photo shown whole on this page only. It appears only with its caption, which says whose photo it is.
+                $fullPhoto = content("service.{$service->slug}.photo");
+                $fullPhotoCaption = content("service.{$service->slug}.photo_caption");
+            @endphp
+            @if (filled($fullPhoto) && filled($fullPhotoCaption))
+                <figure class="mb-8">
+                    <div class="photo-frame">
+                        <div class="photo-frame-inner" data-reveal="image">
+                            <x-picture :src="$fullPhoto" :alt="$fullPhotoCaption" class="h-auto w-full" sizes="(min-width:1024px) 900px, 92vw" />
+                        </div>
+                    </div>
+                    <figcaption class="mt-4 text-sm text-ink-soft">{{ $fullPhotoCaption }}</figcaption>
+                </figure>
+            @elseif ($service->image)
                 <div class="photo-frame mb-8">
                     <div class="photo-frame-inner aspect-[2/1]" data-reveal="image">
                         <x-picture :src="$service->image" :alt="$service->name" sizes="(min-width:1024px) 900px, 92vw" />
@@ -64,6 +78,9 @@
         </aside>
     </div>
 </section>
+
+{{-- The clinic's own mole and skin tag removal patient; the same photos are shown on the Skinergy page. --}}
+@if ($service->slug === 'mole-skin-tag-wart-removal')<x-before-after prefix="skinergy.before_after" eyebrow="Our patient" />@endif
 
 <x-visit-steps :prefix="$service->visitStepsPrefix()" />
 

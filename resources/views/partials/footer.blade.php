@@ -59,6 +59,7 @@
                     <li><a class="footer-link" href="{{ route('blog.index') }}">Blog</a></li>
                 @endif
                 <li><a class="footer-link" href="{{ route('gallery') }}">Gallery</a></li>
+                <li><a class="footer-link" href="{{ route('reviews') }}">Reviews</a></li>
                 <li><a class="footer-link" href="{{ route('contact') }}">Contact</a></li>
             </ul>
         </div>

@@ -33,6 +33,6 @@ class DatabaseSeeder extends Seeder
             GrammarFixesSeeder::class,
         ]);
         $this->call(ClientTextOnlySeeder::class, false, ['changedBefore' => now()->addDay()->toDateTimeString()]);
-        $this->call([HideSampleListingsSeeder::class, PanchabhoutikFounderSeeder::class, PanchabhoutikQuestionsSeeder::class, PanchabhoutikStepsSeeder::class, TherapyPhotosSeeder::class, PatientPhotosSeeder::class, RelevantPhotosSeeder::class]);
+        $this->call([HideSampleListingsSeeder::class, PanchabhoutikFounderSeeder::class, PanchabhoutikQuestionsSeeder::class, PanchabhoutikStepsSeeder::class, TherapyPhotosSeeder::class, PatientPhotosSeeder::class, RelevantPhotosSeeder::class, SkinTreatmentDetailsSeeder::class]);
     }
 }
