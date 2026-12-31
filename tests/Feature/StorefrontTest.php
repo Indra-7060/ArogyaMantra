@@ -17,6 +17,7 @@ use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
 use Database\Seeders\MenopausalSupportChangesSeeder;
+use Database\Seeders\PanchabhoutikFounderSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -591,5 +592,22 @@ class StorefrontTest extends TestCase
         $wig->update(['status' => 'published']);
         $post->update(['status' => 'published']);
         $this->get('/shop')->assertSee($wigShop, false)->assertSee(route('blog.index'), false);
+    }
+
+    public function test_panchabhoutik_page_shows_the_founder_video_and_the_first_consultation_answer(): void
+    {
+        $page = route('treatments.panchabhoutik');
+        $this->get($page)->assertOk()
+            ->assertSeeInOrder(['The Five Elements', 'Late Shri Atmaram Vaman Datar Shastri', 'videos/datar-shastri-tribute.mp4', 'Agni &amp; Digestion', PanchabhoutikFounderSeeder::QUESTION, 'explained to you. Udar Parikshan is the speciality'], false)
+            ->assertDontSee('What should I bring with me?');
+
+        // Running it again keeps staff edits and does not repeat the added sentences.
+        ContentBlock::where('key', 'panchabhoutik.founder.text')->firstOrFail()->update(['value' => 'Edited by staff']);
+        $this->seed(PanchabhoutikFounderSeeder::class);
+        $this->get($page)->assertSee('Edited by staff');
+        $this->assertSame(1, substr_count(Faq::where('section', 'panchabhoutik')->where('question', PanchabhoutikFounderSeeder::QUESTION)->sole()->answer, 'Udar Parikshan'));
+
+        ContentBlock::where('key', 'panchabhoutik.founder.name')->firstOrFail()->update(['value' => '']);
+        $this->get($page)->assertOk()->assertDontSee('datar-shastri-tribute.mp4');
     }
 }

@@ -37,6 +37,30 @@
     </div>
 </section>
 
+{{-- The founder and his tribute video (Admin → Website content → "Panchabhoutik — founder …"). The video loads only when played. --}}
+@if (content('panchabhoutik.founder.name'))
+<section class="section bg-white">
+    <div class="container-site grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+        <div @class(['lg:col-span-5' => content('panchabhoutik.founder.video'), 'lg:col-span-12' => ! content('panchabhoutik.founder.video')]) data-reveal>
+            <p class="eyebrow mb-4">The founder</p>
+            <h2 class="heading-md">{{ content('panchabhoutik.founder.name') }}</h2>
+            <div class="prose-am mt-4 text-lg">{{ content_html('panchabhoutik.founder.text') }}</div>
+        </div>
+        @if (content('panchabhoutik.founder.video'))
+            <div class="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-ink shadow-soft lg:col-span-7" x-data="{ started: false }" data-reveal>
+                <video x-ref="video" class="h-full w-full object-contain" controls :controls="started" playsinline preload="none" @play="started = true"
+                       poster="{{ media_url(content('panchabhoutik.founder.image')) }}" aria-label="Tribute video: {{ content('panchabhoutik.founder.name') }}">
+                    <source src="{{ media_url(content('panchabhoutik.founder.video')) }}" type="video/mp4">
+                </video>
+                <button type="button" x-show="! started" x-cloak @click="$refs.video.play()" class="group absolute inset-0 flex items-end p-3 sm:p-5">
+                    <span class="inline-flex items-center gap-2 rounded-full bg-burgundy-600 px-4 py-2 text-sm font-medium text-white shadow-lift transition group-hover:bg-burgundy-700 sm:px-5 sm:py-2.5"><i data-lucide="play" class="h-4 w-4 fill-current"></i> Watch the video</span>
+                </button>
+            </div>
+        @endif
+    </div>
+</section>
+@endif
+
 <section class="section bg-texture">
     <div class="container-site grid gap-6 lg:grid-cols-12">
         @if (content('panchabhoutik.image'))
