@@ -598,8 +598,7 @@ class StorefrontTest extends TestCase
     {
         $page = route('treatments.panchabhoutik');
         $this->get($page)->assertOk()
-            ->assertSeeInOrder(['The Five Elements', 'Late Shri Atmaram Vaman Datar Shastri', 'videos/datar-shastri-tribute.mp4', 'Agni &amp; Digestion', PanchabhoutikFounderSeeder::QUESTION, 'explained to you. Udar Parikshan is the speciality'], false)
-            ->assertDontSee('What should I bring with me?');
+            ->assertSeeInOrder(['The Five Elements', 'Late Shri Atmaram Vaman Datar Shastri', 'videos/datar-shastri-tribute.mp4', 'Agni &amp; Digestion', 'How is it different from other Ayurvedic treatment?', PanchabhoutikFounderSeeder::QUESTION, 'explained to you. Udar Parikshan is the speciality', 'What is Udar Parikshan?', 'What should I bring with me?', 'Can I take it along with my other medicines?'], false);
 
         // Running it again keeps staff edits and does not repeat the added sentences.
         ContentBlock::where('key', 'panchabhoutik.founder.text')->firstOrFail()->update(['value' => 'Edited by staff']);

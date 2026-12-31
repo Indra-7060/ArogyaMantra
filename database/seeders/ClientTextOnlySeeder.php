@@ -65,7 +65,8 @@ class ClientTextOnlySeeder extends Seeder
     /** The only questions kept in the other groups: client text, or how to use the website. */
     public const KEPT_FAQS = [
         'What are the types of wigs?', 'How long does a wig last?', 'Is it safe to wear a wig?', 'Can I wear a wig on my own?', 'Is a consultation needed before buying a wig or patch?',
-        'Do I need an appointment?', 'Is my appointment confirmed when I submit the form?', 'Where is the clinic located?', 'What is Panchabhoutik Chikitsa?', 'What happens at the first consultation?', 'How do I join a special yoga batch?',
+        'Do I need an appointment?', 'Is my appointment confirmed when I submit the form?', 'Where is the clinic located?', 'What is Panchabhoutik Chikitsa?', 'What happens at the first consultation?',
+        'How is it different from other Ayurvedic treatment?', 'What is Udar Parikshan?', 'What should I bring with me?', 'Can I take it along with my other medicines?', 'How do I join a special yoga batch?',
         'What happens at the first Skinergy visit?', 'Will I need lifestyle changes?', 'How do I book a Skinergy appointment?', 'Do you offer Cash on Delivery?', 'How long does delivery take?',
     ];
 
