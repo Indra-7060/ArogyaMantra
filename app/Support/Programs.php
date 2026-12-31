@@ -11,7 +11,7 @@ class Programs
     /**
      * Each item is [title, icon, route name, route parameter]; the route is null when no page covers the topic.
      *
-     * @var array<string, array{name: string, badge: string, image: string, items: list<array{0: string, 1: string, 2: ?string, 3: ?string}>}>
+     * @var array<string, array{name: string, badge: string, image: string, items: array<int, array{0: string, 1: string, 2: ?string, 3: ?string}>}>
      */
     public const ALL = [
         'bride-and-bridegroom' => [
@@ -30,17 +30,17 @@ class Programs
             ],
         ],
         'womens-health' => [
-            'name' => "Women's Health Program",
-            'badge' => '1-month yoga program',
+            'name' => 'Menopausal Woman Support',
+            'badge' => '',
             'subtitle' => 'Physical and emotional support for menopausal women.',
-            'intro' => 'Support for menopausal women at the physical and emotional level, with a one-month yoga program and care for beauty, gut health and bone health.',
+            'intro' => 'Support for menopausal women at the physical and emotional level, with care for beauty, gut health and bone health.',
             'image' => 'images/demo/ayurveda-womens-wellness.webp',
             'items' => [
-                ['Menopause support', 'heart', 'services.show', 'yoga-for-menopause'],
-                ['One-month yoga program', 'flower-2', 'treatments.yoga', null],
-                ['Beauty', 'sparkles', 'skinergy.index', null],
-                ['Gut health', 'flame', 'treatments.panchabhoutik', null],
-                ['Bone health', 'bone', null, null],
+                // Key 1 is unused since the client dropped the one-month yoga program; the other keys match the saved text.
+                0 => ['Menopause support', 'heart', 'services.show', 'yoga-for-menopause'],
+                2 => ['Beauty', 'sparkles', 'skinergy.index', null],
+                3 => ['Gut health', 'flame', 'treatments.panchabhoutik', null],
+                4 => ['Bone health', 'bone', null, null],
             ],
         ],
         'weight-loss' => [
@@ -81,7 +81,7 @@ class Programs
                 'points' => self::lines($text('item.'.($i + 1).'.points')),
                 'icon' => $item[1],
                 'url' => $item[2] ? route($item[2], array_filter([$item[3]])) : null,
-            ])->all(),
+            ])->values()->all(),
             'steps_title' => $text('steps_title', 'How the program works'), 'steps_text' => $text('steps_text'),
             'steps' => collect(range(1, 4))->map(fn (int $n): array => ['title' => $text("step.{$n}.title"), 'text' => $text("step.{$n}.text")])
                 ->filter(fn (array $step): bool => $step['title'] !== '')->values()->all(),

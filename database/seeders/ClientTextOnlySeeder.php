@@ -54,7 +54,7 @@ class ClientTextOnlySeeder extends Seeder
         'program.bride-and-bridegroom.subtitle' => 'A six-month program for the bride and the bridegroom.',
         'program.bride-and-bridegroom.intro' => 'Skin, hair, weight, Panchakarma, cosmetic, yoga and spiritual care, brought together in one six-month program.',
         'program.womens-health.subtitle' => 'Physical and emotional support for menopausal women.',
-        'program.womens-health.intro' => 'Support for menopausal women at the physical and emotional level, with a one-month yoga program and care for beauty, gut health and bone health.',
+        'program.womens-health.intro' => 'Support for menopausal women at the physical and emotional level, with care for beauty, gut health and bone health.',
         'program.weight-loss.subtitle' => 'A systematic plan for weight loss.',
         'program.weight-loss.intro' => 'A systematic plan that covers digestion, diet, exercise, body cleansing, the mind and stress.',
     ];

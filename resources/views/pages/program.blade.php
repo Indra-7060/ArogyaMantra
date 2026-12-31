@@ -12,7 +12,7 @@
         <x-section-heading eyebrow="What is included" title="What the program covers" :subtitle="$program['intro']" />
         <div class="flex flex-wrap justify-center gap-6" data-reveal-stagger>
             @foreach ($program['items'] as $item)
-                <article class="card flex w-full flex-col p-7 sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]" data-reveal>
+                <article class="card flex w-full flex-col p-7 sm:w-[calc((100%-1.5rem)/2)] {{ count($program['items']) === 4 ? 'lg:w-[calc((100%-4.5rem)/4)]' : 'lg:w-[calc((100%-3rem)/3)]' }}" data-reveal>
                     <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-burgundy-50 text-burgundy-600"><i data-lucide="{{ $item['icon'] }}" class="h-6 w-6"></i></span>
                     <h3 class="mt-5 font-serif text-2xl">{{ $item['title'] }}</h3>
                     @if ($item['text'])<p class="mt-2 text-ink-soft">{{ $item['text'] }}</p>@endif

@@ -16,6 +16,7 @@ use App\Models\WigEnquiry;
 use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
+use Database\Seeders\MenopausalSupportChangesSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -114,14 +115,27 @@ class StorefrontTest extends TestCase
         $this->get(route('treatments.panchabhoutik'))->assertOk()->assertSeeInOrder([
             'Conditions treated at Arogya Mantra',
             'Weight Loss Program', 'Gut resetting', 'Dietary management', 'Plan for exercise', 'Body cleansing', 'Detoxification of the mind', 'Stress management',
-            "Women's Health Program", 'Menopause support', 'yoga program', 'Beauty', 'Gut health', 'Bone health',
+            'Menopausal Woman Support', 'Menopause support', 'Beauty', 'Gut health', 'Bone health',
             'Bride & Bridegroom Program', 'Skin care treatments', 'Hair care & treatments', 'Weight gain or loss', 'Panchakarma detoxification', 'Cosmetic counselling', 'Yoga & spiritual counselling',
-        ]);
+        ])->assertDontSee('month yoga program');
+    }
+
+    public function test_menopausal_support_changes_update_saved_text_but_keep_staff_edits(): void
+    {
+        ContentBlock::updateOrCreate(['key' => 'program.womens-health.name'], ['group' => 'programs', 'label' => "Women's Health Program — name", 'type' => 'text', 'value' => "Women's Health Program"]);
+        ContentBlock::updateOrCreate(['key' => 'program.womens-health.badge'], ['group' => 'programs', 'label' => 'Badge', 'type' => 'text', 'value' => '1-month yoga program']);
+        ContentBlock::updateOrCreate(['key' => 'program.womens-health.intro'], ['group' => 'programs', 'label' => 'Intro', 'type' => 'textarea', 'value' => 'Edited by staff']);
+
+        $this->seed(MenopausalSupportChangesSeeder::class);
+
+        $this->get(route('programs.show', 'womens-health'))->assertOk()
+            ->assertSeeInOrder(['Menopausal Woman Support', 'Edited by staff', 'Menopause support', 'Beauty', 'Gut health', 'Bone health'])
+            ->assertDontSee('month yoga program')->assertDontSee("Women's Health Program");
     }
 
     public function test_main_menu_lists_treatments_and_programs_and_highlights_one_item(): void
     {
-        $programs = ['Bride & Bridegroom Program', "Women's Health Program", 'Weight Loss Program'];
+        $programs = ['Bride & Bridegroom Program', 'Menopausal Woman Support', 'Weight Loss Program'];
         $pages = [
             route('treatments.panchabhoutik') => 'Panchabhoutik',
             route('treatments.panchakarma') => 'Panchakarma',

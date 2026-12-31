@@ -17,7 +17,7 @@ class Faq extends Model
         'skinergy' => 'Skinergy', 'hair-regain' => 'Hair Regain', 'shop' => 'Shop & Orders',
         'hair-regain-patches' => 'Hair Regain — Patches page', 'hair-regain-bonding' => 'Hair Regain — Bonding & Clipping page',
         'hair-regain-extensions' => 'Hair Regain — Extensions page', 'hair-regain-loss' => 'Hair Regain — Hair Loss page',
-        'program-bride-and-bridegroom' => 'Bride & Bridegroom Program', 'program-womens-health' => "Women's Health Program", 'program-weight-loss' => 'Weight Loss Program'];
+        'program-bride-and-bridegroom' => 'Bride & Bridegroom Program', 'program-womens-health' => 'Menopausal Woman Support', 'program-weight-loss' => 'Weight Loss Program'];
 
     /**
      * Every place a question can be shown, including each treatment page.

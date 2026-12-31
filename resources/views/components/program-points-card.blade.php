@@ -5,7 +5,7 @@
         <div class="aspect-[16/10] overflow-hidden rounded-t-[var(--radius-card)] bg-cream">
             <x-picture :src="$image ?? $program['image']" :alt="$program['name']" sizes="(min-width:1024px) 380px, (min-width:640px) 45vw, 92vw" class="transition-transform duration-700 ease-out group-hover:scale-105" />
         </div>
-        <span class="absolute top-4 left-4 rounded-full bg-burgundy-900/85 px-3.5 py-1 text-sm font-medium text-gold-300">{{ $program['badge'] }}</span>
+        @if ($program['badge'])<span class="absolute top-4 left-4 rounded-full bg-burgundy-900/85 px-3.5 py-1 text-sm font-medium text-gold-300">{{ $program['badge'] }}</span>@endif
         <span class="absolute -bottom-5 left-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-2xl border-4 border-white bg-burgundy-600 text-white shadow-soft"><i data-lucide="{{ $icon }}" class="h-5 w-5"></i></span>
     </div>
     <div class="flex flex-1 flex-col p-6 pt-8">
