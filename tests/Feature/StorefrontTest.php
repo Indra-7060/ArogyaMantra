@@ -20,6 +20,7 @@ use Database\Seeders\MenopausalSupportChangesSeeder;
 use Database\Seeders\PanchabhoutikFounderSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
 use Database\Seeders\SkinergyHairRegainDetailsSeeder;
+use Database\Seeders\TherapyPhotosSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\Constraints\SeeInOrder;
 use Tests\TestCase;
@@ -610,5 +611,18 @@ class StorefrontTest extends TestCase
 
         ContentBlock::where('key', 'panchabhoutik.founder.name')->firstOrFail()->update(['value' => '']);
         $this->get($page)->assertOk()->assertDontSee('datar-shastri-tribute.mp4');
+    }
+
+    public function test_nasya_and_rakta_mokshan_show_the_photos_the_client_chose(): void
+    {
+        foreach (TherapyPhotosSeeder::PHOTOS as $slug => $path) {
+            $this->get(route('services.show', $slug))->assertOk()->assertSee($path);
+
+            // A photo that staff uploaded later is kept.
+            $service = Service::where('slug', $slug)->sole();
+            $service->update(['image' => 'images/uploads/staff-photo.webp']);
+            $this->seed(TherapyPhotosSeeder::class);
+            $this->assertSame('images/uploads/staff-photo.webp', $service->fresh()->image);
+        }
     }
 }
