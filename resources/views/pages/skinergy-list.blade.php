@@ -28,7 +28,7 @@
         </div>
     </div>
 </section>
-<x-visit-steps prefix="skinergy" eyebrow="Our process" title="How Skinergy treatment works" />
+<x-visit-steps :prefix="$page === 'hair-treatments' ? 'skinergy_hair' : 'skinergy'" eyebrow="Our process" title="How Skinergy treatment works" />
 
 <x-page-guide :prefix="'skinergy.'.str_replace('-', '_', $page).'.guide'" background="" />
 

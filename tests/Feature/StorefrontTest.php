@@ -14,6 +14,7 @@ use App\Models\Setting;
 use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\WigEnquiry;
+use Database\Seeders\AlopeciaAreataSeeder;
 use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
@@ -254,7 +255,7 @@ class StorefrontTest extends TestCase
         $this->seed(SkinergyHairRegainDetailsSeeder::class);
 
         $this->assertSame(1, Faq::where('question', 'How do I book a Skinergy appointment?')->count());
-        $this->get(route('skinergy.page', 'hair-treatments'))->assertOk()
+        $this->get(route('skinergy.page', 'skin-treatments'))->assertOk()
             ->assertSeeInOrder(['How Skinergy treatment works', 'Detailed history', 'Skin analysis', 'Precise diagnosis', 'Treatment plan']);
         $this->get(route('services.show', 'prp'))->assertOk()->assertSee('Precise diagnosis');
         $this->get(route('services.show', 'hair-bonding'))->assertOk()->assertSeeInOrder(['Counselling', 'Trial', 'Treatment with advanced technology']);
@@ -687,6 +688,30 @@ class StorefrontTest extends TestCase
             ->assertDontSee('Read more')->assertDontSee('Waiting Patient')->assertDontSee('Sample Person');
         $this->get('/')->assertSee('Genuine Patient')->assertSee(route('reviews'));
         $this->get(route('sitemap'))->assertSee(route('reviews'));
+    }
+
+    public function test_skinergy_hair_treatments_show_hair_analysis_as_a_step(): void
+    {
+        foreach ([route('skinergy.page', 'hair-treatments'), route('services.show', 'alopecia-areata-skin-hair'), route('services.show', 'hair-fall')] as $page) {
+            $this->get($page)->assertOk()->assertSeeInOrder(['Detailed history', 'Hair analysis', 'A hair analysis is done.', 'Precise diagnosis', 'Treatment plan'])
+                ->assertDontSee('>Skin analysis<', false);
+        }
+        $this->get(route('services.show', 'acne-treatment'))->assertSee('Skin analysis')->assertDontSee('Hair analysis');
+        $this->get(route('skinergy.page', 'hair-treatments'))->assertSee('a hair analysis and a diagnosis')->assertDontSee('skin analysis');
+        $this->get(route('skinergy.page', 'skin-treatments'))->assertSee('a skin analysis and a diagnosis');
+    }
+
+    public function test_alopecia_pages_explain_indralupta_and_keep_staff_edits(): void
+    {
+        foreach (['alopecia-areata-skin-hair', 'alopecia-areata-hair-regain-concern'] as $slug) {
+            $this->get(route('services.show', $slug))->assertOk()->assertSeeInOrder(['optimized/alopecia-areata', 'Indralupta in Ayurveda', 'Reasons for alopecia areata']);
+        }
+        $this->get(route('services.show', 'alopecia-areata-hair-regain-concern'))->assertSee('advised on wig fitting');
+
+        $service = Service::where('slug', 'alopecia-areata-skin-hair')->sole();
+        $service->update(['description' => 'Edited by staff.', 'image' => 'images/uploads/staff.webp']);
+        $this->seed(AlopeciaAreataSeeder::class);
+        $this->assertSame(['Edited by staff.', 'images/uploads/staff.webp'], [$service->fresh()->description, $service->fresh()->image]);
     }
 
     public function test_acne_page_shows_the_other_clinics_photo_only_with_its_caption(): void

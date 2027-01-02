@@ -47,6 +47,7 @@ class Service extends Model
         return match (true) {
             in_array($this->section, ['panchakarma', 'panchabhoutik', 'yoga']) => $this->section,
             in_array($this->section, ['hair-regain-concern', 'hair-regain-service']) => 'hair_regain',
+            $this->section === 'skin-hair' => 'skinergy_hair',
             default => 'skinergy',
         };
     }

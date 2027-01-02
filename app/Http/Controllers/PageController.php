@@ -152,11 +152,17 @@ class PageController extends Controller
             'facilities' => ['Advanced Facilities', 'facility', 'Classical Ayurvedic procedures alongside modern skin and hair care equipment.'],
         };
 
+        $faqs = Faq::for('skinergy');
+        if ($page === 'hair-treatments') {
+            // The questions are shared with the skin pages, so the first visit is worded for hair here.
+            $faqs->each(fn (Faq $faq) => $faq->answer = str_replace('skin analysis', 'hair analysis', $faq->answer));
+        }
+
         return view('pages.skinergy-list', [
             'title' => $title, 'intro' => $intro, 'page' => $page,
             'services' => Service::section($section)->get(),
             'products' => Product::forTreatments(['sections' => [$section]])->get(),
-            'faqs' => Faq::for('skinergy'),
+            'faqs' => $faqs,
         ]);
     }
 
