@@ -15,6 +15,7 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\WigEnquiry;
 use Database\Seeders\AlopeciaAreataSeeder;
+use Database\Seeders\BaldnessSeeder;
 use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
@@ -711,6 +712,24 @@ class StorefrontTest extends TestCase
         $service = Service::where('slug', 'alopecia-areata-skin-hair')->sole();
         $service->update(['description' => 'Edited by staff.', 'image' => 'images/uploads/staff.webp']);
         $this->seed(AlopeciaAreataSeeder::class);
+        $this->assertSame(['Edited by staff.', 'images/uploads/staff.webp'], [$service->fresh()->description, $service->fresh()->image]);
+    }
+
+    public function test_baldness_page_shows_the_grading_chart_and_treatment_by_grade(): void
+    {
+        $page = route('services.show', 'baldness');
+        $this->get($page)->assertOk()->assertSeeInOrder([
+            'optimized/norwood-scale', 'optimized/male-pattern-hair-loss', 'Grades of male pattern hair loss', 'Grade 1:', 'Grade 7:',
+            'Treatment according to the grade', 'Grades 2 and 3:', 'Grades 6 and 7:',
+        ])->assertDontSee('hero-media');
+        $this->get(route('services.show', 'hair-fall'))->assertOk()->assertSee('hero-media')->assertDontSee('optimized/norwood-scale');
+
+        ContentBlock::where('key', 'service.baldness.header_photo')->sole()->update(['value' => '']);
+        $this->get($page)->assertOk()->assertSee('hero-media')->assertDontSee('optimized/norwood-scale');
+
+        $service = Service::where('slug', 'baldness')->sole();
+        $service->update(['description' => 'Edited by staff.', 'image' => 'images/uploads/staff.webp']);
+        $this->seed(BaldnessSeeder::class);
         $this->assertSame(['Edited by staff.', 'images/uploads/staff.webp'], [$service->fresh()->description, $service->fresh()->image]);
     }
 

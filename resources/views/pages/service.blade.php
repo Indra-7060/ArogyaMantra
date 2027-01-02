@@ -11,10 +11,13 @@
         in_array($service->section, ['skin', 'skin-hair', 'facility']) => 'skinergy',
         default => 'hair-regain',
     };
+    // An optional chart beside the title, used instead of the header photo.
+    $headerChart = content("service.{$service->slug}.header_photo");
+    $headerChartAlt = content("service.{$service->slug}.header_photo_alt", $service->name);
 @endphp
 
 @section('content')
-<x-page-hero :eyebrow="$parentLabel" :title="$service->name" :subtitle="$service->short_description" :bg="$headerPhoto" :breadcrumbs="[$parentLabel => $parentUrl, $service->name => null]">
+<x-page-hero :eyebrow="$parentLabel" :title="$service->name" :subtitle="$service->short_description" :chart="$headerChart" :chart-alt="$headerChartAlt" :bg="$headerPhoto" :breadcrumbs="[$parentLabel => $parentUrl, $service->name => null]">
     <a href="{{ route('appointment.create', ['department' => $dept, 'treatment' => $service->name]) }}" class="btn-primary"><i data-lucide="calendar" class="h-4 w-4"></i> Book a consultation</a>
 </x-page-hero>
 

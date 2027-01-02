@@ -20,7 +20,7 @@ class RelevantPhotosSeeder extends Seeder
         'acne-treatment' => ['demo/skin-acne-care', 'optimized/acne-treatment'],
         'mole-skin-tag-wart-removal' => ['demo/skin-dermatoscope', 'optimized/mole-skin-tag-wart-removal'],
         'hair-greying' => ['optimized/hair-oil-classic', 'demo/hair-greying-man'],
-        'baldness' => ['demo/hair-mens-thinning', 'demo/hair-baldness-hairline'],
+        'baldness' => ['demo/hair-mens-thinning', 'optimized/male-pattern-hair-loss'],
         'hair-loss' => ['optimized/clinic-hair-regain-station', 'demo/hair-fall-comb'],
         'male-pattern-baldness' => ['demo/hair-mens-thinning', 'demo/hair-loss-man-strands'],
         'patches-toppers-for-women' => ['demo/hair-womens-thinning', 'demo/hair-replacement-system'],
