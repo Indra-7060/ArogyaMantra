@@ -7,7 +7,8 @@ use Illuminate\Database\Seeder;
 
 /**
  * Gives every hair treatment page its own header photo that matches the treatment, in place of the shared photo of wigs on mannequin
- * heads. Blocks are only created when missing, so photos changed later in the admin panel are kept. Safe on the live site.
+ * heads, and replaces that photo on the home page slide and the main Hair Regain page (one shared block). Photos changed in the admin
+ * panel are kept. Safe on the live site.
  */
 class HairHeaderPhotosSeeder extends Seeder
 {
@@ -32,6 +33,9 @@ class HairHeaderPhotosSeeder extends Seeder
 
     public function run(): void
     {
+        ContentBlock::where('key', 'hair_regain.hero_image')->where('value', 'images/demo/hair-wig-collection.webp')->first()
+            ?->update(['value' => 'images/demo/hair-salon-styling.webp', 'is_demo_image' => true]);
+
         foreach (self::PHOTOS as $key => [$group, $page, $photo]) {
             ContentBlock::firstOrCreate(['key' => $key], [
                 'group' => $group, 'label' => "{$page} page — header photograph", 'type' => 'image', 'value' => "images/{$photo}.webp",

@@ -780,9 +780,15 @@ class StorefrontTest extends TestCase
             }
         }
 
-        $block = ContentBlock::where('key', 'service.hair-fall.background_photo')->sole();
-        $block->update(['value' => 'images/uploads/staff-photo.webp']);
-        $this->seed(HairHeaderPhotosSeeder::class);
-        $this->assertSame('images/uploads/staff-photo.webp', $block->fresh()->value);
+        foreach ([route('home'), route('hair-regain.index')] as $url) {
+            $this->get($url)->assertOk()->assertSee('images/demo/hair-salon-styling.webp')->assertDontSee('hair-wig-collection');
+        }
+
+        foreach (['service.hair-fall.background_photo', 'hair_regain.hero_image'] as $key) {
+            $block = ContentBlock::where('key', $key)->sole();
+            $block->update(['value' => 'images/uploads/staff-photo.webp']);
+            $this->seed(HairHeaderPhotosSeeder::class);
+            $this->assertSame('images/uploads/staff-photo.webp', $block->fresh()->value, $key);
+        }
     }
 }
