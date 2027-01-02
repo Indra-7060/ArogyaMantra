@@ -123,6 +123,7 @@ class PageController extends Controller
         $page = match ($service->section) {
             'panchakarma', 'panchabhoutik', 'yoga' => $service->section,
             'skin', 'facility' => 'skinergy',
+            'skin-hair' => 'skinergy.hair_treatments',
             default => 'hair_regain',
         };
 

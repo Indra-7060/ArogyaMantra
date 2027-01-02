@@ -1,11 +1,10 @@
 @props(['eyebrow' => null, 'title', 'subtitle' => null, 'image' => null, 'chart' => null, 'chartAlt' => '', 'bg' => null, 'bgKey' => null, 'breadcrumbs' => []])
 {{-- Page header. `bg` = full-bleed background photograph (with scrim); `image` = framed photograph beside the text;
-     `chart` = a chart beside the text, shown whole because it has to be readable (used instead of `bg`). --}}
+     `chart` = a chart beside the text, shown whole because it has to be readable. --}}
 @php
     if (! $bg && $bgKey && content($bgKey)) {
         $bg = content($bgKey);
     }
-    $bg = $chart ? null : $bg;
     $dark = (bool) $bg;
     $image = $dark ? null : $image;
 @endphp

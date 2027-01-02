@@ -113,7 +113,8 @@ Dimensions are for the processed files (`<slug>.webp` / `<slug>-sm.webp`).
 | 65 | `hair-greying-man.webp` (+ `-sm`) | Man with greying hair and beard | Hair greying service | Unsplash | https://unsplash.com/photos/man-wearing-glasses-looking-down-at-laptop-9LwA7kToz9g | litoon dev | Unsplash License | 1600x1000 / 640x400 | Yes |
 | 66 | `program-menopause-support.webp` (+ `-sm`) | Mature woman smiling at home | Menopausal Woman Support program | Unsplash | https://unsplash.com/photos/elderly-woman-smiling-in-a-living-room-IihDS3WZGlY | Vitaly Gariev | Unsplash License | 1600x780 / 640x312 | Yes |
 | 67 | `program-weight-loss-diet.webp` (+ `-sm`) | Woman in exercise clothes with a bowl of healthy food | Weight Loss Program | Unsplash | https://unsplash.com/photos/a-woman-is-holding-a-bowl-of-food-VepJDAuitQ4 | Clark Douglas | Unsplash License | 1600x1000 / 640x400 | Yes |
-| 68 | `images/optimized/header-hair-greying.webp` (+ `-sm`) | Couple with natural grey hair | Hair Greying page header | StockSnap | https://stocksnap.io/photo/senior-couple-CUVC2INVAV | Senior Living | CC0 | 1600x587 / 640x235 | Yes |
+| 68 | `images/optimized/header-hair-greying.webp` (+ `-sm`) | Couple with natural grey hair | Not used now (was the Hair Greying page header) | StockSnap | https://stocksnap.io/photo/senior-couple-CUVC2INVAV | Senior Living | CC0 | 1600x587 / 640x235 | Yes |
+| 69 | `images/optimized/header-hair-treatment.webp` (+ `-sm`) | Smiling woman having her hair washed | Skinergy Hair Treatments page and its treatment pages, header | Pexels | https://www.pexels.com/photo/a-person-washing-a-woman-s-hair-in-the-salon-7755663/ | RDNE Stock project | Pexels License | 1920x922 / 640x307 | Yes |
 
 Update 2026-12-28: `RealClinicPhotosSeeder` replaced the stock photos listed in that class with the client's own photos and unpublished the stock gallery items, so the "Where it is used" column above is partly historical.
 

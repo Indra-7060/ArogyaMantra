@@ -11,7 +11,7 @@
         in_array($service->section, ['skin', 'skin-hair', 'facility']) => 'skinergy',
         default => 'hair-regain',
     };
-    // An optional chart beside the title, used instead of the header photo.
+    // An optional chart beside the title, in front of the header photo.
     $headerChart = content("service.{$service->slug}.header_photo");
     $headerChartAlt = content("service.{$service->slug}.header_photo_alt", $service->name);
 @endphp

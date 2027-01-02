@@ -738,9 +738,9 @@ class StorefrontTest extends TestCase
     {
         $page = route('services.show', 'baldness');
         $this->get($page)->assertOk()->assertSeeInOrder([
-            'optimized/norwood-scale', 'optimized/male-pattern-hair-loss', 'Grades of male pattern hair loss', 'Grade 1:', 'Grade 7:',
+            'hero-media', 'optimized/norwood-scale', 'optimized/male-pattern-hair-loss', 'Grades of male pattern hair loss', 'Grade 1:', 'Grade 7:',
             'Treatment according to the grade', 'Grades 2 and 3:', 'Grades 6 and 7:',
-        ])->assertDontSee('hero-media');
+        ]);
         $this->get(route('services.show', 'hair-fall'))->assertOk()->assertSee('hero-media')->assertDontSee('optimized/norwood-scale');
 
         ContentBlock::where('key', 'service.baldness.header_photo')->sole()->update(['value' => '']);
@@ -802,11 +802,29 @@ class StorefrontTest extends TestCase
             $this->get($url)->assertOk()->assertSee('images/demo/hair-salon-styling.webp')->assertDontSee('hair-wig-collection');
         }
 
-        foreach (['service.hair-fall.background_photo', 'hair_regain.hero_image'] as $key) {
+        foreach (['service.hair-loss.background_photo', 'hair_regain.hero_image'] as $key) {
             $block = ContentBlock::where('key', $key)->sole();
             $block->update(['value' => 'images/uploads/staff-photo.webp']);
             $this->seed(HairHeaderPhotosSeeder::class);
             $this->assertSame('images/uploads/staff-photo.webp', $block->fresh()->value, $key);
+        }
+    }
+
+    public function test_skinergy_hair_treatments_share_one_header_photo(): void
+    {
+        foreach (HairHeaderPhotosSeeder::OLD_SKINERGY_PHOTOS as $key => $photo) {
+            ContentBlock::create(['key' => $key, 'group' => 'skinergy', 'label' => $key, 'type' => 'image', 'value' => $photo]);
+        }
+        ContentBlock::where('key', 'service.hair-fall.background_photo')->sole()->update(['value' => 'images/uploads/staff-photo.webp']);
+        ContentBlock::where('key', 'skinergy.hair_treatments.hero_image')->sole()->update(['value' => 'images/optimized/header-scalp-check.webp']);
+        $this->seed(HairHeaderPhotosSeeder::class);
+
+        $this->assertSame(['service.hair-fall.background_photo'], ContentBlock::whereIn('key', array_keys(HairHeaderPhotosSeeder::OLD_SKINERGY_PHOTOS))->pluck('key')->all());
+        $this->get(route('services.show', 'hair-fall'))->assertOk()->assertSee('images/uploads/staff-photo.webp');
+        ContentBlock::where('key', 'service.hair-fall.background_photo')->sole()->delete();
+
+        foreach (Service::section('skin-hair')->get() as $service) {
+            $this->get(route('services.show', $service))->assertOk()->assertSeeInOrder(['hero-media', 'images/optimized/header-hair-treatment.webp', $service->name], false);
         }
     }
 }
