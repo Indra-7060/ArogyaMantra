@@ -106,7 +106,8 @@ class PageController extends Controller
 
         $related = Service::section($service->section)->whereKeyNot($service->id)->get()
             ->reject(fn (Service $other): bool => $photos->contains($other->image))->take(3)->values();
-        $headerPhoto = $service->image ? $this->serviceHeaderPhoto($service, $photos->concat($related->pluck('image'))) : null;
+        $headerPhoto = content("service.{$service->slug}.background_photo");
+        $headerPhoto = $headerPhoto ?: ($service->image ? $this->serviceHeaderPhoto($service, $photos->concat($related->pluck('image'))) : null);
 
         return view('pages.service', compact('service', 'related', 'products', 'headerPhoto') + ['faqs' => Faq::for($service->faqSection())]);
     }

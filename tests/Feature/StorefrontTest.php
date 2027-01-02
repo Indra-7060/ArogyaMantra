@@ -19,6 +19,7 @@ use Database\Seeders\BaldnessSeeder;
 use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
+use Database\Seeders\HairHeaderPhotosSeeder;
 use Database\Seeders\MenopausalSupportChangesSeeder;
 use Database\Seeders\PanchabhoutikFounderSeeder;
 use Database\Seeders\ProgramsAndSecondPhoneSeeder;
@@ -765,5 +766,23 @@ class StorefrontTest extends TestCase
         $this->get($page)->assertSeeInOrder(['Before and after', 'older-photo.webp', 'weight-loss-patient.webp'])->assertDontSee('Our patient');
 
         $this->get(route('programs.show', 'womens-health'))->assertOk()->assertDontSee('Our patient')->assertDontSee('Before and after');
+    }
+
+    public function test_hair_treatment_pages_show_their_own_header_photo_and_keep_a_photo_changed_by_staff(): void
+    {
+        foreach (HairHeaderPhotosSeeder::PHOTOS as $key => [, , $photo]) {
+            $slug = explode('.', $key)[1];
+            $url = str_starts_with($key, 'service.') ? route('services.show', $slug) : route('skinergy.page', 'hair-treatments');
+            $this->get($url)->assertOk()->assertSee("images/{$photo}.webp")->assertDontSee('hair-wig-collection');
+
+            if (str_starts_with($key, 'service.')) {
+                $this->assertNotSame("images/{$photo}.webp", Service::where('slug', $slug)->sole()->image, $slug);
+            }
+        }
+
+        $block = ContentBlock::where('key', 'service.hair-fall.background_photo')->sole();
+        $block->update(['value' => 'images/uploads/staff-photo.webp']);
+        $this->seed(HairHeaderPhotosSeeder::class);
+        $this->assertSame('images/uploads/staff-photo.webp', $block->fresh()->value);
     }
 }
