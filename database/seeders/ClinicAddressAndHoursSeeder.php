@@ -7,14 +7,17 @@ use Illuminate\Database\Seeder;
 
 /**
  * Client changes of December 2026 (Admin → Settings): the clinic address starts with "Arogya Mantra Clinic", and the
- * opening hours are filled in. Changes the address only while it still holds the known old text and the hours only
- * while they are empty, so it never overwrites staff edits and is safe to run on the live site.
+ * opening hours are filled in. On Sunday only the doctor is closed; hair services are open. Changes the address and the
+ * hours only while they still hold the known old text (or the hours are empty), so it never overwrites staff edits and is safe to run on the live site.
  */
 class ClinicAddressAndHoursSeeder extends Seeder
 {
     public const OLD_ADDRESS = 'City Center, 501, opposite Vaibhav Complex, Hadapsar, Pune, Maharashtra 411028';
 
-    public const OPENING_HOURS = "Doctor’s Appointments: 11 AM – 1 PM & 5 PM – 7 PM\nHair-Related Services: 11 AM – 7 PM\nSunday: Closed";
+    /** The earlier text, which said that the whole clinic is closed on Sunday. */
+    public const OLD_OPENING_HOURS = "Doctor’s Appointments: 11 AM – 1 PM & 5 PM – 7 PM\nHair-Related Services: 11 AM – 7 PM\nSunday: Closed";
+
+    public const OPENING_HOURS = "Doctor’s Appointments: 11 AM – 1 PM & 5 PM – 7 PM\nHair-Related Services: 11 AM – 7 PM\nSunday: Doctor closed, hair services open";
 
     public function run(): void
     {
@@ -24,7 +27,7 @@ class ClinicAddressAndHoursSeeder extends Seeder
         }
 
         $hours = Setting::where('key', 'opening_hours')->first();
-        if ($hours && blank($hours->value)) {
+        if ($hours && (blank($hours->value) || str_replace("\r\n", "\n", trim($hours->value)) === self::OLD_OPENING_HOURS)) {
             $hours->update(['value' => self::OPENING_HOURS, 'is_pending' => false]);
         }
     }

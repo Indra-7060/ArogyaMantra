@@ -19,6 +19,7 @@ use Database\Seeders\BaldnessSeeder;
 use Database\Seeders\ClientTextOnlySeeder;
 use Database\Seeders\ClinicAddressAndHoursSeeder;
 use Database\Seeders\GrammarFixesSeeder;
+use Database\Seeders\HairGreyingSeeder;
 use Database\Seeders\HairHeaderPhotosSeeder;
 use Database\Seeders\MenopausalSupportChangesSeeder;
 use Database\Seeders\PanchabhoutikFounderSeeder;
@@ -110,7 +111,12 @@ class StorefrontTest extends TestCase
         $this->get(route('contact'))->assertOk()
             ->assertSee('Arogya Mantra Clinic, City Center, 501')
             ->assertSee('Hair-Related Services: 11 AM – 7 PM')
-            ->assertSee('Sunday: Closed');
+            ->assertSee('Sunday: Doctor closed, hair services open');
+
+        // The earlier text, which said that the whole clinic is closed on Sunday, is corrected.
+        $hours->refresh()->update(['value' => ClinicAddressAndHoursSeeder::OLD_OPENING_HOURS]);
+        $this->seed(ClinicAddressAndHoursSeeder::class);
+        $this->get(route('contact'))->assertSee('Sunday: Doctor closed, hair services open')->assertDontSee('Sunday: Closed');
 
         $address->refresh()->update(['value' => 'Edited address']);
         $hours->refresh()->update(['value' => 'Edited hours']);
@@ -714,6 +720,18 @@ class StorefrontTest extends TestCase
         $service->update(['description' => 'Edited by staff.', 'image' => 'images/uploads/staff.webp']);
         $this->seed(AlopeciaAreataSeeder::class);
         $this->assertSame(['Edited by staff.', 'images/uploads/staff.webp'], [$service->fresh()->description, $service->fresh()->image]);
+    }
+
+    public function test_hair_greying_page_explains_palitya_and_the_reasons(): void
+    {
+        $this->get(route('services.show', 'hair-greying'))->assertOk()
+            ->assertSeeInOrder(['Hair greying in Ayurveda', 'Palitya', 'Reasons for hair greying', 'Family history:', 'Relevant changes in lifestyle'])
+            ->assertDontSee('Hair Greying is one of the treatments offered');
+
+        $service = Service::where('slug', 'hair-greying')->sole();
+        $service->update(['description' => 'Edited by staff.']);
+        $this->seed(HairGreyingSeeder::class);
+        $this->assertSame('Edited by staff.', $service->fresh()->description);
     }
 
     public function test_baldness_page_shows_the_grading_chart_and_treatment_by_grade(): void

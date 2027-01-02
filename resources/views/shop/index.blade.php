@@ -16,7 +16,7 @@
             @php
                 $wigCat = \App\Models\ProductCategory::active()->where('collection', 'wigs-patches')->where('image', '!=', '')->whereNotNull('image')->first();
                 $tiles = [
-                    ['ayurvedic', 'images/optimized/abhyanga-oil-classic.webp'],
+                    ['ayurvedic', 'images/optimized/amla-murabba-table.webp'],
                     ['hair-care', 'images/optimized/hair-oil-batch.webp'],
                     ['skin-care', 'images/demo/skin-natural-care.webp'],
                     ['wigs-patches', $wigCat?->image],
